@@ -1,0 +1,2048 @@
+{
+  "stateSlug": "tennessee",
+  "stateName": "Tennessee",
+  "stateAbbrev": "TN",
+  "lastUpdated": "2026-12-29",
+  "counties": [
+    {
+      "id": "tn-davidson",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Davidson",
+      "countySlug": "davidson-county",
+      "countyFips": "47037",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.nashville.gov/arcgis/rest/services/Cadastral/Parcels/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Ownership Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "ParID", "label": "Parcel ID", "searchable": true },
+            { "name": "Owner", "label": "Owner Name", "searchable": true },
+            { "name": "OwnDate", "label": "Ownership Date", "searchable": false },
+            { "name": "OwnInstr", "label": "Ownership Instrument", "searchable": false },
+            { "name": "OwnAddr1", "label": "Owner Mailing Address 1", "searchable": true },
+            { "name": "OwnAddr2", "label": "Owner Mailing Address 2", "searchable": false },
+            { "name": "OwnCity", "label": "Owner City", "searchable": false },
+            { "name": "OwnState", "label": "Owner State", "searchable": false },
+            { "name": "OwnZip", "label": "Owner ZIP", "searchable": false },
+            { "name": "PropAddr", "label": "Property Address", "searchable": true },
+            { "name": "PropHouse", "label": "Property House Number", "searchable": false },
+            { "name": "PropStreet", "label": "Property Street", "searchable": true },
+            { "name": "PropCity", "label": "Property City", "searchable": false },
+            { "name": "PropZip", "label": "Property ZIP", "searchable": false },
+            { "name": "SalePrice", "label": "Sale Price", "searchable": false },
+            { "name": "LandAppr", "label": "Land Appraisal Value", "searchable": false },
+            { "name": "TotlAppr", "label": "Total Appraisal Value", "searchable": false },
+            { "name": "Acres", "label": "Acreage", "searchable": false },
+            { "name": "LUCode", "label": "Land Use Code", "searchable": false },
+            { "name": "STANPAR", "label": "State Parcel Number", "searchable": true },
+            { "name": "APN", "label": "Assessor Parcel Number", "searchable": true }
+          ],
+          "sampleQuery": "https://maps.nashville.gov/arcgis/rest/services/Cadastral/Parcels/MapServer/0/query?where=UPPER(Owner)+LIKE+UPPER('%25SMITH%25')&outFields=ParID,Owner,PropAddr,PropCity,SalePrice,TotlAppr&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://maps.nashville.gov/",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-17", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Metro Nashville GIS, Planning Department",
+        "url": "https://maps.nashville.gov/",
+        "email": null
+      },
+      "notes": "57 fields confirmed including ParID, DateEst, IsActive, FeatureType, Tract, Council, TaxDist, ParType, Owner, OwnDate, SaleCode, SaleSrc, ValidSale, OwnInstr, OwnAddr1/2/3, OwnCity, OwnState, OwnCountry, OwnZip, PropAddr, PropHouse, PropStreet, PropSuite, PropCity, PropState, PropZip, LegalDesc, PropInstr, PropDate, Front, Side, IsRegular, LUCode, LUDesc, AssessDate, PropFraction, StatedArea, SalePrice, Acres, LandAppr, ImprAppr, TotlAppr, LandAssd, ImprAssd, TotlAssd, STANPAR, DeededAcreage, APN. Owner query tested and confirmed: returns real Nashville addresses. Davidson County is a consolidated city-county with Nashville as the metro seat (pop. 715,000). APN is the assessor parcel number; STANPAR is the state parcel number. A separate Parcels_SP (State Plane) service exists at the same path with different spatial reference.",
+      "relatedPropertyCitySlug": "nashville"
+    },
+    {
+      "id": "tn-shelby",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Shelby",
+      "countySlug": "shelby-county",
+      "countyFips": "47157",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Shelby County ReGIS (Regional Geographic Information Systems)",
+        "url": "https://www.shelbycountytn.gov/467/REGIS-Regional-GIS",
+        "email": "ReGIS@shelbycountytn.gov"
+      },
+      "notes": "Shelby County (Memphis and suburbs; FIPS 47157) parcels are published by ReGIS (Regional Geographic Information Systems), the multi-jurisdictional GIS consortium the Shelby County Commission established in 2004 (https://www.shelbycountytn.gov/467/REGIS-Regional-GIS). The atlas lists no endpoint for Shelby: the endpoint was withheld from the atlas on 2026-10-17 pending ReGIS's written consent. The item information published with ReGIS's parcel service says: \"This data is owned by Shelby County Government and is for the sole use of ReGIS its participants and their authorized agents. This data may NOT be displayed publicly, sold or transferred to any other entity without the written consent of ReGIS.\" ReGIS's parcel server also fails a standard TLS handshake: on 2026-10-17 a default client was refused with \"unsafe legacy renegotiation disabled\", because the server still requires unsafe legacy TLS renegotiation. Contact ReGIS (below) about access.",
+      "coverage": {
+        "reason": "licence-restricted",
+        "summary": "ReGIS publishes Shelby County's parcels under terms that bar public display without its written consent, and we don't have that consent yet, so we don't index it. Contact ReGIS, or request it and we'll tell you if that changes.",
+        "checked": "2026-12-14"
+      }
+    },
+    {
+      "id": "tn-hamilton",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Hamilton",
+      "countySlug": "hamilton-county",
+      "countyFips": "47065",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.hamiltontn.gov/server/rest/services/Parcels/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PBA_NUM",
+              "label": "Parcel Book Account Number",
+              "searchable": true
+            },
+            {
+              "name": "GISLINK",
+              "label": "GIS Link (Parcel ID)",
+              "searchable": true
+            },
+            {
+              "name": "OWNERNAME1",
+              "label": "Owner Name 1",
+              "searchable": true
+            },
+            {
+              "name": "OWNERNAME2",
+              "label": "Owner Name 2",
+              "searchable": false
+            },
+            {
+              "name": "MASTNAME",
+              "label": "Owner Mailing Street Address",
+              "searchable": true
+            },
+            {
+              "name": "MALINE2",
+              "label": "Owner Mailing Line 2",
+              "searchable": false
+            },
+            {
+              "name": "MACITY",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "MASTATE",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "MAZIP",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "ADDRESS",
+              "label": "Site Address",
+              "searchable": true
+            },
+            {
+              "name": "STNAME",
+              "label": "Street Name",
+              "searchable": true
+            },
+            {
+              "name": "MAP",
+              "label": "Map Number",
+              "searchable": false
+            },
+            {
+              "name": "PARCEL",
+              "label": "Parcel Code",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://gis.hamiltontn.gov/server/rest/services/Parcels/MapServer/0/query?where=UPPER(OWNERNAME1)+LIKE+UPPER('%25SMITH%25')&outFields=PBA_NUM,OWNERNAME1,ADDRESS,GISLINK&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://gis.hamiltontn.gov/",
+          "status": "live",
+          "lastVerified": "2026-11-10",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-19", "basis": "newest-sale", "checked": "2026-12-26" },
+          "notes": "Read as of 2026-11-10 on the new host: 4 rows carry 'Update in Progress' in OWNERNAME1 while the county republishes them. The enrich path maps those to source-updating (refundable), not to an owner name."
+        }
+      ],
+      "contact": {
+        "department": "Hamilton County Geospatial Technology",
+        "url": "https://gis.hamiltontn.gov/",
+        "email": "GIS@HamiltonTN.gov"
+      },
+      "notes": "Hamilton County, Tennessee (Chattanooga; FIPS 47065), not to be confused with Hamilton County, Ohio (Cincinnati, 39061) or Hamilton County, Indiana (18057). The county serves its parcels, as of 2026-11-10, from gis.hamiltontn.gov/server (ArcGIS Server 11.3), Parcels MapServer layer 0; layer 1 is the same parcels as labels. The Live_Parcels service on mapsdev.hamiltontn.gov that this record listed until 2026-11-10 answers HTTP 522 (origin timed out). Read 2026-11-10: 170,205 parcels, OWNERNAME1 on all of them, the owner's mailing street MASTNAME on 170,193, MACITY on 170,201, MAZIP on 170,052 and the site ADDRESS on 170,201; UPPER(OWNERNAME1) LIKE '%SMITH%' returns 2,339, the sample query's predicate. PBA_NUM is the full parcel book and account number with internal spaces ('033157K N 00900P000'); GISLINK is the trimmed parcel ID ('033157K N 00900'). MASTNUM is blank on every row because MASTNAME holds the whole mailing street line, so MASTNUM is not listed. maxRecordCount 2000 with pagination, Map, Query and Data, and the server reflects the caller's Origin for CORS. Exemption column, not listed: EXEMPTCODE is not a search field. Terms: the layer, its service and its item information carry no license or copyright text; the county's GIS page says parcels are provided by the Office of the Assessor of Property and that the data 'should be viewed only as a representation of reality'."
+    },
+    {
+      "id": "tn-sullivan",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Sullivan",
+      "countySlug": "sullivan-county",
+      "countyFips": "47163",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.johnsoncitytn.org/arcgis/rest/services/ParcelPublishing/TaxParcels/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Tax Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "OWNER",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "OWNER2",
+              "label": "Owner Name 2",
+              "searchable": false
+            },
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID (GIS link, e.g. 082029B A 01600)",
+              "searchable": true
+            },
+            {
+              "name": "ID",
+              "label": "Parcel Display ID (e.g. 029B A 016.00)",
+              "searchable": true
+            },
+            {
+              "name": "ADDRESS",
+              "label": "Property Address (street name first, house number last)",
+              "searchable": true
+            },
+            {
+              "name": "MAILADDR",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "MAILCITY",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE",
+              "label": "Land Use",
+              "searchable": false
+            },
+            {
+              "name": "APPRAISAL",
+              "label": "Total Appraisal",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            }
+          ],
+          "scopeWhere": "COUNTYNAME='Sullivan County'",
+          "sampleQuery": "https://gis.johnsoncitytn.org/arcgis/rest/services/ParcelPublishing/TaxParcels/MapServer/0/query?where=COUNTYNAME%3D%27Sullivan%20County%27%20AND%20UPPER(OWNER)%20LIKE%20%27SMITH%25%27&outFields=OWNER,GISLINK,ID,ADDRESS,MAILADDR,MAILCITY&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "restricted",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=ec2949776f6448ef8e6401cc81a4d018",
+          "status": "live",
+          "lastVerified": "2026-10-03",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-09", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "City of Johnson City GIS Division (regional parcel layer covering Sullivan County)",
+        "url": "https://gis.johnsoncitytn.org/",
+        "email": null
+      },
+      "notes": "Sullivan County, Tennessee (county seat Blountville; Kingsport and Bristol) has no county-run public REST parcel layer with owner names. Its parcels are carried on the City of Johnson City's regional ParcelPublishing/TaxParcels MapServer layer 0 (Tax Parcels), which also holds Washington, Carter, Unicoi and neighbouring counties. Filter with COUNTYNAME='Sullivan County' (78,958 of the layer's 183,538 rows on 2026-10-03); the plain value 'Sullivan' matches nothing. About 313 Sullivan parcels (GISLINK starting 082) carry a NULL or different COUNTYNAME and fall outside this scope, roughly 0.4 percent; COUNTY_ID=82 catches them but admits 314 rows from outside the county, so the name scope stays. The owner is OWNER (with OWNER2); the parcel ID is GISLINK (e.g. 082029B A 01600) with ID as the display form (029B A 016.00), and PARID is NULL for Sullivan rows. ADDRESS stores the street name first and the house number last (EXAMPLE RD 123), so search on a street word: a number-first LIKE ('%123 EXAMPLE RD%') returns nothing, and only 647 of 78,737 Sullivan addresses start with a digit, so the free tools' address auto-lookup will miss most Sullivan addresses until they retry number-last. The owner mailing address is MAILADDR with MAILCITY, STATE and ZIP. CARDURL links each parcel to the state's TPAD property card. CORS reflects the request Origin (Access-Control-Allow-Origin echoed back, credentials true); a request without an Origin gets no CORS header. maxRecordCount is 2000. License: restricted. The ArcGIS item's license text reads: \"Read access only for all city staff. Delivered products are not to be resold by the purchaser for any reason and may not be reproduced without the written permission of the staff of the Johnson City GIS Division.\" The item and the REST endpoint are public, but the terms restrict resale and reproduction, so the atlas records only the query URL, stores no copy of the layer beyond the short-lived server cache every live query passes through, and serves this county by live query only; Leo reviewed and accepted that exposure on 2026-10-03. The data was last refreshed in October 2025. Sullivan County's own SULLIVAN service on ArcGIS Online has no owner field. The Tennessee Comptroller of the Treasury does publish a statewide property boundaries service (Tennessee_Property_Boundaries_Public_Use, 86 counties), but its description says it is not intended for commercial use, so it is not registered here; we asked the Comptroller for permission on 2026-11-01. Verified live 2026-10-03: owner SMITH returned rows (first row GISLINK 082029B A 01600, with a Kingsport mailing address)."
+    },
+    {
+      "id": "tn-montgomery",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Montgomery",
+      "countySlug": "montgomery-county",
+      "countyFips": "47125",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Montgomery County Assessor of Property",
+        "url": "http://montgomerytn.gov/assessor/gis",
+        "email": null
+      },
+      "notes": "Retired 2026-11-13, with the reason: the county's server answers our hosted servers with HTTP 403 every time, so we cannot serve this county. The server (gis.montgomerytn.gov, ArcGIS Server, behind Cloudflare) answers an ordinary home connection with HTTP 200 and the layer's metadata, and that was checked again on 2026-11-13 with a plain request. From the hosted servers this site's liveness probe and lookups run on, every probe on record failed with 403: 1,830 failures and no success. The home connection gets 200 with any User-Agent and the hosted servers get 403 every time, so the block follows where the request comes from, not what it says. A caller on its own machine can still reach the layer directly. Re-register the layer if the county stops blocking cloud hosts. Prior record (Montgomery County, Tennessee; Clarksville; FIPS 47125; verified 2026-10-14): PublicParcels MapServer layer 0 on the Assessor of Property's public GIS server, 99,941 rows on 2026-11-10; registered fields ParcelNo (e.g. 066E A 00600 000), GISLINK (063066E A 00600), PropertyAddress and PropertyCity only. On 2026-11-10 the layer also carried Owner1, Owner2, MailingAddress, MailCity, MailState and MailZip, which the record never listed. Rows are one per building card, not one per parcel, so a parcel with several buildings repeats its parcel id and situs. The layer's wkid is 102736 (Tennessee State Plane, US feet; latestWkid 2274); maxRecordCount 2000 with pagination. No license or terms are posted on the layer, its service, its item information or the assessor's pages. Re-checked 2026-12-14: the layer answers a home connection and another cloud network's fetcher (99,959 rows; Owner1 and mailing fields filled), so the 403 is specific to our hosted servers' network, and a probe from the hosted runtime has to settle it.",
+      "addedAt": "2026-10-14",
+      "coverage": {
+        "reason": "technical",
+        "summary": "Montgomery County's GIS server answers every request from our hosted servers with HTTP 403 (it blocks cloud hosts) though it answers a home connection, so we can't serve it and don't index it. Use the Assessor's GIS page, or request it and we'll tell you if that changes.",
+        "checked": "2026-12-14"
+      }
+    },
+    {
+      "id": "tn-knox",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Knox",
+      "countySlug": "knox-county",
+      "countyFips": "47093",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Knox County Property Assessor",
+        "url": "https://property.knoxcounty.org/",
+        "email": null
+      },
+      "notes": "Knox County, Tennessee (FIPS 47093). Tennessee's statewide parcel data excludes Knox County, as it does Rutherford and Williamson counties. The county's parcels are published by KGIS, the Knoxville-Knox County-KUB Geographic Information System, whose ArcGIS Server at www.kgis.org lists a Maps/GlobalSearch MapServer with a Parcels layer in its Geocortex site directories. On 2026-12-13 the REST directory and that layer answered HTTP 401 Unauthorized to one client and the site answered 403 to another, so no field list, record limit or cross-origin result could be read and the service is not open to anonymous queries. KGIS sells its data under a signed Data License Agreement that bars selling or distributing it to third parties (read from search snippets of its purchase page, which itself returned 404). A search on 2026-10-10 had found no public parcel query service. Parcel and owner records are available through the Knox County Property Assessor, and KGIS can be reached at kgis@kgis.org.",
+      "addedAt": "2026-10-17",
+      "coverage": {
+        "reason": "login-required",
+        "summary": "KGIS, the city-county GIS agency, publishes Knox County's parcels, but its map service needs a login and its data is sold under a license, so we don't index it. Search the Knox County Property Assessor's site, or request it and we'll tell you if that changes.",
+        "checked": "2026-12-14"
+      }
+    },
+    {
+      "id": "tn-williamson",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Williamson",
+      "countySlug": "williamson-county",
+      "countyFips": "47187",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Williamson County Property Assessor",
+        "url": "https://inigo.williamson-tn.org/property_search/",
+        "email": null
+      },
+      "notes": "Williamson County, Tennessee (Franklin, Brentwood; FIPS 47187). Tennessee's statewide parcel data excludes Williamson County, as it does Knox and Rutherford counties (re-checked 2026-11-21: the Comptroller's Parcel Data page names it, and the statewide layer holds no Williamson rows). The county's own ArcGIS server (arcgis2.williamson-tn.org) publishes two parcel copies, neither current: IDT/Historical_Parcels02162003, a 2003 copy, and IDT/DataPull, whose Parcels layers (4 and 10) carry owner names and mailing addresses for 100,369 parcels but whose newest transfer date is 2022-11-12. The county's online map names a parcel service (Williamson_Map_v10_LATEST1) that the public server does not run. This atlas uses neither copy, because owners would be four or more years out of date. Parcel and owner records are available through the Williamson County Property Assessor's property data search.",
+      "addedAt": "2026-10-17",
+      "coverage": {
+        "reason": "data-stale",
+        "summary": "Tennessee's statewide parcel data leaves out Williamson County, and the county's public parcel layers are old copies (the newest from 2022), so we don't index it. Search the county Property Assessor's site, or request it and we'll tell you if that changes.",
+        "checked": "2026-12-14"
+      }
+    },
+    {
+      "id": "tn-rutherford",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Rutherford",
+      "countySlug": "rutherford-county",
+      "countyFips": "47149",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/Parcel_Data/FeatureServer/1",
+          "serviceType": "FeatureServer",
+          "layerIndex": 1,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ParcelID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PropertyID",
+              "label": "Property ID (CAMA number)",
+              "searchable": false
+            },
+            {
+              "name": "GISLINK",
+              "label": "GIS Link (parcel key)",
+              "searchable": false
+            },
+            {
+              "name": "Owner1",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "Owner2",
+              "label": "Owner Name 2",
+              "searchable": false
+            },
+            {
+              "name": "Owner3",
+              "label": "Owner Name 3",
+              "searchable": false
+            },
+            {
+              "name": "FormattedLocation",
+              "label": "Property Address",
+              "searchable": true
+            },
+            {
+              "name": "LocationCity",
+              "label": "Property City",
+              "searchable": false
+            },
+            {
+              "name": "LocationZip",
+              "label": "Property ZIP",
+              "searchable": false
+            },
+            {
+              "name": "MailingAddress",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "MailingAddress2",
+              "label": "Owner Mailing Address Line 2",
+              "searchable": false
+            },
+            {
+              "name": "MailingCity",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "MailingState",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "MailingZipCode",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "TotalAssessedValue",
+              "label": "Total Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "TotalValue",
+              "label": "Total Appraised Value",
+              "searchable": false
+            },
+            {
+              "name": "CALCACRES",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "YearBuilt",
+              "label": "Year Built",
+              "searchable": false
+            },
+            {
+              "name": "SaleDate",
+              "label": "Last Sale Date",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://services5.arcgis.com/A5C0MR9xfkxVRwat/arcgis/rest/services/Parcel_Data/FeatureServer/1/query?where=UPPER(Owner1)%20LIKE%20%27%25SMITH%25%27&outFields=Owner1,ParcelID,FormattedLocation,MailingAddress,MailingCity&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "unknown",
+          "licenseUrl": "https://maps.murfreesborotn.gov/PublicGIS/configs/Splash/config_widgets_Splash_Widget_14.json",
+          "status": "live",
+          "lastVerified": "2026-11-22",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-04", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "City of Murfreesboro GIS Department (publisher of this county-wide parcel layer); CAMA records come from the Rutherford County Property Assessor",
+        "url": "https://maps.murfreesborotn.gov/PublicGIS/",
+        "email": null
+      },
+      "notes": "Rutherford County, Tennessee (county seat Murfreesboro; FIPS 47149). The publisher is the City of Murfreesboro, not the County Property Assessor. The county runs no parcel REST service we found, and the Tennessee Comptroller's statewide parcel data leaves Rutherford out (it is one of nine counties the Comptroller excludes). The city's ArcGIS Online organization serves the item 'Parcel Data' (service item f3ec2bfab6d745eaa81498c5c0406d1b, last edited 2026-11-04), described as parcel and special-interest property data for Rutherford County; layer 1, 'Parcels', is the one registered. Layer 0, 'Special Interest', carries the same CAMA columns and is not registered. The layer carries the whole county, not the city alone: 123,334 parcels on 2026-11-22, every row with COUNTY = '075', and LocationCity spans Murfreesboro 72,367, Smyrna 21,603, La Vergne 12,612, Christiana 5,246, Rockvale 3,234, Lascassas 2,368, Eagleville 1,471, Bell Buckle 909, Readyville 892, Milton 586, Mount Juliet 541, Nolensville 541, Arrington 273, College Grove 198, Unionville 80, Lebanon 34, Shelbyville 17, Auburntown 1 and 22 rows labelled Rutherford County. The owner is Owner1, with Owner2 and Owner3 for further owners; the owner mailing address is MailingAddress (street line), MailingAddress2, MailingCity, MailingState and MailingZipCode. Owner1, MailingAddress, MailingCity and MailingZipCode are non-blank on 122,995 rows (the other 339 parcels carry no CAMA record), MailingState on 122,992, and MailingAddress2 carries a second line on 201; Owner2 is filled on 58,790 and Owner3 on 5,575. The site address is FormattedLocation (house number and street, no city; LocationCity and LocationZip hold the rest), non-blank on the same 122,995 rows; STREETADDRESS is filled on only 48 rows and is not used. The parcel id is ParcelID (digits, letters and dashes in a map-group-parcel form; 122,995 rows), with PropertyID as the numeric CAMA id and GISLINK and GISKEY as alternate forms. Verified 2026-11-22 with Origin https://urbankitstudio.com: an exact ParcelID query returns 1 row, an exact PropertyID query 1, Owner1 LIKE %SMITH% counts 1,205 rows, FormattedLocation LIKE %MAIN% 403, and a point query on a parcel's centroid returns that parcel. maxRecordCount 2000 with pagination (an OBJECTID-ordered second page of three follows the first without overlap); capabilities Query and Extract; CORS answers Access-Control-Allow-Origin * on the layer and on queries. Native spatial reference: Tennessee State Plane feet (WKID 2274), so a point query passes inSR=4326. Buffer distance: the server converts a point buffer's distance from metres to feet and then reads the feet as metres, so distance=30 with units=esriSRUnit_Meter searches about 98.4 m. Measured 2026-11-22 against polygon circles sent in its place: on 20 parcel centroids the 30 m buffer returned a median of 23.5 parcels against 3.5 for a true 30 m circle, and on 8 others it matched a 98.4 m circle to within one parcel at every point. Send a polygon when the distance matters. Currency: the newest SaleDate is 2026-10-30 and the newest MODIFYDATE 2026-11-03; the service says it was last edited 2026-11-04. Terms: no license is published. The item's license and access fields are blank, and the only terms found are the City of Murfreesboro GIS data disclaimer shown on its PublicGIS viewer (maps.murfreesborotn.gov/PublicGIS), which says the data is developed from information deemed reliable, that by accepting it the user absolves the City from any liability related to its use for any purpose, that it is not a legal conveyance or boundary survey, and that it may change without notice. That is a warranty and liability disclaimer. It grants no license and states no commercial use, resale or attribution term, so the license is recorded as unknown and is not called open data. The disclaimer text is read at the licenseUrl. We have not asked the City GIS Department about commercial or paid use; because the publisher is the city and not the Assessor, a courtesy question to it is open. Informational only and not a survey: verify with the Rutherford County Property Assessor (https://secured.rutherfordcountytn.gov/OFS/WP/Home).",
+      "addedAt": "2026-10-17"
+    },
+    {
+      "id": "tn-carter",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Carter",
+      "countySlug": "carter-county",
+      "countyFips": "47019",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.johnsoncitytn.org/arcgis/rest/services/ParcelPublishing/TaxParcels/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Tax Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "OWNER", "label": "Owner Name", "searchable": true },
+            { "name": "OWNER2", "label": "Owner Name 2", "searchable": false },
+            { "name": "GISLINK", "label": "Parcel ID (GIS link, e.g. 010034N B 00800)", "searchable": true },
+            { "name": "ID", "label": "Parcel Display ID (e.g. 034N B 008.00)", "searchable": true },
+            { "name": "ADDRESS", "label": "Property Address (street name first, house number last)", "searchable": true },
+            { "name": "MAILADDR", "label": "Owner Mailing Address", "searchable": true },
+            { "name": "MAILCITY", "label": "Owner Mailing City", "searchable": false },
+            { "name": "LANDUSE", "label": "Land Use", "searchable": false },
+            { "name": "APPRAISAL", "label": "Total Appraisal", "searchable": false },
+            { "name": "CALC_ACRE", "label": "Calculated Acreage", "searchable": false }
+          ],
+          "scopeWhere": "COUNTYNAME='Carter County'",
+          "sampleQuery": "https://gis.johnsoncitytn.org/arcgis/rest/services/ParcelPublishing/TaxParcels/MapServer/0/query?where=COUNTYNAME%3D%27Carter%20County%27%20AND%20UPPER(OWNER)%20LIKE%20%27%25SMITH%25%27&outFields=OWNER,GISLINK,ID,ADDRESS,MAILADDR,MAILCITY&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "restricted",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=ec2949776f6448ef8e6401cc81a4d018",
+          "status": "live",
+          "lastVerified": "2026-11-21",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-08", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "City of Johnson City GIS Division (regional parcel layer covering Carter County); parcel maps maintained by the Tennessee Comptroller of the Treasury, Division of Property Assessments",
+        "url": "https://gis.johnsoncitytn.org/",
+        "email": null
+      },
+      "notes": "Carter County, Tennessee (county seat Elizabethton; FIPS 47019) was searched on the site in November 2026. The county runs no public parcel REST layer of its own (ArcGIS Online searches on 2026-11-21 found only third-party copies). Its parcels are carried on the City of Johnson City's regional ParcelPublishing/TaxParcels MapServer layer 0, the same layer the Sullivan County record uses, which also holds Washington, Sullivan and Unicoi counties. Filter with COUNTYNAME='Carter County' (32,108 rows on 2026-11-21, 31,951 with an owner); 45 parcels whose GISLINK starts 010 carry a NULL or different COUNTYNAME and fall outside this scope (about 0.1 percent), and COUNTY_ID=10 returns a wider 32,189, so the name scope stays. The owner is OWNER (with OWNER2); the parcel ID is GISLINK (e.g. 010034N B 00800) with ID as the display form (034N B 008.00). ADDRESS stores the street name first and the house number last, so search on a street word. The owner mailing address is MAILADDR (31,963 rows) with MAILCITY, STATE and ZIP. CARDURL links each parcel to the state's TPAD property card. CORS reflects the request Origin. maxRecordCount 2000. Currency: the newest last_edited_date on Carter rows is 2026-09-18. License: restricted. The service's license text reads: \"Read access only for all city staff. Delivered products are not to be resold by the purchaser for any reason and may not be reproduced without the written permission of the staff of the Johnson City GIS Division.\" As for Sullivan, the atlas records only the query URL and serves the county by live query only, and paid lookups are off. The Tennessee Comptroller of the Treasury maintains Carter's property maps (Carter is not one of the nine counties it excludes) and its statewide 'Tennessee Property Boundaries Public Use' layer holds 32,019 Carter parcels (COUNTY_ID=10), but that service says it is not intended for commercial use; the Comptroller's weekly shapefile, which its Parcel Data page says any company may use 'including consumption in a commercial application/software', is the route for paid lookups once hosted (https://comptroller.tn.gov/office-functions/pa/gisredistricting/redistricting-and-land-use-maps/parcel-data.html; the Comptroller's statewide answer of 2026-11-04). Until then paid lookups stay off under the Johnson City license; we have not asked the City or the county for permission. Verified 2026-11-21: a scoped count, an owner LIKE query (429 rows for %SMITH%), an ADDRESS LIKE query (126 rows for MAIN) and an exact GISLINK round trip.",
+      "addedAt": "2026-11-21"
+    },
+    {
+      "id": "tn-cumberland",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Cumberland",
+      "countySlug": "cumberland-county",
+      "countyFips": "47035",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services1.arcgis.com/EMZFDxQzNQloLbAf/arcgis/rest/services/Parcels_CAMA/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_CAMA",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID (GIS link)",
+              "searchable": true
+            },
+            {
+              "name": "PARCELID",
+              "label": "Parcel Number with the tax year at the end",
+              "searchable": true
+            },
+            {
+              "name": "ADDRESS",
+              "label": "Property Address (street name first, house number last)",
+              "searchable": true
+            },
+            {
+              "name": "CITY",
+              "label": "Property City (with a city code)",
+              "searchable": false
+            },
+            {
+              "name": "APPRAISAL",
+              "label": "Appraised Value",
+              "searchable": false
+            },
+            {
+              "name": "SALEDATE",
+              "label": "Sale Date",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services1.arcgis.com/EMZFDxQzNQloLbAf/arcgis/rest/services/Parcels_CAMA/FeatureServer/0/query?where=UPPER(ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=GISLINK,ADDRESS&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://comptroller.tn.gov/office-functions/pa/gisredistricting/redistricting-and-land-use-maps/parcel-data.html",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2022-12-28",
+            "basis": "newest-sale",
+            "checked": "2026-12-27"
+          }
+        }
+      ],
+      "ownerFieldNote": {
+        "body": "We chose to leave out every owner's name and mailing address in Cumberland County. Since January 1, 2023, Tennessee homeowners can ask the assessor to show UNLISTED instead of their name in the online record of the home they live in (T.C.A. 67-5-517). The data we can read ends in December 2022, so it doesn't show who asked. You can still look up a property by its address or parcel number. For the owner, ask the Cumberland County Assessor of Property.",
+        "source": {
+          "label": "Tennessee Code 67-5-517, the term UNLISTED in online property records",
+          "url": "https://codes.findlaw.com/tn/title-67-taxes-and-licenses/tn-code-sect-67-5-517/"
+        }
+      },
+      "contact": {
+        "department": "Cumberland County Assessor of Property",
+        "url": "https://cumberlandcountytn.gov/directory/assessor-of-property/",
+        "email": null,
+        "phone": "(931) 484-5745"
+      },
+      "notes": "Cumberland County, Tennessee (FIPS 47035). Published by the Upper Cumberland Development District on ArcGIS Online, in the layer 'Parcels_CAMA'. On 2026-12-27 the layer had 65,403 rows, with a property address (column 'ADDRESS') on 65,388 (over 99%). It also has columns for the owner's name and mailing address, but we don't read, search or show them. The property address puts the street name first and the house number last, so 123 Main St is 'MAIN ST 123'. Write it that way in our Parcel Lookup tool and when you query the layer yourself. In our other searches you can type 123 Main St. About 47,900 of the addresses have a house number. Use 'GISLINK' as the parcel number. The column 'PARCELID' has the tax year at the end, so it changes every year. The newest sale in the layer is dated 2022-12-28. That's about four years ago, so treat the data as outdated. As a test, a search for MAIN in the property address matched 398 rows on 2026-12-30. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer. The data comes from the Tennessee Comptroller of the Treasury, who says that anyone can use the state's parcel data for any purpose, including commercial use. Check a result with the Cumberland County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-24",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "UrbanKit Studio chose to leave out all owner names in Cumberland County. Since January 1, 2023, Tennessee homeowners can ask the assessor to show UNLISTED instead of their name in the online record of the home they live in. This copy of the data ends in December 2022, so it doesn't show who asked. You can still look up a parcel by its address or parcel number. For the owner, ask the Cumberland County Assessor of Property.",
+            "citation": "T.C.A. 67-5-517",
+            "sourceUrl": "https://codes.findlaw.com/tn/title-67-taxes-and-licenses/tn-code-sect-67-5-517/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "UrbanKit Studio chose to leave out all owner mailing addresses in Cumberland County. Since January 1, 2023, Tennessee homeowners can ask the assessor to show UNLISTED instead of their name in the online record of the home they live in. This copy of the data ends in December 2022, so it doesn't show who asked. A mailing address can lead to one of these owners, so it's left out too. You can still look up a parcel by its address or parcel number. For the owner, ask the Cumberland County Assessor of Property.",
+            "citation": "T.C.A. 67-5-517",
+            "sourceUrl": "https://codes.findlaw.com/tn/title-67-taxes-and-licenses/tn-code-sect-67-5-517/"
+          }
+        }
+      }
+    },
+    {
+      "id": "tn-coffee",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Coffee",
+      "countySlug": "coffee-county",
+      "countyFips": "47031",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services5.arcgis.com/PCqaN0DanqMk18pL/arcgis/rest/services/PARCELS/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "PARCELS",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PARCELID",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID used on the map",
+              "searchable": true
+            },
+            {
+              "name": "OWNER",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "OWNER2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "ST_NUM",
+              "label": "House Number",
+              "searchable": true
+            },
+            {
+              "name": "STREET",
+              "label": "Street Name",
+              "searchable": true
+            },
+            {
+              "name": "MAILADDR",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "MAILCITY",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "STATE",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "ZIP",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Acres",
+              "searchable": false
+            },
+            {
+              "name": "PROPTYPE",
+              "label": "Property Type",
+              "searchable": false
+            },
+            {
+              "name": "APPRAISAL",
+              "label": "Appraised Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "confidentialFlag": {
+            "field": "UNLISTOWN",
+            "values": [
+              "Y"
+            ],
+            "safeValues": [
+              "N"
+            ]
+          },
+          "sampleQuery": "https://services5.arcgis.com/PCqaN0DanqMk18pL/arcgis/rest/services/PARCELS/FeatureServer/0/query?where=UPPER(OWNER)%20LIKE%20UPPER('%25SMITH%25')%20AND%20CAST(UNLISTOWN%20AS%20VARCHAR(255))%20NOT%20LIKE%20'%25Y%25'%20AND%20UNLISTOWN%20IN%20('N')&outFields=PARCELID,OWNER,ST_NUM,STREET,MAILADDR,UNLISTOWN&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://coffeecountytn.gov/259/Property-Record-Information",
+          "status": "live",
+          "lastVerified": "2026-12-24",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2025-11", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Coffee County Assessor of Property",
+        "url": "https://coffeecountytn.gov/259/Property-Record-Information",
+        "email": null,
+        "phone": "(931) 723-5126"
+      },
+      "notes": "Coffee County, Tennessee (FIPS 47031). Published by the county on ArcGIS Online, in the layer 'PARCELS'. On 2026-12-24 the layer had 32,297 rows, with the owner (column 'OWNER') on every row, the owner's mailing address on 31,017 (96%) and a site address with a house number on 24,896 (77%). The house number and the street name are in separate columns ('ST_NUM' and 'STREET'), so compare both. There are spaces in front of the number, so search for house number 123 with LIKE '% 123'. The parcel number is in the column 'PARCELID'. The county marks 23 rows as unlisted (column 'UNLISTOWN'), so our tools hide the owner, the mailing address and the site address on them. Do the same if you query the layer yourself. The layer's newest row was updated on 2026-02-05. As a test, an owner search for SMITH matched 364 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the data is for reference and general information only, without a guarantee of accuracy, and no other limit on use is posted. Check a result with the Coffee County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "tn-humphreys",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Humphreys",
+      "countySlug": "humphreys-county",
+      "countyFips": "47085",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services3.arcgis.com/pXGyp7DHTIE4RXOJ/arcgis/rest/services/Humphreys_Parcels_2025/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Humphreys_Parcels_2025",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PARCELID",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID used on the map",
+              "searchable": true
+            },
+            {
+              "name": "OWNER",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "OWNER2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "ADDRESS",
+              "label": "Property Address (street name first, house number last)",
+              "searchable": true
+            },
+            {
+              "name": "CITY",
+              "label": "Site City",
+              "searchable": false
+            },
+            {
+              "name": "MAILADDR",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "MAILCITY",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "STATE",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "ZIP",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Acres",
+              "searchable": false
+            },
+            {
+              "name": "CLASS",
+              "label": "Property Class",
+              "searchable": false
+            },
+            {
+              "name": "APPRAISAL",
+              "label": "Appraised Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services3.arcgis.com/pXGyp7DHTIE4RXOJ/arcgis/rest/services/Humphreys_Parcels_2025/FeatureServer/0/query?where=UPPER(OWNER)%20LIKE%20UPPER('%25SMITH%25')&outFields=PARCELID,OWNER,ADDRESS,MAILADDR&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=12bc1894d439420fa35c1ade4f758a96",
+          "status": "live",
+          "lastVerified": "2026-12-24",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2025-01-29", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Humphreys County Assessor of Property",
+        "url": null,
+        "email": null,
+        "phone": "(931) 296-2919"
+      },
+      "notes": "Humphreys County, Tennessee (FIPS 47085). Published by the Greater Nashville Regional Council on ArcGIS Online, in the layer 'Humphreys_Parcels_2025'. On 2026-12-24 the layer had 13,719 rows, with the owner (column 'OWNER') on 13,461 (98%), the owner's mailing address on 12,962 (94%) and a property address on 13,469 (98%). The property address (column 'ADDRESS') puts the street name first and the house number last, so 123 Main St is 'MAIN ST 123'. Write it that way in our Parcel Lookup tool and when you query the layer yourself. In our other searches you can type 123 Main St. You can also search by owner or parcel number. The parcel number is in the column 'PARCELID'. The newest sale in the layer is dated 2025-01-29. As a test, an owner search for SMITH matched 187 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer, on its ArcGIS page or on the map pages that show it. Check a result with the Humphreys County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "tn-jefferson",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Jefferson",
+      "countySlug": "jefferson-county",
+      "countyFips": "47089",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services7.arcgis.com/in9ruKxwZKI20efQ/arcgis/rest/services/Parcel_Upload/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_CAMA_A",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PARCELID",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID used on the map",
+              "searchable": true
+            },
+            {
+              "name": "OWNER",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "OWNER2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "ST_NUM",
+              "label": "House Number",
+              "searchable": true
+            },
+            {
+              "name": "STREET",
+              "label": "Street Name",
+              "searchable": true
+            },
+            {
+              "name": "MAILADDR",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "MAILCITY",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "STATE",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "ZIP",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Acres",
+              "searchable": false
+            },
+            {
+              "name": "PROPTYPE",
+              "label": "Property Type",
+              "searchable": false
+            },
+            {
+              "name": "APPRAISAL",
+              "label": "Appraised Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 1000,
+          "confidentialFlag": {
+            "field": "UNLISTOWN",
+            "values": [
+              "Y"
+            ],
+            "safeValues": [
+              "N"
+            ]
+          },
+          "sampleQuery": "https://services7.arcgis.com/in9ruKxwZKI20efQ/arcgis/rest/services/Parcel_Upload/FeatureServer/0/query?where=UPPER(OWNER)%20LIKE%20UPPER('%25SMITH%25')%20AND%20CAST(UNLISTOWN%20AS%20VARCHAR(255))%20NOT%20LIKE%20'%25Y%25'%20AND%20UNLISTOWN%20IN%20('N')&outFields=PARCELID,OWNER,ST_NUM,STREET,MAILADDR,UNLISTOWN&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://jcgiscb.maps.arcgis.com/apps/webappviewer/index.html?id=5930ce17556a4d81a69c6c5a34d70b74",
+          "status": "live",
+          "lastVerified": "2026-12-24",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-11", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Jefferson County Assessor of Property",
+        "url": "https://www.jeffersoncountytn.gov",
+        "email": null,
+        "phone": "(865) 397-3326"
+      },
+      "notes": "Jefferson County, Tennessee (FIPS 47089). Published by the county on ArcGIS Online, in the layer 'Parcels_CAMA_A'. On 2026-12-24 the layer had 35,418 rows, with the owner (column 'OWNER') on 34,897 (99%), the owner's mailing address on 34,811 (98%) and a site address with a house number on 24,840 (70%). The house number and the street name are in separate columns ('ST_NUM' and 'STREET'), so compare both. There are spaces in front of the number, so search for house number 123 with LIKE '% 123'. The parcel number is in the column 'PARCELID'. The county marks 18 rows as unlisted (column 'UNLISTOWN'), so our tools hide the owner, the mailing address and the site address on them. Do the same if you query the layer yourself. The layer's newest row was updated on 2026-11-24. As a test, an owner search for SMITH matched 344 rows. If you write code against the layer, its server returns at most 1,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the publisher disclaims accuracy and liability, and posts no limit on use. Check a result with the Jefferson County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "tn-marshall",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Marshall",
+      "countySlug": "marshall-county",
+      "countyFips": "47117",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services8.arcgis.com/E68Q0SbRw4wetYwA/arcgis/rest/services/Marshall_Co_Parcels_w_Assessment_Public_Data_view/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "outputLayer",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PARCELID",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "OWNER",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "OWNER2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "ADDRESS",
+              "label": "Property Address (street name first, house number last)",
+              "searchable": true
+            },
+            {
+              "name": "CITY",
+              "label": "Site City",
+              "searchable": false
+            },
+            {
+              "name": "DISPLAY_AC",
+              "label": "Acres",
+              "searchable": false
+            },
+            {
+              "name": "CLASS",
+              "label": "Property Class",
+              "searchable": false
+            },
+            {
+              "name": "SUBDIV",
+              "label": "Subdivision",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services8.arcgis.com/E68Q0SbRw4wetYwA/arcgis/rest/services/Marshall_Co_Parcels_w_Assessment_Public_Data_view/FeatureServer/0/query?where=UPPER(OWNER)%20LIKE%20UPPER('%25SMITH%25')&outFields=PARCELID,OWNER,ADDRESS&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://experience.arcgis.com/experience/213a6b844d3b401e885f4f645b9714af",
+          "status": "live",
+          "lastVerified": "2026-12-24",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-11-05", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Marshall County Assessor of Property",
+        "url": "https://marshallcountytn.gov",
+        "email": null,
+        "phone": "(931) 359-3238"
+      },
+      "notes": "Marshall County, Tennessee (FIPS 47117). Published by the City of Lewisburg's Planning and Codes Department on ArcGIS Online, in the layer 'outputLayer'. On 2026-12-24 the layer had 19,779 rows, with the owner (column 'OWNER') on 19,276 (97%) and a property address on 19,279 (97%). The property address (column 'ADDRESS') puts the street name first and the house number last, so 123 Main St is 'MAIN ST 123'. Write it that way in our Parcel Lookup tool and when you query the layer yourself. In our other searches you can type 123 Main St. You can also search by owner or parcel number. The layer has no mailing address. The parcel number is in the column 'PARCELID'. ArcGIS shows that the layer was last edited on 2026-11-05. As a test, an owner search for SMITH matched 206 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the data is for reference and general information only, without a guarantee of accuracy, and no other limit on use is posted. Check a result with the Marshall County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "tn-washington",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Washington",
+      "countySlug": "washington-county",
+      "countyFips": "47179",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services3.arcgis.com/nLnrKGwI08veJ5uu/arcgis/rest/services/Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PARID",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID used on the map",
+              "searchable": true
+            },
+            {
+              "name": "OWNER",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "OWNER2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "ST_NUM",
+              "label": "House Number",
+              "searchable": true
+            },
+            {
+              "name": "STREET",
+              "label": "Street Name",
+              "searchable": true
+            },
+            {
+              "name": "MAILADDR",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "MAILCITY",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "STATE",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "ZIP",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Acres",
+              "searchable": false
+            },
+            {
+              "name": "PROPTYPE",
+              "label": "Property Type",
+              "searchable": false
+            },
+            {
+              "name": "APPRAISAL",
+              "label": "Appraised Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "confidentialFlag": {
+            "field": "UNLISTOWN",
+            "values": [
+              "Y"
+            ],
+            "safeValues": [
+              "N"
+            ]
+          },
+          "sampleQuery": "https://services3.arcgis.com/nLnrKGwI08veJ5uu/arcgis/rest/services/Parcels/FeatureServer/0/query?where=UPPER(OWNER)%20LIKE%20UPPER('%25SMITH%25')%20AND%20CAST(UNLISTOWN%20AS%20VARCHAR(255))%20NOT%20LIKE%20'%25Y%25'%20AND%20UNLISTOWN%20IN%20('N')&outFields=PARID,OWNER,ST_NUM,STREET,MAILADDR,UNLISTOWN&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=25ef68648dd048a2b1a8ee7ad499eb37",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-19", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Washington County Assessor of Property",
+        "url": "https://www.washingtoncountytn.org",
+        "email": null,
+        "phone": "(423) 753-1670"
+      },
+      "notes": "Washington County, Tennessee (FIPS 47179). Published by the county on ArcGIS Online, in the layer 'Parcels'. On 2026-12-26 the layer had 61,533 rows, with the owner (column 'OWNER') on 61,164 (99%), the owner's mailing address (column 'MAILADDR') on 61,157 (99%) and a property address with a house number on 52,610 (85%). The house number and the street name are in separate columns ('ST_NUM' and 'STREET'), so compare both. There are spaces in front of the number, so search for house number 123 with LIKE '% 123'. The parcel number is in the column 'PARID'. Another column, 'PARCELID', has the same number with the tax year at the end, so it changes every year. The county marks 39 rows as unlisted (column 'UNLISTOWN'), so our tools hide the owner, the mailing address and the site address on them. Do the same if you query the layer yourself. The layer's newest row was updated on 2026-12-19. As a test, an owner search for SMITH matched 619 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the county opens the data to the general public at their own risk, without a warranty, and no limit on use is posted. Check a result with the Washington County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "tn-cannon",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Cannon",
+      "countySlug": "cannon-county",
+      "countyFips": "47015",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services1.arcgis.com/EMZFDxQzNQloLbAf/arcgis/rest/services/Cannon_Parcels_250708/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Cannon_Parcels_250708",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID (GIS link)",
+              "searchable": true
+            },
+            {
+              "name": "OWNER",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "OWNER2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "ADDRESS",
+              "label": "Property Address (street name first, house number last)",
+              "searchable": true
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services1.arcgis.com/EMZFDxQzNQloLbAf/arcgis/rest/services/Cannon_Parcels_250708/FeatureServer/0/query?where=UPPER(OWNER)%20LIKE%20UPPER('%25SMITH%25')&outFields=GISLINK,OWNER,ADDRESS&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=040d2570205c46e39d80af89924c1f85",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2025-07-08", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Cannon County Assessor of Property",
+        "url": "https://www.cannoncountytn.gov/",
+        "email": null,
+        "phone": "(615) 563-5437"
+      },
+      "notes": "Cannon County, Tennessee (FIPS 47015). Published by the Upper Cumberland Development District on ArcGIS Online, in the layer 'Cannon_Parcels_250708'. On 2026-12-26 the layer had 8,517 rows, with the owner (column 'OWNER') on 8,385 (98%) and a property address (column 'ADDRESS') on 8,385 (98%). The property address puts the street name first and the house number last, so 123 Main St is 'MAIN ST 123'. Write it that way in our Parcel Lookup tool and when you query the layer yourself. In our other searches you can type 123 Main St. The layer has no mailing address. The parcel number is in the column 'GISLINK'. The layer has no date column. ArcGIS shows that it was last edited on 2025-07-08. Its owner names can be older than that. As a test, an owner search for SMITH matched 156 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer or on its ArcGIS page. Check a result with the Cannon County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "tn-bledsoe",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Bledsoe",
+      "countySlug": "bledsoe-county",
+      "countyFips": "47007",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/Parcels_Joined_3_7_25/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_Joined_3_7_25",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID (GIS link)",
+              "searchable": true
+            },
+            {
+              "name": "PARCELID",
+              "label": "Parcel Number with the tax year at the end",
+              "searchable": true
+            },
+            {
+              "name": "OWNER",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "OWNER2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "ADDRESS",
+              "label": "Property Address (street name first, house number last)",
+              "searchable": true
+            },
+            {
+              "name": "MAILADDR",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "MAILCITY",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "STATE",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "ZIP",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "APPRAISAL",
+              "label": "Appraised Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/Parcels_Joined_3_7_25/FeatureServer/0/query?where=UPPER(OWNER)%20LIKE%20UPPER('%25SMITH%25')&outFields=GISLINK,OWNER,ADDRESS,MAILADDR&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=c553109a5ed3462fadb766c0e8308806",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2025-02-27", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Bledsoe County Assessor of Property",
+        "url": null,
+        "email": null,
+        "phone": "(423) 447-6548"
+      },
+      "notes": "Bledsoe County, Tennessee (FIPS 47007). Published by the Southeast Tennessee Development District on ArcGIS Online, in the layer 'Parcels_Joined_3_7_25'. On 2026-12-26 the layer had 11,387 rows, with the owner (column 'OWNER') on 11,170 (98%), the owner's mailing address (column 'MAILADDR') on 11,163 (98%) and a property address (column 'ADDRESS') on 11,169 (98%). The property address puts the street name first and the house number last, so 123 Main St is 'MAIN ST 123'. Write it that way in our Parcel Lookup tool and when you query the layer yourself. In our other searches you can type 123 Main St. About 6,200 of the addresses have a house number. Use 'GISLINK' as the parcel number. The column 'PARCELID' has the tax year at the end, so it changes every year. The newest sale in the layer is dated 2025-02-27. That's more than 18 months ago, so treat the data as outdated. As a test, an owner search for SMITH matched 278 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer or on its ArcGIS page. Check a result with the Bledsoe County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "tn-mcminn",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "McMinn",
+      "countySlug": "mcminn-county",
+      "countyFips": "47107",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/McMinn_Parcels_Joined_3_7_25/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "McMinn_Parcels_Joined_3_7_25",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID (GIS link)",
+              "searchable": true
+            },
+            {
+              "name": "PARCELID",
+              "label": "Parcel Number with the tax year at the end",
+              "searchable": true
+            },
+            {
+              "name": "OWNER",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "OWNER2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "ADDRESS",
+              "label": "Property Address (street name first, house number last, behind a hyphen)",
+              "searchable": true
+            },
+            {
+              "name": "MAILADDR",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "MAILCITY",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "STATE",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "ZIP",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "APPRAISAL",
+              "label": "Appraised Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/McMinn_Parcels_Joined_3_7_25/FeatureServer/0/query?where=UPPER(OWNER)%20LIKE%20UPPER('%25SMITH%25')&outFields=GISLINK,OWNER,ADDRESS,MAILADDR&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=22424290f7a04f04984547f5cabd9833",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2025-02-16", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "McMinn County Assessor of Property",
+        "url": null,
+        "email": null,
+        "phone": "(423) 745-2743"
+      },
+      "notes": "McMinn County, Tennessee (FIPS 47107). Published by the Southeast Tennessee Development District on ArcGIS Online, in the layer 'McMinn_Parcels_Joined_3_7_25'. On 2026-12-26 the layer had 31,430 rows, with the owner (column 'OWNER') on 31,113 (99%), the owner's mailing address (column 'MAILADDR') on 31,106 (99%) and a property address (column 'ADDRESS') on 31,112 (99%). The property address puts the street name first and the house number last, with a hyphen between them. 123 Main St is 'MAIN ST-123', and CO RD 130-456 is number 456 on County Road 130. Write it that way when you query the layer yourself. Our paid lookup and API read it when you type 123 Main St. The address search on our free pages can't read it yet, so search there by owner or parcel number. 23,007 of the addresses have a house number. Use 'GISLINK' as the parcel number. The column 'PARCELID' has the tax year at the end, so it changes every year. The newest sale in the layer is dated 2025-02-16. That's more than 18 months ago, so treat the data as outdated. As a test, an owner search for SMITH matched 351 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer or on its ArcGIS page. Check a result with the McMinn County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "tn-marion",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Marion",
+      "countySlug": "marion-county",
+      "countyFips": "47115",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/Parcels_Joined_372025/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_Joined_372025",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID (GIS link)",
+              "searchable": true
+            },
+            {
+              "name": "PARCELID",
+              "label": "Parcel Number with the tax year at the end",
+              "searchable": true
+            },
+            {
+              "name": "OWNER",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "OWNER2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "ADDRESS",
+              "label": "Property Address (street name first, house number last)",
+              "searchable": true
+            },
+            {
+              "name": "MAILADDR",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "MAILCITY",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "STATE",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "ZIP",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "APPRAISAL",
+              "label": "Appraised Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/Parcels_Joined_372025/FeatureServer/0/query?where=UPPER(OWNER)%20LIKE%20UPPER('%25SMITH%25')&outFields=GISLINK,OWNER,ADDRESS,MAILADDR&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=d882f034ce34410caf7e11ccfe77c88a",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2025-02-26", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Marion County Assessor of Property",
+        "url": null,
+        "email": null,
+        "phone": "(423) 942-3494"
+      },
+      "notes": "Marion County, Tennessee (FIPS 47115). Published by the Southeast Tennessee Development District on ArcGIS Online, in the layer 'Parcels_Joined_372025'. On 2026-12-26 the layer had 22,347 rows, with the owner (column 'OWNER') on 21,999 (98%), the owner's mailing address (column 'MAILADDR') on 21,850 (98%) and a property address (column 'ADDRESS') on 22,012 (99%). The property address puts the street name first and the house number last, so 123 Main St is 'MAIN ST 123'. Write it that way in our Parcel Lookup tool and when you query the layer yourself. In our other searches you can type 123 Main St. About 14,800 of the addresses have a house number. Use 'GISLINK' as the parcel number. The column 'PARCELID' has the tax year at the end, so it changes every year. The newest sale in the layer is dated 2025-02-26. That's more than 18 months ago, so treat the data as outdated. As a test, an owner search for SMITH matched 350 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer or on its ArcGIS page. Check a result with the Marion County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "tn-meigs",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Meigs",
+      "countySlug": "meigs-county",
+      "countyFips": "47121",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/Meigs_Parcels_Joined_3_7_25/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Meigs_Parcels_Joined_3_7_25",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID (GIS link)",
+              "searchable": true
+            },
+            {
+              "name": "PARCELID",
+              "label": "Parcel Number with the tax year at the end",
+              "searchable": true
+            },
+            {
+              "name": "OWNER",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "OWNER2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "ADDRESS",
+              "label": "Property Address (street name first, house number last)",
+              "searchable": true
+            },
+            {
+              "name": "MAILADDR",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "MAILCITY",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "STATE",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "ZIP",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "APPRAISAL",
+              "label": "Appraised Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/Meigs_Parcels_Joined_3_7_25/FeatureServer/0/query?where=UPPER(OWNER)%20LIKE%20UPPER('%25SMITH%25')&outFields=GISLINK,OWNER,ADDRESS,MAILADDR&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=6da540a87b4a4b2a90ca5dd61f5cd7ef",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2025-02-07", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Meigs County Assessor of Property",
+        "url": null,
+        "email": null,
+        "phone": "(423) 334-5231"
+      },
+      "notes": "Meigs County, Tennessee (FIPS 47121). Published by the Southeast Tennessee Development District on ArcGIS Online, in the layer 'Meigs_Parcels_Joined_3_7_25'. On 2026-12-26 the layer had 9,615 rows, with the owner (column 'OWNER') on 9,357 (97%), the owner's mailing address (column 'MAILADDR') on 9,352 (97%) and a property address (column 'ADDRESS') on 9,355 (97%). The property address puts the street name first and the house number last, so 123 Main St is 'MAIN ST 123'. Write it that way in our Parcel Lookup tool and when you query the layer yourself. In our other searches you can type 123 Main St. About 5,300 of the addresses have a house number. Use 'GISLINK' as the parcel number. The column 'PARCELID' has the tax year at the end, so it changes every year. 9,615 rows have a parcel number, but only 9,334 of the numbers are different, so one parcel can be on several rows. The newest sale in the layer is dated 2025-02-07. That's more than 18 months ago, so treat the data as outdated. As a test, an owner search for SMITH matched 105 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer or on its ArcGIS page. Check a result with the Meigs County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "tn-overton",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Overton",
+      "countySlug": "overton-county",
+      "countyFips": "47133",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services1.arcgis.com/EMZFDxQzNQloLbAf/arcgis/rest/services/Overton_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Overton_Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PARID",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID (GIS link)",
+              "searchable": true
+            },
+            {
+              "name": "ST_NUM",
+              "label": "House Number",
+              "searchable": true
+            },
+            {
+              "name": "STREET",
+              "label": "Street Name",
+              "searchable": true
+            },
+            {
+              "name": "APPRAISAL",
+              "label": "Appraised Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services1.arcgis.com/EMZFDxQzNQloLbAf/arcgis/rest/services/Overton_Parcels/FeatureServer/0/query?where=UPPER(STREET)%20LIKE%20UPPER('%25MAIN%25')&outFields=PARID,ST_NUM,STREET&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=96d44a7fedb742639720ec0774c60dd5",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2018-10-19", "basis": "newest-change", "checked": "2026-12-26" }
+        }
+      ],
+      "ownerFieldNote": {
+        "body": "We chose to leave out every owner's name and mailing address in Overton County. Since January 1, 2023, Tennessee homeowners can ask the assessor to show UNLISTED instead of their name in the online record of the home they live in (T.C.A. 67-5-517). The data we can read was last updated in October 2018, so it doesn't show who asked. You can still look up a property by its address or parcel number. For the owner, ask the Overton County Assessor of Property.",
+        "source": {
+          "label": "Tennessee Code 67-5-517, the term UNLISTED in online property records",
+          "url": "https://codes.findlaw.com/tn/title-67-taxes-and-licenses/tn-code-sect-67-5-517/"
+        }
+      },
+      "contact": {
+        "department": "Overton County Assessor of Property",
+        "url": null,
+        "email": null,
+        "phone": "(931) 823-1651"
+      },
+      "notes": "Overton County, Tennessee (FIPS 47133). Published by the Upper Cumberland Development District on ArcGIS Online, in the layer 'Overton_Parcels'. On 2026-12-26 the layer had 14,836 rows, and 10,560 of them (71%) have a property address with a house number. It also has columns for the owner's name and mailing address, but we don't read, search or show them. The house number and the street name are in separate columns ('ST_NUM' and 'STREET'), so compare both. The parcel number is in the column 'PARID'. There are spaces in front of the house number, so search for house number 123 with LIKE '% 123'. The assessor's data in the layer was last updated on 2018-10-19. It is more than eight years old, so treat the data as outdated. As a test, a search for MAIN in the street name matched 150 rows on 2026-12-30. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer or on its ArcGIS page. Check a result with the Overton County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-26",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "UrbanKit Studio chose to leave out all owner names in Overton County. Since January 1, 2023, Tennessee homeowners can ask the assessor to show UNLISTED instead of their name in the online record of the home they live in. This copy of the data was last updated in October 2018, so it doesn't show who asked. You can still look up a parcel by its address or parcel number. For the owner, ask the Overton County Assessor of Property.",
+            "citation": "T.C.A. 67-5-517",
+            "sourceUrl": "https://codes.findlaw.com/tn/title-67-taxes-and-licenses/tn-code-sect-67-5-517/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "UrbanKit Studio chose to leave out all owner mailing addresses in Overton County. Since January 1, 2023, Tennessee homeowners can ask the assessor to show UNLISTED instead of their name in the online record of the home they live in. This copy of the data was last updated in October 2018, so it doesn't show who asked. A mailing address can lead to one of these owners, so it's left out too. You can still look up a parcel by its address or parcel number. For the owner, ask the Overton County Assessor of Property.",
+            "citation": "T.C.A. 67-5-517",
+            "sourceUrl": "https://codes.findlaw.com/tn/title-67-taxes-and-licenses/tn-code-sect-67-5-517/"
+          }
+        }
+      }
+    },
+    {
+      "id": "tn-polk",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Polk",
+      "countySlug": "polk-county",
+      "countyFips": "47139",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/Polk_Parcels_424/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Polk_Parcels_424",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID (GIS link)",
+              "searchable": true
+            },
+            {
+              "name": "PARCELID",
+              "label": "Parcel Number with the tax year at the end",
+              "searchable": true
+            },
+            {
+              "name": "OWNER",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "OWNER2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "ADDRESS",
+              "label": "Property Address (street name first, house number last)",
+              "searchable": true
+            },
+            {
+              "name": "MAILADDR",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "MAILCITY",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "STATE",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "ZIP",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "APPRAISAL",
+              "label": "Appraised Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/Polk_Parcels_424/FeatureServer/0/query?where=UPPER(OWNER)%20LIKE%20UPPER('%25SMITH%25')&outFields=GISLINK,OWNER,ADDRESS,MAILADDR&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=9f96ee8146554b2cab367f6ee7ee6f02",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2024-03-26", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Polk County Assessor of Property",
+        "url": null,
+        "email": null,
+        "phone": "(423) 338-4505"
+      },
+      "notes": "Polk County, Tennessee (FIPS 47139). Published by the Southeast Tennessee Development District on ArcGIS Online, in the layer 'Polk_Parcels_424'. On 2026-12-26 the layer had 12,983 rows, with the owner (column 'OWNER') on 12,980 (over 99%), the owner's mailing address (column 'MAILADDR') on 12,953 (over 99%) and a property address (column 'ADDRESS') on every row. The property address puts the street name first and the house number last, so 123 Main St is 'MAIN ST 123'. Write it that way in our Parcel Lookup tool and when you query the layer yourself. In our other searches you can type 123 Main St. About 9,100 of the addresses have a house number. Use 'GISLINK' as the parcel number. The column 'PARCELID' has the tax year at the end, so it changes every year. The newest sale in the layer is dated 2024-03-26. That's more than 18 months ago, so treat the data as outdated. As a test, an owner search for SMITH matched 110 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer or on its ArcGIS page. Check a result with the Polk County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "tn-rhea",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Rhea",
+      "countySlug": "rhea-county",
+      "countyFips": "47143",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/Rhea_Parcels_Joined_3_7_25/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Rhea_Parcels_Joined_3_7_25",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID (GIS link)",
+              "searchable": true
+            },
+            {
+              "name": "PARCELID",
+              "label": "Parcel Number with the tax year at the end",
+              "searchable": true
+            },
+            {
+              "name": "OWNER",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "OWNER2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "ADDRESS",
+              "label": "Property Address (street name first, house number last)",
+              "searchable": true
+            },
+            {
+              "name": "MAILADDR",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "MAILCITY",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "STATE",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "ZIP",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "APPRAISAL",
+              "label": "Appraised Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/Rhea_Parcels_Joined_3_7_25/FeatureServer/0/query?where=UPPER(OWNER)%20LIKE%20UPPER('%25SMITH%25')&outFields=GISLINK,OWNER,ADDRESS,MAILADDR&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=8663a0d457ac43ec99fbfa732e3c0dc7",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2025-02-07", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Rhea County Assessor of Property",
+        "url": null,
+        "email": null,
+        "phone": "(423) 775-7840"
+      },
+      "notes": "Rhea County, Tennessee (FIPS 47143). Published by the Southeast Tennessee Development District on ArcGIS Online, in the layer 'Rhea_Parcels_Joined_3_7_25'. On 2026-12-26 the layer had 21,781 rows, with the owner (column 'OWNER') on 21,254 (98%), the owner's mailing address (column 'MAILADDR') on 21,052 (97%) and a property address (column 'ADDRESS') on 21,255 (98%). The property address puts the street name first and the house number last, so 123 Main St is 'MAIN ST 123'. Write it that way in our Parcel Lookup tool and when you query the layer yourself. In our other searches you can type 123 Main St. About 14,600 of the addresses have a house number. Use 'GISLINK' as the parcel number. The column 'PARCELID' has the tax year at the end, so it changes every year. 21,781 rows have a parcel number, but only 21,217 of the numbers are different, so one parcel can be on several rows. The newest sale in the layer is dated 2025-02-07. That's more than 18 months ago, so treat the data as outdated. As a test, an owner search for SMITH matched 429 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer or on its ArcGIS page. Check a result with the Rhea County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "tn-sequatchie",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Sequatchie",
+      "countySlug": "sequatchie-county",
+      "countyFips": "47153",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/Parcels_Joined_1625/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_Joined_1625",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID (GIS link)",
+              "searchable": true
+            },
+            {
+              "name": "PARCELID",
+              "label": "Parcel Number with the tax year at the end",
+              "searchable": true
+            },
+            {
+              "name": "OWNER",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "OWNER2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "ADDRESS",
+              "label": "Property Address (street name first, house number last)",
+              "searchable": true
+            },
+            {
+              "name": "MAILADDR",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "MAILCITY",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "STATE",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "ZIP",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "APPRAISAL",
+              "label": "Appraised Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services8.arcgis.com/wdIYdjK0MpdHUMcM/arcgis/rest/services/Parcels_Joined_1625/FeatureServer/0/query?where=UPPER(OWNER)%20LIKE%20UPPER('%25SMITH%25')&outFields=GISLINK,OWNER,ADDRESS,MAILADDR&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=0ee67bde5d694d3a97a11ccc8ed0ba48",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2024-11-25", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Sequatchie County Assessor of Property",
+        "url": null,
+        "email": null,
+        "phone": "(423) 949-3534"
+      },
+      "notes": "Sequatchie County, Tennessee (FIPS 47153). Published by the Southeast Tennessee Development District on ArcGIS Online, in the layer 'Parcels_Joined_1625'. On 2026-12-26 the layer had 12,646 rows, with the owner (column 'OWNER') on 12,319 (97%), the owner's mailing address (column 'MAILADDR') on 12,322 (97%) and a property address (column 'ADDRESS') on 12,322 (97%). The property address puts the street name first and the house number last, so 123 Main St is 'MAIN ST 123'. Write it that way in our Parcel Lookup tool and when you query the layer yourself. In our other searches you can type 123 Main St. About 7,700 of the addresses have a house number. Use 'GISLINK' as the parcel number. The column 'PARCELID' has the tax year at the end, so it changes every year. 12,646 rows have a parcel number, but only 12,298 of the numbers are different, so one parcel can be on several rows. The newest sale in the layer is dated 2024-11-25. That's more than 18 months ago, so treat the data as outdated. As a test, an owner search for SMITH matched 237 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer or on its ArcGIS page. Check a result with the Sequatchie County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "tn-smith",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Smith",
+      "countySlug": "smith-county",
+      "countyFips": "47159",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services1.arcgis.com/EMZFDxQzNQloLbAf/arcgis/rest/services/Smith_Parcels_240930/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Smith_Parcels_240930",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID (GIS link)",
+              "searchable": true
+            },
+            {
+              "name": "Parcel_Num",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "Owners",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "Address",
+              "label": "Property Address (street name first, house number last)",
+              "searchable": true
+            },
+            {
+              "name": "Calculated",
+              "label": "Acres",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services1.arcgis.com/EMZFDxQzNQloLbAf/arcgis/rest/services/Smith_Parcels_240930/FeatureServer/0/query?where=UPPER(Owners)%20LIKE%20UPPER('%25SMITH%25')&outFields=GISLINK,Owners,Address&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=02d459e7554c4a2281c98bcdc86f13ae",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2024-09-30", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Smith County Assessor of Property",
+        "url": null,
+        "email": null,
+        "phone": "(615) 735-1750"
+      },
+      "notes": "Smith County, Tennessee (FIPS 47159). Published by the Upper Cumberland Development District on ArcGIS Online, in the layer 'Smith_Parcels_240930'. On 2026-12-26 the layer had 12,021 rows, with the owner (column 'Owners') on 11,826 (98%) and a property address (column 'Address') on 11,826 (98%). The property address puts the street name first and the house number last, so 123 Main St is 'MAIN ST 123'. Write it that way in our Parcel Lookup tool and when you query the layer yourself. In our other searches you can type 123 Main St. About 7,800 of the addresses have a house number. The layer has no mailing address. The parcel number is in the column 'GISLINK'. The layer has no date column. ArcGIS shows that it was last edited on 2024-09-30. That's more than 18 months ago, so treat the data as outdated. As a test, an owner search for SMITH matched 320 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer or on its ArcGIS page. Check a result with the Smith County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "tn-hickman",
+      "state": "TN",
+      "stateName": "Tennessee",
+      "stateSlug": "tennessee",
+      "county": "Hickman",
+      "countySlug": "hickman-county",
+      "countyFips": "47081",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.capturecama.com/arcgis/rest/services/Hickman/HickmanTN05182023/MapServer/9",
+          "serviceType": "MapServer",
+          "layerIndex": 9,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "GISLINK",
+              "label": "Parcel ID (GIS link)",
+              "searchable": true
+            },
+            {
+              "name": "PARCELID",
+              "label": "Parcel Number with the tax year at the end",
+              "searchable": true
+            },
+            {
+              "name": "PROPADDR",
+              "label": "Property Address (street name first, house number last)",
+              "searchable": true
+            }
+          ],
+          "maxRecordCount": 1000,
+          "sampleQuery": "https://maps.capturecama.com/arcgis/rest/services/Hickman/HickmanTN05182023/MapServer/9/query?where=UPPER(PROPADDR)%20LIKE%20UPPER('%25CREEK%25')&outFields=GISLINK,PROPADDR&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://maps.capturecama.com/arcgis/rest/services/Hickman/HickmanTN05182023/MapServer/9",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2023-05-18",
+            "basis": "release",
+            "checked": "2026-12-27"
+          }
+        }
+      ],
+      "ownerFieldNote": {
+        "body": "We chose to leave out every owner's name and mailing address in Hickman County. Since January 1, 2023, Tennessee homeowners can ask the assessor to show UNLISTED instead of their name in the online record of the home they live in (T.C.A. 67-5-517). The data we can read is from May 2023, so it doesn't show who has asked since then. You can still look up a property by its address or parcel number. For the owner, ask the Hickman County Assessor of Property.",
+        "source": {
+          "label": "Tennessee Code 67-5-517, the term UNLISTED in online property records",
+          "url": "https://codes.findlaw.com/tn/title-67-taxes-and-licenses/tn-code-sect-67-5-517/"
+        }
+      },
+      "contact": {
+        "department": "Hickman County Assessor of Property",
+        "url": "https://hickmancountytn.gov/",
+        "email": null,
+        "phone": "(931) 729-2169"
+      },
+      "notes": "Hickman County, Tennessee (FIPS 47081). Published by a mapping company that works for county assessors on maps.capturecama.com, in the layer 'Parcels'. On 2026-12-27 the layer had 18,549 rows, with a property address (column 'PROPADDR') on 18,134 (98%). It also has columns for the owner's name and mailing address, but we don't read, search or show them. The property address puts the street name first and the house number last, so 123 Main St is 'MAIN ST 123'. Write it that way in our Parcel Lookup tool and when you query the layer yourself. In our other searches you can type 123 Main St. About 9,900 of the addresses have a house number. Use 'GISLINK' as the parcel number. The column 'PARCELID' has the tax year at the end, so it changes every year. The service's name gives the date 05/18/2023. That's more than three years ago, so treat the data as outdated. As a test, a search for CREEK in the property address matched 1,463 rows on 2026-12-30. If you write code against the layer, its server returns at most 1,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer. Check a result with the Hickman County Assessor of Property before you rely on it.",
+      "addedAt": "2026-12-29",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "UrbanKit Studio chose to leave out all owner names in Hickman County. Since January 1, 2023, Tennessee homeowners can ask the assessor to show UNLISTED instead of their name in the online record of the home they live in. This copy of the data is from May 2023, so it doesn't show who has asked since then. You can still look up a parcel by its address or parcel number. For the owner, ask the Hickman County Assessor of Property.",
+            "citation": "T.C.A. 67-5-517",
+            "sourceUrl": "https://codes.findlaw.com/tn/title-67-taxes-and-licenses/tn-code-sect-67-5-517/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "UrbanKit Studio chose to leave out all owner mailing addresses in Hickman County. Since January 1, 2023, Tennessee homeowners can ask the assessor to show UNLISTED instead of their name in the online record of the home they live in. This copy of the data is from May 2023, so it doesn't show who has asked since then. A mailing address can lead to one of these owners, so it's left out too. You can still look up a parcel by its address or parcel number. For the owner, ask the Hickman County Assessor of Property.",
+            "citation": "T.C.A. 67-5-517",
+            "sourceUrl": "https://codes.findlaw.com/tn/title-67-taxes-and-licenses/tn-code-sect-67-5-517/"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2558 @@
+{
+  "stateSlug": "new-jersey",
+  "stateName": "New Jersey",
+  "stateAbbrev": "NJ",
+  "lastUpdated": "2026-12-29",
+  "counties": [
+    {
+      "id": "nj-bergen",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Bergen",
+      "countySlug": "bergen-county",
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide parcel composite documents an OWNER_NAME column for Bergen County, but it is not populated on the public web service: on 2026-10-04 none of the 281,646 Bergen rows carried a value, so no query can retrieve ownership here. The NJ Office of GIS states in the service description that the OWNER_NAME field is redacted per Daniel's Law for public web access. Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members, and a parcel layer does not identify which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Bergen County parcels out of every tool, the API and the MCP server. PAMS parcel identifier, municipality, property location, assessed values and sale price are populated and searchable. Ownership is available from the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide MOD-IV parcel composite",
+          "url": "https://www.arcgis.com/home/item.html?id=533599bbfbaa4748bf39faf1375a8a9c"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "county_cited_statute",
+            "note": "The statewide composite layer's OWNER_NAME column returns no value for any Bergen County record, and the NJ Office of GIS states in the service description that the field is redacted per Daniel's Law for public web access.",
+            "citation": "N.J. Daniel's Law",
+            "attributedTo": "NJ Office of GIS (service description)",
+            "sourceUrl": "https://www.arcgis.com/home/item.html?id=533599bbfbaa4748bf39faf1375a8a9c"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Bergen County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      },
+      "countyFips": "34003",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Cad_parcel_mod4",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY",
+              "label": "County Name (uppercase, e.g. BERGEN)",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "PROP_CLASS",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0/query?where=COUNTY%3D'BERGEN'+AND+MUN_NAME+LIKE+'%25HACKENSACK%25'&outFields=PAMS_PIN,MUN_NAME,PROP_LOC,NET_VALUE&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=533599bbfbaa4748bf39faf1375a8a9c",
+          "status": "live",
+          "lastVerified": "2026-10-04",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2024-11", "basis": "newest-sale", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY='BERGEN'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of GIS (NJOGIS), Statewide MOD-IV Composite",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Bergen County, New Jersey is served from the NJ Office of GIS statewide Parcels and MOD-IV composite, Parcels_Composite_NJ_WM FeatureServer layer 0 (Cad_parcel_mod4), the same layer Essex County uses. Filter with COUNTY='BERGEN': 281,646 of the layer's 3,481,240 rows on 2026-10-04. OWNER_NAME is an empty string on every row statewide: COUNTY='BERGEN' AND OWNER_NAME<>'' returns 0, while the control COUNTY='BERGEN' AND ST_ADDRESS<>'' returns all 281,646. Test it with <>'' because IS NOT NULL passes on the blank strings. The column is deliberately not listed as a search field, because the owner classifier takes the first owner-looking field and would route owner lookups to a blank column. The service description says the field is redacted per Daniel's Law for public web access. Searchable: PAMS_PIN (municipality code, block and lot, e.g. 0201_404_2), COUNTY, MUN_NAME, PROP_LOC (property location). The layer also carries mailing-address columns (ST_ADDRESS, CITY_STATE, ZIP_CODE) that UrbanKit Studio does not request, search, list or return (see ownerFieldNote). Property class, land, improvement and net values, acreage, the last sale, year built (filled on 263,852 rows) and building description (241,129) come from MOD-IV; the layer also carries deed book, page and date. CORS is open (Access-Control-Allow-Origin: *), maxRecordCount is 2000 and the layer is Web Mercator. The item's license text is a disclaimer that requests acknowledgement of NJOGIS and points to the State's conditions of use. Ownership is available from the municipal tax assessor. Verified live 2026-10-04: COUNTY='BERGEN' AND MUN_NAME LIKE '%HACKENSACK%' returned rows (first PAMS_PIN 0223_36.03_13, Hackensack City)."
+    },
+    {
+      "id": "nj-monmouth",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Monmouth",
+      "countySlug": "monmouth-county",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. Parcel layers do not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names for Monmouth County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Monmouth County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      },
+      "countyFips": "34025",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services1.arcgis.com/PsDtSYIjNsyfjwcX/arcgis/rest/services/Monmouth_County_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PAMSPIN",
+              "label": "Property Account Management System PIN",
+              "searchable": true
+            },
+            {
+              "name": "Location",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "MUN",
+              "label": "Municipality Code",
+              "searchable": true
+            },
+            {
+              "name": "BLOCK",
+              "label": "Tax Block",
+              "searchable": true
+            },
+            {
+              "name": "LOT",
+              "label": "Tax Lot",
+              "searchable": true
+            },
+            {
+              "name": "QCODE",
+              "label": "Qualifier Code",
+              "searchable": true
+            },
+            {
+              "name": "Class",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "Net_Value",
+              "label": "Net Taxable Value",
+              "searchable": false
+            },
+            {
+              "name": "Land_Value",
+              "label": "Land Assessment",
+              "searchable": false
+            },
+            {
+              "name": "Impr_Value",
+              "label": "Improvement Assessment",
+              "searchable": false
+            },
+            {
+              "name": "Sale_Date",
+              "label": "Last Sale Date",
+              "searchable": false
+            },
+            {
+              "name": "Sale_Price",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "Year_Built",
+              "label": "Year Built",
+              "searchable": false
+            },
+            {
+              "name": "Zone",
+              "label": "Zoning Code",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://services1.arcgis.com/PsDtSYIjNsyfjwcX/arcgis/rest/services/Monmouth_County_Parcels/FeatureServer/0/query?where=UPPER(Location)+LIKE+UPPER('%25MAIN%25')&outFields=PAMSPIN,Location,MUN_NAME,Net_Value,Sale_Price&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://gis-monmouthnj.opendata.arcgis.com/",
+          "status": "live",
+          "lastVerified": "2026-10-03",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Monmouth County GIS Office",
+        "url": "https://gis-monmouthnj.opendata.arcgis.com/",
+        "email": null
+      },
+      "notes": "Monmouth County (pop. 643,000; Jersey Shore and inland suburbs) uses a county-direct FeatureServer separate from the NJOGIS statewide layer, whose OWNER_NAME is blank for every Monmouth row. As of 2026-10-03 the county publishes from a new ArcGIS Online org (MonmouthNJGIS): Monmouth_County_Parcels, layer 0 (Parcels) at services1.arcgis.com, item modified 2026-09-25, CORS open, about 265,000 rows. The older services9.arcgis.com GEO_MC_Parcels service now answers Invalid URL and is gone from that org's service list, and the services6.arcgis.com monmouth_county_nj_parcels copy the item search still lists is unshared (Token Required); neither should be re-registered. The layer is Monmouth County GIS's own MOD-IV data pull. PAMSPIN is the statewide identifier, structured as county code + municipality code + block + lot + qualifier code (QCODE). Assessment fields include Net_Value, Land_Value, Impr_Value, Sale_Date, Sale_Price, and Year_Built; every one of them is a STRING on this layer (Sale_Date reads like 12/09/99), so numeric compares and sorts will not behave. The layer carries owner name and owner mailing columns, which UrbanKit Studio does not request, search, list or return (see ownerFieldNote); its separate City/State/Zip columns appear to hold a situs postal city. The old Acreage field has no reliable twin (Lot_Size read 0.0000 on a sampled row) and was dropped. The layer carries Duplicate and Error flag columns and has more rows than the state composite (265,259 vs 249,796), so duplicate parcels exist and pickers should expect tied rows. The MUN and MUN_NAME fields identify the 53-municipality breakdown within the county (e.g., Freehold Borough, Long Branch, Red Bank, Asbury Park). Note: Daniel's Law (N.J.S.A. 56:8-166.1) covers judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. For unredacted deed and transfer records, the Monmouth County Clerk's office portal at mcgifts.co.monmouth.nj.us is the authoritative source.",
+      "ownerFieldNote": {
+        "body": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. A parcel layer does not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names and owner mailing addresses for Monmouth County parcels out of every tool, the API and the MCP server. Parcel identifier, municipality, property location, assessed values and sale price are available. For ownership, contact the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of Information Privacy, Daniel's Law",
+          "url": "https://danielslaw.nj.gov/"
+        }
+      }
+    },
+    {
+      "id": "nj-ocean",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Ocean",
+      "countySlug": "ocean-county",
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide cadastral parcel layer documents an OWNER_NAME column, but it is not populated on the public web service: on 2026-10-04 none of the 299,346 Ocean rows carried a value, so no query can retrieve ownership here. This service gives no reason. The NJ Office of GIS publishes the same statewide data as a composite service whose description says the field is redacted per Daniel's Law for public web access. Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members, and a parcel layer does not identify which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Ocean County parcels out of every tool, the API and the MCP server. PAMS parcel identifier, municipality, property location, assessed values and sale price are populated and searchable. Ownership is available from the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide cadastral parcel layer",
+          "url": "https://www.nj.gov/njgin/"
+        }
+      },
+      "countyFips": "34029",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels (NJ Statewide Cadastral)",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "maxRecordCount": 1000,
+          "searchFields": [
+            {
+              "name": "COUNTY",
+              "label": "County Name (use 'OCEAN')",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "PROP_CLASS",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "DEED_DATE",
+              "label": "Deed Date",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=COUNTY%3D'OCEAN'+AND+UPPER(PROP_LOC)+LIKE+'%25MAIN%25'&outFields=COUNTY,MUN_NAME,PAMS_PIN,PROP_LOC,NET_VALUE&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.nj.gov/njgin/",
+          "status": "live",
+          "lastVerified": "2026-10-04",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2024-12", "basis": "newest-sale", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY = 'OCEAN'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of Information Technology, Office of GIS (NJOGIS)",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Ocean County, New Jersey is served from the NJ Office of GIS statewide cadastral MapServer at maps.nj.gov (Framework/Cadastral/MapServer/0). Filter with COUNTY='OCEAN': 299,346 of the layer's 3,481,240 rows on 2026-10-04, across 33 municipality names. The same statewide rows are also published as the NJOGIS Parcels_Composite_NJ_WM FeatureServer that Bergen and Essex use: Essex's counts on the two services agree exactly. OWNER_NAME is an empty string on every row: COUNTY='OCEAN' AND OWNER_NAME<>'' returns 0, while the control COUNTY='OCEAN' AND ST_ADDRESS<>'' returns 299,346. Test it with <>'' because IS NOT NULL passes on the blank strings. The column is deliberately not listed as a search field, because the owner classifier takes the first owner-looking field and would route owner lookups to a blank column. This service states no reason for the blank column; the composite service's description says it is redacted per Daniel's Law for public web access. Searchable: COUNTY, MUN_NAME, PAMS_PIN (municipality code, block and lot), PROP_LOC (property location). The layer also carries mailing-address columns (ST_ADDRESS, CITY_STATE, ZIP_CODE) that UrbanKit Studio does not request, search, list or return (see ownerFieldNote). Assessed values, the last sale price, acreage (filled on 260,309 rows), year built (258,549) and building description (260,928) come from MOD-IV. The record also lists DEED_DATE, filled on 277,781 rows. The service answers cross-origin requests by reflecting the caller's origin, and returns at most 1,000 rows per query. Ownership is available from the municipal tax assessor. Verified live 2026-10-04: COUNTY='OCEAN' AND UPPER(PROP_LOC) LIKE '%MAIN%' returned rows (first PAMS_PIN 1501_174.01_24, Barnegat Township).",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. Parcel layers do not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names for Ocean County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Ocean County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      }
+    },
+    {
+      "id": "nj-camden",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Camden",
+      "countySlug": "camden-county",
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide cadastral parcel layer documents an OWNER_NAME column, but it is not populated on the public web service: on 2026-10-04 none of the 191,292 Camden rows carried a value, so no query can retrieve ownership here. This service gives no reason. The NJ Office of GIS publishes the same statewide data as a composite service whose description says the field is redacted per Daniel's Law for public web access. Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members, and a parcel layer does not identify which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Camden County parcels out of every tool, the API and the MCP server. PAMS parcel identifier, municipality, property location, assessed values and sale price are populated and searchable. Ownership is available from the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide cadastral parcel layer",
+          "url": "https://www.nj.gov/njgin/"
+        }
+      },
+      "countyFips": "34007",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels (NJ Statewide Cadastral)",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "maxRecordCount": 1000,
+          "searchFields": [
+            {
+              "name": "COUNTY",
+              "label": "County Name (use 'CAMDEN')",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=COUNTY%3D'CAMDEN'+AND+UPPER(PROP_LOC)+LIKE+'%25MAIN%25'&outFields=COUNTY,MUN_NAME,PAMS_PIN,PROP_LOC,NET_VALUE&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.nj.gov/njgin/",
+          "status": "live",
+          "lastVerified": "2026-10-04",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2024-11", "basis": "newest-sale", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY = 'CAMDEN'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of Information Technology, Office of GIS (NJOGIS)",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Camden County, New Jersey is served from the NJ Office of GIS statewide cadastral MapServer at maps.nj.gov (Framework/Cadastral/MapServer/0). Filter with COUNTY='CAMDEN': 191,292 of the layer's 3,481,240 rows on 2026-10-04, across 36 municipality names. The same statewide rows are also published as the NJOGIS Parcels_Composite_NJ_WM FeatureServer that Bergen and Essex use: Essex's counts on the two services agree exactly. OWNER_NAME is an empty string on every row: COUNTY='CAMDEN' AND OWNER_NAME<>'' returns 0, while the control COUNTY='CAMDEN' AND ST_ADDRESS<>'' returns 191,292. Test it with <>'' because IS NOT NULL passes on the blank strings. The column is deliberately not listed as a search field, because the owner classifier takes the first owner-looking field and would route owner lookups to a blank column. This service states no reason for the blank column; the composite service's description says it is redacted per Daniel's Law for public web access. Searchable: COUNTY, MUN_NAME, PAMS_PIN (municipality code, block and lot), PROP_LOC (property location). The layer also carries mailing-address columns (ST_ADDRESS, CITY_STATE, ZIP_CODE) that UrbanKit Studio does not request, search, list or return (see ownerFieldNote). Assessed values, the last sale price, acreage (filled on 169,212 rows), year built (162,106) and building description (153,496) come from MOD-IV. The service answers cross-origin requests by reflecting the caller's origin, and returns at most 1,000 rows per query. Ownership is available from the municipal tax assessor. Verified live 2026-10-04: COUNTY='CAMDEN' AND UPPER(PROP_LOC) LIKE '%MAIN%' returned rows (first PAMS_PIN 0405_501_1, Berlin Borough).",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. Parcel layers do not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names for Camden County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Camden County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      }
+    },
+    {
+      "id": "nj-morris",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Morris",
+      "countySlug": "morris-county",
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide cadastral parcel layer documents an OWNER_NAME column, but it is not populated on the public web service: on 2026-10-04 none of the 177,533 Morris rows carried a value, so no query can retrieve ownership here. This service gives no reason. The NJ Office of GIS publishes the same statewide data as a composite service whose description says the field is redacted per Daniel's Law for public web access. Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members, and a parcel layer does not identify which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Morris County parcels out of every tool, the API and the MCP server. PAMS parcel identifier, municipality, property location, assessed values and sale price are populated and searchable. Ownership is available from the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide cadastral parcel layer",
+          "url": "https://www.nj.gov/njgin/"
+        }
+      },
+      "countyFips": "34027",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels (NJ Statewide Cadastral)",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "maxRecordCount": 1000,
+          "searchFields": [
+            {
+              "name": "COUNTY",
+              "label": "County Name (use 'MORRIS')",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=COUNTY%3D'MORRIS'+AND+UPPER(PROP_LOC)+LIKE+'%25MAIN%25'&outFields=COUNTY,MUN_NAME,PAMS_PIN,PROP_LOC,NET_VALUE&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.nj.gov/njgin/",
+          "status": "live",
+          "lastVerified": "2026-10-04",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2024-12", "basis": "newest-sale", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY = 'MORRIS'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of Information Technology, Office of GIS (NJOGIS)",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Morris County, New Jersey is served from the NJ Office of GIS statewide cadastral MapServer at maps.nj.gov (Framework/Cadastral/MapServer/0). Filter with COUNTY='MORRIS': 177,533 of the layer's 3,481,240 rows on 2026-10-04, across 39 municipality names. The same statewide rows are also published as the NJOGIS Parcels_Composite_NJ_WM FeatureServer that Bergen and Essex use: Essex's counts on the two services agree exactly. OWNER_NAME is an empty string on every row: COUNTY='MORRIS' AND OWNER_NAME<>'' returns 0, while the control COUNTY='MORRIS' AND ST_ADDRESS<>'' returns 177,533. Test it with <>'' because IS NOT NULL passes on the blank strings. The column is deliberately not listed as a search field, because the owner classifier takes the first owner-looking field and would route owner lookups to a blank column. This service states no reason for the blank column; the composite service's description says it is redacted per Daniel's Law for public web access. Searchable: COUNTY, MUN_NAME, PAMS_PIN (municipality code, block and lot), PROP_LOC (property location). The layer also carries mailing-address columns (ST_ADDRESS, CITY_STATE, ZIP_CODE) that UrbanKit Studio does not request, search, list or return (see ownerFieldNote). Assessed values, the last sale price, acreage (filled on 166,312 rows), year built (156,490) and building description (146,953) come from MOD-IV. The service answers cross-origin requests by reflecting the caller's origin, and returns at most 1,000 rows per query. Ownership is available from the municipal tax assessor. Verified live 2026-10-04: COUNTY='MORRIS' AND UPPER(PROP_LOC) LIKE '%MAIN%' returned rows (first PAMS_PIN 1425_108_9, Mountain Lakes Borough).",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. Parcel layers do not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names for Morris County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Morris County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      }
+    },
+    {
+      "id": "nj-essex",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Essex",
+      "countySlug": "essex-county",
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide parcel composite documents an OWNER_NAME column for Essex County, but it is not populated on the public web service: on 2026-10-04 none of the 178,089 Essex rows carried a value, so no query can retrieve ownership here. The NJ Office of GIS states in the service description that the OWNER_NAME field is redacted per Daniel's Law for public web access. Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members, and a parcel layer does not identify which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Essex County parcels out of every tool, the API and the MCP server. PAMS parcel identifier, municipality, property location, assessed values and sale price are populated and searchable. Ownership is available from the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide MOD-IV parcel composite",
+          "url": "https://www.arcgis.com/home/item.html?id=533599bbfbaa4748bf39faf1375a8a9c"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "county_cited_statute",
+            "note": "The statewide composite layer's OWNER_NAME column returns no value for any Essex County record, and the NJ Office of GIS states in the service description that the field is redacted per Daniel's Law for public web access.",
+            "citation": "N.J. Daniel's Law",
+            "attributedTo": "NJ Office of GIS (service description)",
+            "sourceUrl": "https://www.arcgis.com/home/item.html?id=533599bbfbaa4748bf39faf1375a8a9c"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Essex County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      },
+      "countyFips": "34013",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Cad_parcel_mod4",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PROP_CLASS",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0/query?where=COUNTY%3D%27ESSEX%27%20AND%20UPPER(PROP_LOC)%20LIKE%20%27%25BROAD%25%27&outFields=PAMS_PIN,MUN_NAME,PROP_LOC,NET_VALUE&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "public",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=533599bbfbaa4748bf39faf1375a8a9c",
+          "status": "live",
+          "lastVerified": "2026-10-04",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2024-12", "basis": "newest-sale", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY='ESSEX'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of GIS (NJOGIS), Statewide MOD-IV Composite",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Essex County, New Jersey (county seat Newark) is served from the NJ Office of GIS statewide Parcels and MOD-IV composite, Parcels_Composite_NJ_WM FeatureServer layer 0 (Cad_parcel_mod4), the same layer Bergen County uses. Filter with COUNTY='ESSEX': 178,089 of the layer's 3,481,240 rows on 2026-10-04. OWNER_NAME is an empty string on every row statewide: COUNTY='ESSEX' AND OWNER_NAME<>'' returns 0, while the control COUNTY='ESSEX' AND ST_ADDRESS<>'' returns all 178,089. Test it with <>'' because IS NOT NULL passes on the blank strings. The column is deliberately not listed as a search field, because the owner classifier takes the first owner-looking field and would route owner lookups to a blank column. The service description says the field is redacted per Daniel's Law for public web access. Searchable: PAMS_PIN (municipality code, block and lot, e.g. 0707_301_6), PROP_LOC (property location), MUN_NAME. The layer also carries mailing-address columns (ST_ADDRESS, CITY_STATE, ZIP_CODE) that UrbanKit Studio does not request, search, list or return (see ownerFieldNote). Property class, land, improvement and net values, acreage, the last sale, year built (filled on 156,919 rows on 2026-10-04) and building description (121,070) come from MOD-IV. CORS is open (Access-Control-Allow-Origin: *), maxRecordCount is 2000 and the layer is Web Mercator. The item's license text is a disclaimer that requests acknowledgement of NJOGIS and points to the State's conditions of use. Countywide shapefiles and the MOD-IV tax list are downloadable from NJGIN. Third-party Essex_County_Parcels copies on ArcGIS Online carry no owner column and are not registered. Verified live 2026-10-04: COUNTY='ESSEX' AND PROP_LOC LIKE '%BROAD%' returned rows (first PAMS_PIN 0707_301_6, Fairfield Township)."
+    },
+    {
+      "id": "nj-passaic",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Passaic",
+      "countySlug": "passaic-county",
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide cadastral parcel layer documents an OWNER_NAME column, but it is not populated on the public web service: on 2026-11-10 none of the 125,785 Passaic rows carried a value, so no query can retrieve ownership here. This service gives no reason. The NJ Office of GIS publishes the same statewide data as a composite service whose description says the field is redacted per Daniel's Law for public web access. Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members, and a parcel layer does not identify which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Passaic County parcels out of every tool, the API and the MCP server. PAMS parcel identifier, municipality, property location, assessed values and sale price are populated and searchable. Ownership is available from the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide cadastral parcel layer",
+          "url": "https://www.nj.gov/njgin/"
+        }
+      },
+      "countyFips": "34031",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels (NJ Statewide Cadastral)",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "maxRecordCount": 1000,
+          "searchFields": [
+            {
+              "name": "COUNTY",
+              "label": "County Name (use 'PASSAIC')",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "PROP_CLASS",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "DEED_DATE",
+              "label": "Deed Date",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=COUNTY%3D'PASSAIC'+AND+UPPER(PROP_LOC)+LIKE+'%25MAIN%25'&outFields=COUNTY,MUN_NAME,PAMS_PIN,PROP_LOC,NET_VALUE&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.nj.gov/njgin/",
+          "status": "live",
+          "lastVerified": "2026-11-10",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2024-12", "basis": "newest-sale", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY = 'PASSAIC'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of Information Technology, Office of GIS (NJOGIS)",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Passaic County, New Jersey is served from the NJ Office of GIS statewide cadastral MapServer at maps.nj.gov (Framework/Cadastral/MapServer/0), the layer the other New Jersey counties here use. Filter with COUNTY='PASSAIC': 125,785 rows on 2026-11-10. OWNER_NAME is an empty string on every row: COUNTY='PASSAIC' AND OWNER_NAME<>'' returns 0, while the control COUNTY='PASSAIC' AND ST_ADDRESS<>'' returns 125,785. Test it with <>'' because IS NOT NULL passes on the blank strings. The column is not listed as a search field, because the owner classifier takes the first owner-looking field and would route owner lookups to a blank column. The layer also carries mailing-address columns (ST_ADDRESS, CITY_STATE, ZIP_CODE) that UrbanKit Studio does not request, search, list or return (see ownerFieldNote). Searchable: COUNTY, MUN_NAME, PAMS_PIN (municipality code, block and lot), PROP_LOC (property location). Assessed values, the last sale price, acreage, year built and building description come from MOD-IV. The service answers cross-origin requests by reflecting the caller's origin, and returns at most 1,000 rows per query. Ownership is available from the municipal tax assessor. Verified live 2026-11-10: COUNTY='PASSAIC' AND UPPER(PROP_LOC) LIKE '%MAIN%' returned 1,503 rows (first PAMS_PIN 1601_5060_32, Bloomingdale Boro). The county's own server (gis.passaiccountynj.org, Hosted/PC_Parcel_091025) carries the same blank owner column and is not used.",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. Parcel layers do not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names for Passaic County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Passaic County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      }
+    },
+    {
+      "id": "nj-sussex",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Sussex",
+      "countySlug": "sussex-county",
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide cadastral parcel layer documents an OWNER_NAME column, but it is not populated on the public web service: on 2026-11-10 none of the 74,214 Sussex rows carried a value, so no query can retrieve ownership here. This service gives no reason. The NJ Office of GIS publishes the same statewide data as a composite service whose description says the field is redacted per Daniel's Law for public web access. Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members, and a parcel layer does not identify which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Sussex County parcels out of every tool, the API and the MCP server. PAMS parcel identifier, municipality, property location, assessed values and sale price are populated and searchable. Ownership is available from the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide cadastral parcel layer",
+          "url": "https://www.nj.gov/njgin/"
+        }
+      },
+      "countyFips": "34037",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels (NJ Statewide Cadastral)",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "maxRecordCount": 1000,
+          "searchFields": [
+            {
+              "name": "COUNTY",
+              "label": "County Name (use 'SUSSEX')",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "PROP_CLASS",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "DEED_DATE",
+              "label": "Deed Date",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=COUNTY%3D'SUSSEX'+AND+UPPER(PROP_LOC)+LIKE+'%25MAIN%25'&outFields=COUNTY,MUN_NAME,PAMS_PIN,PROP_LOC,NET_VALUE&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.nj.gov/njgin/",
+          "status": "live",
+          "lastVerified": "2026-11-10",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2025-01", "basis": "newest-sale", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY = 'SUSSEX'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of Information Technology, Office of GIS (NJOGIS)",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Sussex County, New Jersey is served from the NJ Office of GIS statewide cadastral MapServer at maps.nj.gov (Framework/Cadastral/MapServer/0), the layer the other New Jersey counties here use. Filter with COUNTY='SUSSEX': 74,214 rows on 2026-11-10. OWNER_NAME is an empty string on every row: COUNTY='SUSSEX' AND OWNER_NAME<>'' returns 0, while the control COUNTY='SUSSEX' AND ST_ADDRESS<>'' returns 74,214. Test it with <>'' because IS NOT NULL passes on the blank strings. The column is not listed as a search field, because the owner classifier takes the first owner-looking field and would route owner lookups to a blank column. The layer also carries mailing-address columns (ST_ADDRESS, CITY_STATE, ZIP_CODE) that UrbanKit Studio does not request, search, list or return (see ownerFieldNote). Searchable: COUNTY, MUN_NAME, PAMS_PIN (municipality code, block and lot), PROP_LOC (property location). Assessed values, the last sale price, acreage, year built and building description come from MOD-IV. The service answers cross-origin requests by reflecting the caller's origin, and returns at most 1,000 rows per query. Ownership is available from the municipal tax assessor. Verified live 2026-11-10: COUNTY='SUSSEX' AND UPPER(PROP_LOC) LIKE '%MAIN%' returned 823 rows (first PAMS_PIN 1901_23_2, Andover Boro). The county's own TaxParcel service (gis.sussex.nj.us) shows the placeholder 'Current Owner' in its owner column and is not used.",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. Parcel layers do not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names for Sussex County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Sussex County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      }
+    },
+    {
+      "id": "nj-union",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Union",
+      "countySlug": "union-county",
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide parcel composite documents an OWNER_NAME column for Union County, but it is not populated on the public web service: on 2026-11-21 none of the 147,628 Union rows carried a value, so no query can retrieve ownership here. The NJ Office of GIS states in the service description that the OWNER_NAME field is redacted per Daniel's Law for public web access. Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members, and a parcel layer does not identify which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Union County parcels out of every tool, the API and the MCP server. PAMS parcel identifier, municipality, property location, assessed values and sale price are populated and searchable. Ownership is available from the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide MOD-IV parcel composite",
+          "url": "https://www.arcgis.com/home/item.html?id=533599bbfbaa4748bf39faf1375a8a9c"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "county_cited_statute",
+            "note": "The statewide composite layer's OWNER_NAME column returns no value for any Union County record, and the NJ Office of GIS states in the service description that the field is redacted per Daniel's Law for public web access.",
+            "citation": "N.J. Daniel's Law",
+            "attributedTo": "NJ Office of GIS (service description)",
+            "sourceUrl": "https://www.arcgis.com/home/item.html?id=533599bbfbaa4748bf39faf1375a8a9c"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Union County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      },
+      "countyFips": "34039",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Cad_parcel_mod4",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PROP_CLASS",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0/query?where=COUNTY%3D%27UNION%27%20AND%20UPPER(PROP_LOC)%20LIKE%20%27%25BROAD%25%27&outFields=PAMS_PIN,MUN_NAME,PROP_LOC,NET_VALUE&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "public",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=533599bbfbaa4748bf39faf1375a8a9c",
+          "status": "live",
+          "lastVerified": "2026-11-21",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2024-12", "basis": "newest-sale", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY='UNION'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of GIS (NJOGIS), Statewide MOD-IV Composite",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Union County, New Jersey is served from the NJ Office of GIS statewide Parcels and MOD-IV composite, Parcels_Composite_NJ_WM FeatureServer layer 0 (Cad_parcel_mod4), the same layer Bergen and Essex use. Filter with COUNTY='UNION': 147,628 rows on 2026-11-21 across 21 municipality names (largest Elizabeth City 19,578 rows). OWNER_NAME is an empty string on every row: COUNTY='UNION' AND OWNER_NAME<>'' returns 0, while the control COUNTY='UNION' AND ST_ADDRESS<>'' returns 147,627. Test it with <>'' because IS NOT NULL passes on the blank strings. The column is deliberately not listed as a search field, because the owner classifier takes the first owner-looking field and would route owner lookups to a blank column. The item description says the field is redacted per Daniel's Law for public web access. Searchable: PAMS_PIN (municipality code, block and lot, e.g. 2002_93_8, Clark Township), PROP_LOC (property location), MUN_NAME. The layer also carries mailing-address columns (ST_ADDRESS, CITY_STATE, ZIP_CODE) that UrbanKit Studio does not request, search, list or return (see ownerFieldNote). Property class, land, improvement and net values, acreage (135,428 rows), the last sale, year built (134,347) and building description (132,873) come from MOD-IV. CORS is open (Access-Control-Allow-Origin: *), maxRecordCount is 2000 and the layer is Web Mercator; an unindexed LIKE with orderByFields can pass 20 s, so do not sort LIKE scans. The item's license text is a disclaimer that requests acknowledgement of NJOGIS. Union County publishes no current parcel REST service of its own: its 2019 ArcGIS Online items are boundaries and park layers, the park map's oms.ucnj.org server answers 404, and the county's Geocortex viewer at ucnj.org/union-county-gis-map was not probed. Verified live 2026-11-21: COUNTY='UNION' AND UPPER(PROP_LOC) LIKE '%BROAD%' returned 1,423 rows (first PAMS_PIN 2002_93_8, Clark Township, one row on exact match).",
+      "addedAt": "2026-11-21"
+    },
+    {
+      "id": "nj-middlesex",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Middlesex",
+      "countySlug": "middlesex-county",
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide parcel composite documents an OWNER_NAME column for Middlesex County, but it is not populated on the public web service: on 2026-11-21 none of the 243,019 Middlesex rows carried a value, so no query can retrieve ownership here. The NJ Office of GIS states in the service description that the OWNER_NAME field is redacted per Daniel's Law for public web access. Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members, and a parcel layer does not identify which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Middlesex County parcels out of every tool, the API and the MCP server. PAMS parcel identifier, municipality, property location, assessed values and sale price are populated and searchable. Ownership is available from the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide MOD-IV parcel composite",
+          "url": "https://www.arcgis.com/home/item.html?id=533599bbfbaa4748bf39faf1375a8a9c"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "county_cited_statute",
+            "note": "The statewide composite layer's OWNER_NAME column returns no value for any Middlesex County record, and the NJ Office of GIS states in the service description that the field is redacted per Daniel's Law for public web access.",
+            "citation": "N.J. Daniel's Law",
+            "attributedTo": "NJ Office of GIS (service description)",
+            "sourceUrl": "https://www.arcgis.com/home/item.html?id=533599bbfbaa4748bf39faf1375a8a9c"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Middlesex County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      },
+      "countyFips": "34023",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Cad_parcel_mod4",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PROP_CLASS",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/arcgis/rest/services/Parcels_Composite_NJ_WM/FeatureServer/0/query?where=COUNTY%3D%27MIDDLESEX%27%20AND%20UPPER(PROP_LOC)%20LIKE%20%27%25MAIN%25%27&outFields=PAMS_PIN,MUN_NAME,PROP_LOC,NET_VALUE&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "public",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=533599bbfbaa4748bf39faf1375a8a9c",
+          "status": "live",
+          "lastVerified": "2026-11-21",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2024-12", "basis": "newest-sale", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY='MIDDLESEX'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of GIS (NJOGIS), Statewide MOD-IV Composite",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Middlesex County, New Jersey is served from the NJ Office of GIS statewide Parcels and MOD-IV composite, Parcels_Composite_NJ_WM FeatureServer layer 0 (Cad_parcel_mod4), the same layer Bergen and Essex use. Filter with COUNTY='MIDDLESEX': 243,019 rows on 2026-11-21 across 25 municipality names (largest Woodbridge Township 29,288 rows). OWNER_NAME is an empty string on every row: COUNTY='MIDDLESEX' AND OWNER_NAME<>'' returns 0, while the control COUNTY='MIDDLESEX' AND ST_ADDRESS<>'' returns 243,019. Test it with <>'' because IS NOT NULL passes on the blank strings. The column is deliberately not listed as a search field, because the owner classifier takes the first owner-looking field and would route owner lookups to a blank column. The item description says the field is redacted per Daniel's Law for public web access. Searchable: PAMS_PIN (municipality code, block and lot, e.g. 1201_901_10, Carteret Borough), PROP_LOC (property location), MUN_NAME. The layer also carries mailing-address columns (ST_ADDRESS, CITY_STATE, ZIP_CODE) that UrbanKit Studio does not request, search, list or return (see ownerFieldNote). Property class, land, improvement and net values, acreage (201,469 rows), the last sale, year built (206,415) and building description (196,102) come from MOD-IV. CORS is open (Access-Control-Allow-Origin: *), maxRecordCount is 2000 and the layer is Web Mercator; an unindexed LIKE with orderByFields can pass 20 s, so do not sort LIKE scans. The item's license text is a disclaimer that requests acknowledgement of NJOGIS. Middlesex County's own ArcGIS Online layer Middlesex_County_NJ_Parcel_data (item 53254de92aa345d4a2ac18a3bca486ef, public, unlisted) does carry OwnersName and owner mailing columns on 274,477 of 275,590 rows, but it is a 2022 snapshot (newest MODIVDate 2022-08-12, data last edited 2025-08-19), and under the Daniel's Law rule applied to every New Jersey record owner names would not be served anyway, so the fresher composite is the source. Verified live 2026-11-21: COUNTY='MIDDLESEX' AND UPPER(PROP_LOC) LIKE '%MAIN%' returned 2,154 rows (first PAMS_PIN 1201_901_10, Carteret Borough, one row on exact match).",
+      "addedAt": "2026-11-21"
+    },
+    {
+      "id": "nj-atlantic",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Atlantic",
+      "countySlug": "atlantic-county",
+      "countyFips": "34001",
+      "hasPublicRest": true,
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide parcel layer has a column for the owner's name, but it's empty on all 144,352 rows of Atlantic County (counted on 2026-12-27). New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The layer doesn't say which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Atlantic County parcels out of every tool, the API and the MCP server. You can search for the parcel number, the municipality and the property's address. For the owner, ask the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide cadastral parcel layer",
+          "url": "https://www.nj.gov/njgin/"
+        }
+      },
+      "endpoints": [
+        {
+          "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels (NJ Statewide Cadastral)",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "maxRecordCount": 1000,
+          "searchFields": [
+            {
+              "name": "COUNTY",
+              "label": "County Name (use 'ATLANTIC')",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "PROP_CLASS",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "DEED_DATE",
+              "label": "Deed Date",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=COUNTY='ATLANTIC'%20AND%20UPPER(PROP_LOC)%20LIKE%20UPPER('%25MAIN%25')&outFields=COUNTY,PAMS_PIN,PROP_LOC&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.nj.gov/njgin/",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2024-12",
+            "basis": "newest-sale",
+            "checked": "2026-12-27"
+          },
+          "scopeWhere": "COUNTY = 'ATLANTIC'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of Information Technology, Office of GIS (NJOGIS)",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Atlantic County, New Jersey (FIPS 34001). This is the county's part of a parcel layer that New Jersey's Office of GIS publishes for the whole state, so always filter it with COUNTY = 'ATLANTIC'. On 2026-12-27 the county had 144,352 rows, with a property address (column 'PROP_LOC') on every row. 122,382 of the addresses start with a house number, and the others don't. The column for the owner's name is empty on every row. The layer also has columns for the owner's mailing address, but we don't read, search or show them because of New Jersey's Daniel's Law (see ownerFieldNote). For an owner, ask the municipal tax assessor. The parcel number is in the column 'PAMS_PIN'. It joins the municipality code, the block and the lot. The newest sales in the county's rows are from December 2024. That's more than 18 months ago, so treat the data as outdated. As a test, a search for MAIN in the property address matched 1,210 rows. If you write code against the layer, its server returns at most 1,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer. Check a result with the municipal tax assessor before you rely on it.",
+      "addedAt": "2026-12-29",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. Parcel layers do not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names for Atlantic County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Atlantic County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      }
+    },
+    {
+      "id": "nj-burlington",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Burlington",
+      "countySlug": "burlington-county",
+      "countyFips": "34005",
+      "hasPublicRest": true,
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide parcel layer has a column for the owner's name, but it's empty on all 174,852 rows of Burlington County (counted on 2026-12-27). New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The layer doesn't say which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Burlington County parcels out of every tool, the API and the MCP server. You can search for the parcel number, the municipality and the property's address. For the owner, ask the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide cadastral parcel layer",
+          "url": "https://www.nj.gov/njgin/"
+        }
+      },
+      "endpoints": [
+        {
+          "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels (NJ Statewide Cadastral)",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "maxRecordCount": 1000,
+          "searchFields": [
+            {
+              "name": "COUNTY",
+              "label": "County Name (use 'BURLINGTON')",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "PROP_CLASS",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "DEED_DATE",
+              "label": "Deed Date",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=COUNTY='BURLINGTON'%20AND%20UPPER(PROP_LOC)%20LIKE%20UPPER('%25MAIN%25')&outFields=COUNTY,PAMS_PIN,PROP_LOC&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.nj.gov/njgin/",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2024-11",
+            "basis": "newest-sale",
+            "checked": "2026-12-27"
+          },
+          "scopeWhere": "COUNTY = 'BURLINGTON'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of Information Technology, Office of GIS (NJOGIS)",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Burlington County, New Jersey (FIPS 34005). This is the county's part of a parcel layer that New Jersey's Office of GIS publishes for the whole state, so always filter it with COUNTY = 'BURLINGTON'. On 2026-12-27 the county had 174,852 rows, with a property address (column 'PROP_LOC') on every row. 161,707 of the addresses start with a house number, and the others don't. The column for the owner's name is empty on every row. The layer also has columns for the owner's mailing address, but we don't read, search or show them because of New Jersey's Daniel's Law (see ownerFieldNote). For an owner, ask the municipal tax assessor. The parcel number is in the column 'PAMS_PIN'. It joins the municipality code, the block and the lot. The newest sales in the county's rows are from November 2024. That's more than 18 months ago, so treat the data as outdated. As a test, a search for MAIN in the property address matched 1,689 rows. If you write code against the layer, its server returns at most 1,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer. Check a result with the municipal tax assessor before you rely on it.",
+      "addedAt": "2026-12-29",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. Parcel layers do not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names for Burlington County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Burlington County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      }
+    },
+    {
+      "id": "nj-cape-may",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Cape May",
+      "countySlug": "cape-may-county",
+      "countyFips": "34009",
+      "hasPublicRest": true,
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide parcel layer has a column for the owner's name, but it's empty on all 95,290 rows of Cape May County (counted on 2026-12-27). New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The layer doesn't say which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Cape May County parcels out of every tool, the API and the MCP server. You can search for the parcel number, the municipality and the property's address. For the owner, ask the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide cadastral parcel layer",
+          "url": "https://www.nj.gov/njgin/"
+        }
+      },
+      "endpoints": [
+        {
+          "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels (NJ Statewide Cadastral)",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "maxRecordCount": 1000,
+          "searchFields": [
+            {
+              "name": "COUNTY",
+              "label": "County Name (use 'CAPE MAY')",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "PROP_CLASS",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "DEED_DATE",
+              "label": "Deed Date",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=COUNTY='CAPE%20MAY'%20AND%20UPPER(PROP_LOC)%20LIKE%20UPPER('%25MAIN%25')&outFields=COUNTY,PAMS_PIN,PROP_LOC&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.nj.gov/njgin/",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2024-12",
+            "basis": "newest-sale",
+            "checked": "2026-12-27"
+          },
+          "scopeWhere": "COUNTY = 'CAPE MAY'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of Information Technology, Office of GIS (NJOGIS)",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Cape May County, New Jersey (FIPS 34009). This is the county's part of a parcel layer that New Jersey's Office of GIS publishes for the whole state, so always filter it with COUNTY = 'CAPE MAY'. On 2026-12-27 the county had 95,290 rows, with a property address (column 'PROP_LOC') on every row. 89,544 of the addresses start with a house number, and the others don't. The column for the owner's name is empty on every row. The layer also has columns for the owner's mailing address, but we don't read, search or show them because of New Jersey's Daniel's Law (see ownerFieldNote). For an owner, ask the municipal tax assessor. The parcel number is in the column 'PAMS_PIN'. It joins the municipality code, the block and the lot. The newest sales in the county's rows are from December 2024. That's more than 18 months ago, so treat the data as outdated. As a test, a search for MAIN in the property address matched 412 rows. If you write code against the layer, its server returns at most 1,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer. Check a result with the municipal tax assessor before you rely on it.",
+      "addedAt": "2026-12-29",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. Parcel layers do not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names for Cape May County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Cape May County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      }
+    },
+    {
+      "id": "nj-cumberland",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Cumberland",
+      "countySlug": "cumberland-county",
+      "countyFips": "34011",
+      "hasPublicRest": true,
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide parcel layer has a column for the owner's name, but it's empty on all 63,411 rows of Cumberland County (counted on 2026-12-27). New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The layer doesn't say which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Cumberland County parcels out of every tool, the API and the MCP server. You can search for the parcel number, the municipality and the property's address. For the owner, ask the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide cadastral parcel layer",
+          "url": "https://www.nj.gov/njgin/"
+        }
+      },
+      "endpoints": [
+        {
+          "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels (NJ Statewide Cadastral)",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "maxRecordCount": 1000,
+          "searchFields": [
+            {
+              "name": "COUNTY",
+              "label": "County Name (use 'CUMBERLAND')",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "PROP_CLASS",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "DEED_DATE",
+              "label": "Deed Date",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=COUNTY='CUMBERLAND'%20AND%20UPPER(PROP_LOC)%20LIKE%20UPPER('%25MAIN%25')&outFields=COUNTY,PAMS_PIN,PROP_LOC&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.nj.gov/njgin/",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2024-12",
+            "basis": "newest-sale",
+            "checked": "2026-12-27"
+          },
+          "scopeWhere": "COUNTY = 'CUMBERLAND'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of Information Technology, Office of GIS (NJOGIS)",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Cumberland County, New Jersey (FIPS 34011). This is the county's part of a parcel layer that New Jersey's Office of GIS publishes for the whole state, so always filter it with COUNTY = 'CUMBERLAND'. On 2026-12-27 the county had 63,411 rows, with a property address (column 'PROP_LOC') on every row. 52,494 of the addresses start with a house number, and the others don't. The column for the owner's name is empty on every row. The layer also has columns for the owner's mailing address, but we don't read, search or show them because of New Jersey's Daniel's Law (see ownerFieldNote). For an owner, ask the municipal tax assessor. The parcel number is in the column 'PAMS_PIN'. It joins the municipality code, the block and the lot. The newest sales in the county's rows are from December 2024. That's more than 18 months ago, so treat the data as outdated. As a test, a search for MAIN in the property address matched 2,332 rows. If you write code against the layer, its server returns at most 1,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer. Check a result with the municipal tax assessor before you rely on it.",
+      "addedAt": "2026-12-29",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. Parcel layers do not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names for Cumberland County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Cumberland County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      }
+    },
+    {
+      "id": "nj-gloucester",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Gloucester",
+      "countySlug": "gloucester-county",
+      "countyFips": "34015",
+      "hasPublicRest": true,
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide parcel layer has a column for the owner's name, but it's empty on all 112,792 rows of Gloucester County (counted on 2026-12-27). New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The layer doesn't say which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Gloucester County parcels out of every tool, the API and the MCP server. You can search for the parcel number, the municipality and the property's address. For the owner, ask the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide cadastral parcel layer",
+          "url": "https://www.nj.gov/njgin/"
+        }
+      },
+      "endpoints": [
+        {
+          "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels (NJ Statewide Cadastral)",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "maxRecordCount": 1000,
+          "searchFields": [
+            {
+              "name": "COUNTY",
+              "label": "County Name (use 'GLOUCESTER')",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "PROP_CLASS",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "DEED_DATE",
+              "label": "Deed Date",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=COUNTY='GLOUCESTER'%20AND%20UPPER(PROP_LOC)%20LIKE%20UPPER('%25MAIN%25')&outFields=COUNTY,PAMS_PIN,PROP_LOC&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.nj.gov/njgin/",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2024-10",
+            "basis": "newest-sale",
+            "checked": "2026-12-27"
+          },
+          "scopeWhere": "COUNTY = 'GLOUCESTER'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of Information Technology, Office of GIS (NJOGIS)",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Gloucester County, New Jersey (FIPS 34015). This is the county's part of a parcel layer that New Jersey's Office of GIS publishes for the whole state, so always filter it with COUNTY = 'GLOUCESTER'. On 2026-12-27 the county had 112,792 rows, with a property address (column 'PROP_LOC') on every row. 104,501 of the addresses start with a house number, and the others don't. The column for the owner's name is empty on every row. The layer also has columns for the owner's mailing address, but we don't read, search or show them because of New Jersey's Daniel's Law (see ownerFieldNote). For an owner, ask the municipal tax assessor. The parcel number is in the column 'PAMS_PIN'. It joins the municipality code, the block and the lot. The newest sales in the county's rows are from October 2024. That's more than 18 months ago, so treat the data as outdated. As a test, a search for MAIN in the property address matched 1,349 rows. If you write code against the layer, its server returns at most 1,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer. Check a result with the municipal tax assessor before you rely on it.",
+      "addedAt": "2026-12-29",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. Parcel layers do not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names for Gloucester County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Gloucester County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      }
+    },
+    {
+      "id": "nj-hudson",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Hudson",
+      "countySlug": "hudson-county",
+      "countyFips": "34017",
+      "hasPublicRest": true,
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide parcel layer has a column for the owner's name, but it's empty on all 143,305 rows of Hudson County (counted on 2026-12-27). New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The layer doesn't say which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Hudson County parcels out of every tool, the API and the MCP server. You can search for the parcel number, the municipality and the property's address. For the owner, ask the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide cadastral parcel layer",
+          "url": "https://www.nj.gov/njgin/"
+        }
+      },
+      "endpoints": [
+        {
+          "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels (NJ Statewide Cadastral)",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "maxRecordCount": 1000,
+          "searchFields": [
+            {
+              "name": "COUNTY",
+              "label": "County Name (use 'HUDSON')",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "PROP_CLASS",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "DEED_DATE",
+              "label": "Deed Date",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=COUNTY='HUDSON'%20AND%20UPPER(PROP_LOC)%20LIKE%20UPPER('%25MAIN%25')&outFields=COUNTY,PAMS_PIN,PROP_LOC&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.nj.gov/njgin/",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2024-12",
+            "basis": "newest-sale",
+            "checked": "2026-12-27"
+          },
+          "scopeWhere": "COUNTY = 'HUDSON'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of Information Technology, Office of GIS (NJOGIS)",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Hudson County, New Jersey (FIPS 34017). This is the county's part of a parcel layer that New Jersey's Office of GIS publishes for the whole state, so always filter it with COUNTY = 'HUDSON'. On 2026-12-27 the county had 143,305 rows, with a property address (column 'PROP_LOC') on 143,302 (over 99%). 141,247 of the addresses start with a house number, and the others don't. The column for the owner's name is empty on every row. The layer also has columns for the owner's mailing address, but we don't read, search or show them because of New Jersey's Daniel's Law (see ownerFieldNote). For an owner, ask the municipal tax assessor. The parcel number is in the column 'PAMS_PIN'. It joins the municipality code, the block and the lot. The newest sales in the county's rows are from December 2024. That's more than 18 months ago, so treat the data as outdated. As a test, a search for MAIN in the property address matched 215 rows. If you write code against the layer, its server returns at most 1,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer. Check a result with the municipal tax assessor before you rely on it.",
+      "addedAt": "2026-12-29",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. Parcel layers do not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names for Hudson County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Hudson County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      }
+    },
+    {
+      "id": "nj-hunterdon",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Hunterdon",
+      "countySlug": "hunterdon-county",
+      "countyFips": "34019",
+      "hasPublicRest": true,
+      "ownerFieldNote": {
+        "body": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. A parcel layer doesn't say which parcels belong to them, so UrbanKit Studio leaves owner names and owner mailing addresses for Hunterdon County parcels out of every tool, the API and the MCP server. You can search for the parcel number, the municipality and the property's address. For the owner, ask the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of Information Privacy, Daniel's Law",
+          "url": "https://danielslaw.nj.gov/"
+        }
+      },
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/7lArfgDCUxJzYemD/arcgis/rest/services/Hunterdon_County_Parcels/FeatureServer/73",
+          "serviceType": "FeatureServer",
+          "layerIndex": 73,
+          "layerName": "Parcels_for_AGO_Election_Districts_20261001",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROPLOC",
+              "label": "Property Address",
+              "searchable": true
+            },
+            {
+              "name": "MUNICODE",
+              "label": "Municipality Code",
+              "searchable": true
+            },
+            {
+              "name": "TAX_BLOCK",
+              "label": "Tax Block",
+              "searchable": true
+            },
+            {
+              "name": "TAX_LOT",
+              "label": "Tax Lot",
+              "searchable": true
+            },
+            {
+              "name": "TAX_QUAL",
+              "label": "Qualifier Code",
+              "searchable": true
+            },
+            {
+              "name": "TOTAL_ACRES",
+              "label": "Acres",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/7lArfgDCUxJzYemD/arcgis/rest/services/Hunterdon_County_Parcels/FeatureServer/73/query?where=UPPER(PROPLOC)%20LIKE%20UPPER('%25MAIN%25')&outFields=PAMS_PIN,PROPLOC&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://experience.arcgis.com/experience/c08865550fd84916a868e4002aa88cdf",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2026-10-01",
+            "basis": "newest-change",
+            "checked": "2026-12-27"
+          }
+        }
+      ],
+      "contact": {
+        "department": "Hunterdon County Board of Taxation",
+        "url": "https://www.co.hunterdon.nj.us/1034/Taxation-Board",
+        "email": null,
+        "phone": "(908) 788-1173"
+      },
+      "notes": "Hunterdon County, New Jersey (FIPS 34019). Published by the county on ArcGIS Online, in the layer 'Parcels_for_AGO_Election_Districts_20261001'. On 2026-12-27 the layer had 54,927 rows, with a property address (column 'PROPLOC') on 53,824 (98%). 51,474 of the addresses start with a house number, and the others don't. Some street types are written out and others are shortened, so search for the street without its type. Because of New Jersey's Daniel's Law we don't read, search or show owner names or mailing addresses here (see ownerFieldNote). For an owner, ask the municipal tax assessor. The parcel number is in the column 'PAMS_PIN'. It joins the municipality code, the block and the lot. The county loaded the tax data into the layer on 2026-10-01. As a test, a search for MAIN in the property address matched 1,615 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the county says that its parcel data can't take the place of a survey. We found no other restriction on using it. Check a result with the municipal tax assessor before you rely on it.",
+      "addedAt": "2026-12-29",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. Parcel layers do not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names for Hunterdon County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Hunterdon County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      }
+    },
+    {
+      "id": "nj-mercer",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Mercer",
+      "countySlug": "mercer-county",
+      "countyFips": "34021",
+      "hasPublicRest": true,
+      "ownerFieldNote": {
+        "body": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. A parcel layer doesn't say which parcels belong to them, so UrbanKit Studio leaves owner names and owner mailing addresses for Mercer County parcels out of every tool, the API and the MCP server. You can search for the parcel number, the municipality and the property's address. For the owner, ask the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of Information Privacy, Daniel's Law",
+          "url": "https://danielslaw.nj.gov/"
+        }
+      },
+      "endpoints": [
+        {
+          "url": "https://services2.arcgis.com/VhIw2Us69kT1MDLQ/arcgis/rest/services/Mercer_County_Tax_Parcels_Public/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "ParcelAddress",
+              "label": "Property Address",
+              "searchable": true
+            },
+            {
+              "name": "MUNICIPALITY",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "BLOCK",
+              "label": "Tax Block",
+              "searchable": true
+            },
+            {
+              "name": "LOT",
+              "label": "Tax Lot",
+              "searchable": true
+            },
+            {
+              "name": "QCODE",
+              "label": "Qualifier Code",
+              "searchable": true
+            },
+            {
+              "name": "PropertyClass",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "LandVal",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "ImpVal",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NetTaxVal",
+              "label": "Net Taxable Value",
+              "searchable": false
+            },
+            {
+              "name": "SalesPrice",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "SalesDeed",
+              "label": "Deed Date",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services2.arcgis.com/VhIw2Us69kT1MDLQ/arcgis/rest/services/Mercer_County_Tax_Parcels_Public/FeatureServer/0/query?where=UPPER(ParcelAddress)%20LIKE%20UPPER('%25MAIN%25')&outFields=PAMS_PIN,ParcelAddress&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.mercercounty.org/government/legal-statement",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2026-11-13",
+            "basis": "layer-edited",
+            "checked": "2026-12-27"
+          }
+        }
+      ],
+      "contact": {
+        "department": "Mercer County Board of Taxation",
+        "url": "https://www.mercercounty.org/government/board-of-taxation",
+        "email": null,
+        "phone": "(609) 989-6704"
+      },
+      "notes": "Mercer County, New Jersey (FIPS 34021). Published by the county on ArcGIS Online, in the layer 'Parcels'. On 2026-12-27 the layer had 174,464 rows, with a property address (column 'ParcelAddress') on 173,537 (99%). 165,775 of the addresses start with a house number, and the others don't. On another 90 rows the address column only holds a dot. Some street types are written out and others are shortened, so search for the street without its type. Because of New Jersey's Daniel's Law we don't read, search or show owner names or mailing addresses here (see ownerFieldNote). For an owner, ask the municipal tax assessor. The parcel number is in the column 'PAMS_PIN'. It joins the municipality code, the block and the lot. 174,464 rows have a parcel number, but only 142,691 of the numbers are different, so one parcel can be on several rows. The county updates the tax data every month. ArcGIS shows that the layer was last edited on 2026-11-13. As a test, a search for MAIN in the property address matched 828 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the county says that this layer is meant for the general public, and that anyone may copy or pass on the information on its website. It doesn't guarantee that the data is right or current. Check a result with the municipal tax assessor before you rely on it.",
+      "addedAt": "2026-12-29",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. Parcel layers do not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names for Mercer County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Mercer County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      }
+    },
+    {
+      "id": "nj-salem",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Salem",
+      "countySlug": "salem-county",
+      "countyFips": "34033",
+      "hasPublicRest": true,
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide parcel layer has a column for the owner's name, but it's empty on all 31,223 rows of Salem County (counted on 2026-12-27). New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The layer doesn't say which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Salem County parcels out of every tool, the API and the MCP server. You can search for the parcel number, the municipality and the property's address. For the owner, ask the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide cadastral parcel layer",
+          "url": "https://www.nj.gov/njgin/"
+        }
+      },
+      "endpoints": [
+        {
+          "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels (NJ Statewide Cadastral)",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "maxRecordCount": 1000,
+          "searchFields": [
+            {
+              "name": "COUNTY",
+              "label": "County Name (use 'SALEM')",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "PROP_CLASS",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "DEED_DATE",
+              "label": "Deed Date",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=COUNTY='SALEM'%20AND%20UPPER(PROP_LOC)%20LIKE%20UPPER('%25MAIN%25')&outFields=COUNTY,PAMS_PIN,PROP_LOC&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.nj.gov/njgin/",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2024-12",
+            "basis": "newest-sale",
+            "checked": "2026-12-27"
+          },
+          "scopeWhere": "COUNTY = 'SALEM'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of Information Technology, Office of GIS (NJOGIS)",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Salem County, New Jersey (FIPS 34033). This is the county's part of a parcel layer that New Jersey's Office of GIS publishes for the whole state, so always filter it with COUNTY = 'SALEM'. On 2026-12-27 the county had 31,223 rows, with a property address (column 'PROP_LOC') on every row. 24,092 of the addresses start with a house number, and the others don't. The column for the owner's name is empty on every row. The layer also has columns for the owner's mailing address, but we don't read, search or show them because of New Jersey's Daniel's Law (see ownerFieldNote). For an owner, ask the municipal tax assessor. The parcel number is in the column 'PAMS_PIN'. It joins the municipality code, the block and the lot. The newest sales in the county's rows are from December 2024. That's more than 18 months ago, so treat the data as outdated. As a test, a search for MAIN in the property address matched 927 rows. If you write code against the layer, its server returns at most 1,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer. Check a result with the municipal tax assessor before you rely on it.",
+      "addedAt": "2026-12-29",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. Parcel layers do not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names for Salem County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Salem County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      }
+    },
+    {
+      "id": "nj-warren",
+      "state": "NJ",
+      "stateName": "New Jersey",
+      "stateSlug": "new-jersey",
+      "county": "Warren",
+      "countySlug": "warren-county",
+      "countyFips": "34041",
+      "hasPublicRest": true,
+      "ownerFieldNote": {
+        "body": "New Jersey's statewide parcel layer has a column for the owner's name, but it's empty on all 46,932 rows of Warren County (counted on 2026-12-27). New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The layer doesn't say which parcels belong to them, so UrbanKit Studio also leaves owner mailing addresses for Warren County parcels out of every tool, the API and the MCP server. You can search for the parcel number, the municipality and the property's address. For the owner, ask the municipal tax assessor.",
+        "source": {
+          "label": "New Jersey Office of GIS, statewide cadastral parcel layer",
+          "url": "https://www.nj.gov/njgin/"
+        }
+      },
+      "endpoints": [
+        {
+          "url": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels (NJ Statewide Cadastral)",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "maxRecordCount": 1000,
+          "searchFields": [
+            {
+              "name": "COUNTY",
+              "label": "County Name (use 'WARREN')",
+              "searchable": true
+            },
+            {
+              "name": "MUN_NAME",
+              "label": "Municipality Name",
+              "searchable": true
+            },
+            {
+              "name": "PAMS_PIN",
+              "label": "PAMS Parcel Identifier (MUN_BLOCK_LOT)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_LOC",
+              "label": "Property Location / Address",
+              "searchable": true
+            },
+            {
+              "name": "PROP_CLASS",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPRVT_VAL",
+              "label": "Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "NET_VALUE",
+              "label": "Net Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "CALC_ACRE",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "YR_CONSTR",
+              "label": "Year of Construction",
+              "searchable": false
+            },
+            {
+              "name": "SALE_PRICE",
+              "label": "Last Sale Price",
+              "searchable": false
+            },
+            {
+              "name": "DEED_DATE",
+              "label": "Deed Date",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_DESC",
+              "label": "Building Description",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://maps.nj.gov/arcgis/rest/services/Framework/Cadastral/MapServer/0/query?where=COUNTY='WARREN'%20AND%20UPPER(PROP_LOC)%20LIKE%20UPPER('%25MAIN%25')&outFields=COUNTY,PAMS_PIN,PROP_LOC&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.nj.gov/njgin/",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2024-12",
+            "basis": "newest-sale",
+            "checked": "2026-12-27"
+          },
+          "scopeWhere": "COUNTY = 'WARREN'"
+        }
+      ],
+      "contact": {
+        "department": "NJ Office of Information Technology, Office of GIS (NJOGIS)",
+        "url": "https://www.nj.gov/njgin/",
+        "email": null
+      },
+      "notes": "Warren County, New Jersey (FIPS 34041). This is the county's part of a parcel layer that New Jersey's Office of GIS publishes for the whole state, so always filter it with COUNTY = 'WARREN'. On 2026-12-27 the county had 46,932 rows, with a property address (column 'PROP_LOC') on every row. 39,552 of the addresses start with a house number, and the others don't. The column for the owner's name is empty on every row. The layer also has columns for the owner's mailing address, but we don't read, search or show them because of New Jersey's Daniel's Law (see ownerFieldNote). For an owner, ask the municipal tax assessor. The parcel number is in the column 'PAMS_PIN'. It joins the municipality code, the block and the lot. The newest sales in the county's rows are from December 2024. That's more than 18 months ago, so treat the data as outdated. As a test, a search for MAIN in the property address matched 1,016 rows. If you write code against the layer, its server returns at most 1,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer. Check a result with the municipal tax assessor before you rely on it.",
+      "addedAt": "2026-12-29",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. Parcel layers do not identify which parcels belong to covered persons, so UrbanKit Studio leaves owner names for Warren County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "statute",
+            "note": "New Jersey's Daniel's Law (N.J.S.A. 56:8-166.1) restricts disclosure of the home addresses of judicial officers, law enforcement officers, child protective investigators and prosecutors, and their household family members. The tax-record mailing address on a parcel layer can be a covered person's home address and the layer does not identify which, so UrbanKit Studio leaves owner mailing addresses for Warren County parcels out of every tool, the API and the MCP server.",
+            "citation": "N.J.S.A. 56:8-166.1 (Daniel's Law, P.L.2020, c.125, as amended)",
+            "sourceUrl": "https://danielslaw.nj.gov/"
+          }
+        }
+      }
+    }
+  ]
+}

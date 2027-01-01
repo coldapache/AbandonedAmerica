@@ -1,0 +1,1179 @@
+{
+  "stateSlug": "texas",
+  "stateName": "Texas",
+  "stateAbbrev": "TX",
+  "lastUpdated": "2026-12-24",
+  "counties": [
+    {
+      "id": "tx-harris",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Harris",
+      "countySlug": "harris-county",
+      "countyFips": "48201",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://www.gis.hctx.net/arcgis/rest/services/HCAD/Parcels/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "HCAD Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "HCAD_NUM", "label": "HCAD Parcel Number", "searchable": true },
+            { "name": "acct_num", "label": "Account Number", "searchable": true },
+            { "name": "owner_name_1", "label": "Owner Name (Primary)", "searchable": true },
+            { "name": "owner_name_2", "label": "Owner Name 2", "searchable": true },
+            { "name": "site_str_num", "label": "House Number", "searchable": true },
+            { "name": "site_str_num_sfx", "label": "House Number Suffix", "searchable": true },
+            { "name": "site_str_pfx", "label": "Site Street Direction", "searchable": true, "role": "situs-directional" },
+            { "name": "site_str_name", "label": "Site Street Name", "searchable": true },
+            { "name": "site_str_sfx", "label": "Site Street Type", "searchable": true },
+            { "name": "site_city", "label": "Site City", "searchable": true },
+            { "name": "site_zip", "label": "Site ZIP", "searchable": true },
+            { "name": "mail_addr_1", "label": "Mailing Address", "searchable": true }
+          ],
+          "confidentialFlag": { "field": "confidential_flag", "values": ["Y"], "safeValues": ["          ", "N         ", "NNN       ", "NNNNNNNNNN"] },
+          "supportsPagination": false,
+          "maxRecordCount": 1000,
+          "sampleQuery": "https://www.gis.hctx.net/arcgis/rest/services/HCAD/Parcels/MapServer/0/query?where=UPPER(owner_name_1)%20LIKE%20UPPER('%25SMITH%25')%20AND%20CAST(confidential_flag%20AS%20VARCHAR(255))%20NOT%20LIKE%20'%25Y%25'%20AND%20confidential_flag%20IN%20('%20%20%20%20%20%20%20%20%20%20',%20'N%20%20%20%20%20%20%20%20%20',%20'NNN%20%20%20%20%20%20%20',%20'NNNNNNNNNN')&outFields=HCAD_NUM,owner_name_1,site_str_num,site_str_name,site_city,confidential_flag&returnGeometry=false&f=json",
+          "license": "public",
+          "licenseUrl": "https://geo-harriscounty.opendata.arcgis.com/",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-24", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Harris County Appraisal District (HCAD) GIS Division",
+        "url": "https://geo-harriscounty.opendata.arcgis.com/",
+        "email": null
+      },
+      "notes": "Harris County, Texas (Houston metro, pop. 4.7M, county seat Houston) is the most populous Texas county and third-most populous in the US. The data authority is HCAD, Harris Central Appraisal District, which maintains property appraisal records independently of the county government. 62 fields confirmed, including HCAD_NUM (parcel ID), acct_num, owner_name_1/2/3 (up to three ownership slots with own_pct_1/2/3 percentage shares), site_str_num, site_str_name, site_city, site_zip, mail_addr_1/2/3, mail_city, mail_state, mail_zip, land_use, land_value, bld_value, total_appraised_val, new_owner_date, and yr_impr. Owner name is public under the Texas Public Information Act; Texas Tax Code §25.025 allows certain categories of persons (peace officers, judges, domestic violence victims, and others) to request suppression of their home address from appraisal district records. HCAD publishes those accounts with the owner and marks them in confidential_flag, a ten-character string holding one Y/N per ownership slot (measured 2026-10-24: 1,551,736 rows; 'Y         ' 1,658 and 'YNNNNNNNNN' 3,172, so 4,830 flagged, every Y in slot 1; 'NNNNNNNNNN' 1,066,977, 'N         ' 3,721, blank 470,972, and 'NNN       ' 1 measured 2026-10-25). The registry's confidentialFlag marker names that column, so a flagged row is withheld on every hosted surface (the REST API, the hosted MCP and the free tools, under any spelling of the layer URL); the stdio MCP server (@urbankitstudio/mcp-atlas) adds the same exclusion to its own owner query (since its 0.3.11 release); add AND CAST(confidential_flag AS VARCHAR(255)) NOT LIKE '%Y%' AND confidential_flag IN ('          ', 'N         ', 'NNN       ', 'NNNNNNNNNN') to any query of your own, as the sampleQuery does (measured 2026-10-25: 1,551,736 rows, 4,830 flagged and 5,235 with a NULL cell, and the CAST clause keeps 1,541,671, dropping both: a NULL cell fails closed). The IN list is confidentialFlag.safeValues, every distinct raw cell an unflagged owner holds, each ten characters with its padding: ten spaces, N and nine spaces, NNN and seven spaces, ten Ns (measured 2026-10-26 with returnDistinctValues): a cell that is not exactly one of them drops out whatever the server's text handling does, and the IN clause alone, or both clauses together, keep the same 1,541,671 rows. Owner-name LIKE query confirmed live. The site address is in five columns: site_str_num (house number), site_str_num_sfx (its suffix), site_str_pfx (direction), site_str_name and site_str_sfx (street type), so compare all of them when you match an address. Max record count = 1000 per query. The HCAD open-data hub at geo-harriscounty.opendata.arcgis.com provides bulk downloads. A sibling service on the same server covers HCAD_MUD (Municipal Utility District) boundaries."
+    },
+    {
+      "id": "tx-travis",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Travis",
+      "countySlug": "travis-county",
+      "countyFips": "48453",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/EXTERNAL_tcad_parcel/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "TCAD Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "PROP_ID", "label": "Property ID", "searchable": true },
+            { "name": "PID_10", "label": "Parcel ID (10-char)", "searchable": true },
+            { "name": "SITUS", "label": "Situs Address", "searchable": true }
+          ],
+          "sampleQuery": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/EXTERNAL_tcad_parcel/FeatureServer/0/query?where=SITUS+LIKE+'%25CONGRESS%25'&outFields=PROP_ID,PID_10,SITUS&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://tnr-traviscountytx.opendata.arcgis.com/",
+          "status": "live",
+          "lastVerified": "2026-06-20",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-07", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Travis County Transportation & Natural Resources (TNR) GIS",
+        "url": "https://tnr-traviscountytx.opendata.arcgis.com/",
+        "email": null
+      },
+      "notes": "Travis County, Texas (Austin metro, pop. 1.3M, county seat Austin) is home to the state capital and the University of Texas at Austin. The REST layer (\"TCAD Parcels\", an ArcGIS Online hosted FeatureServer, ~386,682 parcels) is sourced from Travis Central Appraisal District (TCAD) and published through Travis County Transportation and Natural Resources (TNR) GIS. Searchable fields: PROP_ID (property ID), PID_10 (10-character parcel key), and SITUS (combined situs address). Owner name is not included. Travis County publishes the parcel geometry and identifiers as a public layer while keeping ownership data behind TCAD's property search portal at traviscad.org. For owner-name lookups, search traviscad.org by address or property ID. Texas Tax Code §25.025 permits certain persons (peace officers, judges, domestic violence victims, and similar categories) to request that their home address be withheld from appraisal records; such records may appear with address fields redacted at TCAD's portal. The county's former on-premise endpoint at gis.traviscountytx.gov/server1 went offline in 2026 (the ArcGIS host returned an HTTP 500 .NET host error); this hosted FeatureServer is the current public source. Open-data hub: tnr-traviscountytx.opendata.arcgis.com.",
+      "ownerFieldNote": {
+        "body": "Owner name isn't in Travis County / TCAD's public REST layer. It exposes Property ID (PROP_ID), the 10-character parcel key, and situs address only. Search by property ID or address below, or look up the owner of record at the Travis Central Appraisal District.",
+        "source": { "label": "Owner search at traviscad.org", "url": "https://traviscad.org/propertysearch/" }
+      },
+      "relatedZoningCitySlug": "austin",
+      "relatedPropertyCitySlug": "austin"
+    },
+    {
+      "id": "tx-tarrant",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Tarrant",
+      "countySlug": "tarrant-county",
+      "relatedZoningCitySlug": "fort-worth",
+      "relatedPropertyCitySlug": "fort-worth",
+      "countyFips": "48439",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://mapit.tarrantcounty.com/arcgis/rest/services/Dynamic/TADParcels/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcel",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "ACCOUNT", "label": "Parcel ID (TAD account number)", "searchable": true },
+            { "name": "TAXPIN", "label": "Tax Map PIN", "searchable": true },
+            { "name": "OWNER_NAME", "label": "Owner Name", "searchable": true },
+            { "name": "SITUS_ADDR", "label": "Situs Address", "searchable": true },
+            { "name": "OWNER_ADDR", "label": "Owner Mailing Address", "searchable": true },
+            { "name": "OWNER_CITY", "label": "Owner City", "searchable": true },
+            { "name": "OWNER_ZIP", "label": "Owner Mailing ZIP", "searchable": false }
+          ],
+          "sampleQuery": "https://mapit.tarrantcounty.com/arcgis/rest/services/Dynamic/TADParcels/MapServer/0/query?where=UPPER(OWNER_NAME)%20LIKE%20UPPER('%25SMITH%25')&outFields=ACCOUNT,OWNER_NAME,SITUS_ADDR,OWNER_CITY&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://data-tarrantcounty.opendata.arcgis.com/",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2025-12", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Tarrant County GIS / Tarrant Appraisal District",
+        "url": "https://gis-tad.opendata.arcgis.com/",
+        "email": null
+      },
+      "notes": "Tarrant County, Texas (Fort Worth / Arlington metro, pop. 2.1M, county seat Fort Worth) is the fourth-most populous Texas county. The parcel records come from TAD, the Tarrant Appraisal District. We read the numbers here on 2026-12-26. Since then this record uses Dynamic/TADParcels layer 0 on the county's map server, which holds all 758,632 parcels with the 2026 appraisal. The layer we listed before, Tax/TCProperty layer 0, now has only 110. ACCOUNT is TAD's account number and is different on every row. TAXPIN is the number on the tax map, and several accounts can share one. OWNER_NAME is filled on 758,630 rows, SITUS_ADDR (the site address in one line) on 758,438, and OWNER_ADDR (the owner's mailing street, with OWNER_CITY and OWNER_ZIP) on 755,882. ZIPCODE is empty on every row. The layer also has DEED_DATE, YEAR_BUILT, LIVING_ARE, LAND_ACRES, APPRAISEDV, LAND_VALUE, IMPR_VALUE and TOTAL_VALU, and one query returns at most 10,000 rows. Texas Tax Code §25.025 lets certain protected people, such as peace officers, judges and victims of family violence, have their home address kept out of public appraisal records. On 2,693 rows the layer says 'Not Available' where the owner's name would be and leaves out the owner's address. TADParcelsApp/MapServer/0 on the same server has only TAXPIN and the parcel shapes. TAD open-data hub: gis-tad.opendata.arcgis.com. Tarrant County open data: data-tarrantcounty.opendata.arcgis.com."
+    }
+  ,
+    {
+      "id": "tx-dallas",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Dallas",
+      "countySlug": "dallas-county",
+      "countyFips": "48113",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasTaxParcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Tax Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "ACCT", "label": "Account Number (the appraisal district's)", "searchable": true },
+            { "name": "GIS_ACCT", "label": "GIS Account Number", "searchable": true },
+            { "name": "TAXPANAME1", "label": "Taxpayer / Owner Name (Primary)", "searchable": true },
+            { "name": "ST_NUM", "label": "House Number", "searchable": true },
+            { "name": "ST_NAME", "label": "Street Name", "searchable": true },
+            { "name": "UNITID", "label": "Unit", "searchable": true },
+            { "name": "CITY", "label": "City", "searchable": false },
+            { "name": "COUNTY", "label": "County Label", "searchable": false },
+            { "name": "TAXPAADD2", "label": "Taxpayer Mailing Address", "searchable": true },
+            { "name": "TAXPAADD1", "label": "Taxpayer Mailing Address, First Line", "searchable": true, "role": "mailing-fallback" },
+            { "name": "TAXPACITY", "label": "Taxpayer Mailing City", "searchable": false },
+            { "name": "PROP_CL", "label": "Property Class", "searchable": false },
+            { "name": "APPRAISALYEAR", "label": "Appraisal Year", "searchable": false }
+          ],
+          "sampleQuery": "https://gis.dallascityhall.com/arcgis/rest/services/Basemap/DallasTaxParcels/FeatureServer/0/query?where=COUNTY%20%3D%20'DALLAS%20COUNTY'%20AND%20UPPER(TAXPANAME1)%20LIKE%20UPPER('%25SMITH%25')&outFields=ACCT,TAXPANAME1,ST_NUM,ST_NAME,CITY,COUNTY,APPRAISALYEAR&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://egisdata-dallasgis.hub.arcgis.com/",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "automated",
+          "dataAsOf": { "date": "2026", "basis": "tax-year", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY = 'DALLAS COUNTY'"
+        }
+      ],
+      "contact": {
+        "department": "City of Dallas GIS / Dallas Central Appraisal District (DCAD)",
+        "url": "https://www.dallascad.org/",
+        "email": null
+      },
+      "partialCoverage": {
+        "covers": ["the City of Dallas", "about one mile around it"],
+        "notCovered": ["the rest of Dallas County"],
+        "checked": "2026-12-26"
+      },
+      "notes": "Partial coverage: this record answers for the City of Dallas and about one mile around it only, which is about 59% of the county's area. Not covered: the rest of Dallas County. Highland Park, University Park and Cockrell Hill are completely inside. Garland, Irving, Mesquite, Grand Prairie, Richardson, Carrollton, Lancaster, DeSoto and Cedar Hill are less than half inside, and Sachse, Glenn Heights and Combine aren't in it at all. The City of Dallas GIS publishes the layer, Basemap/DallasTaxParcels, and builds it from the certified rolls of five appraisal districts. We read the numbers here on 2026-12-26. The layer has 500,156 rows, 419,249 of them in Dallas County and the rest in Collin, Rockwall, Denton and Kaufman counties or without a county, so always filter it with COUNTY = 'DALLAS COUNTY'. 468,433 rows are from the 2026 roll, and the others have no account number. The copy on ArcGIS Online that we listed before stopped at the 2019 roll. Owner search uses TAXPANAME1, the taxpayer of record, which is filled on 463,849 rows. The site address is in ST_NUM (house number), ST_NAME (street name) and UNITID (unit), so compare all three. ST_TYPE is empty on every row. TAXPAADD2 is the owner's mailing street or PO box. When it's empty, the street is in TAXPAADD1, which otherwise holds a second name, a care-of line or a unit. CITY is the city the property is in. Texas Tax Code §25.025 (address-confidentiality program for protected persons, peace officers, judges, victims of family violence, etc.) may suppress some owner names. One query returns at most 2,000 rows. The county's own server, gis.dallascounty.org, has no public parcel layer.",
+      "dataVintage": {
+        "body": "This layer has the 2026 certified roll, so the owner and the values are the ones the appraisal district certified in 2026. A sale after that isn't in it yet. For today's owner, look the property up on the Dallas Central Appraisal District's site.",
+        "source": { "label": "Current records at dallascad.org", "url": "https://www.dallascad.org/" }
+      },
+      "relatedPropertyCitySlug": "dallas"
+    },
+    {
+      "id": "tx-bexar",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Bexar",
+      "countySlug": "bexar-county",
+      "countyFips": "48029",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.bexar.org/arcgis/rest/services/Parcels/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "PropID", "label": "Property ID (numeric)", "searchable": true },
+            { "name": "AcctNumb", "label": "BCAD Account Number (XX-XXXX-XXX-XXXX)", "searchable": true },
+            { "name": "Owner", "label": "Owner Name", "searchable": true },
+            { "name": "Situs", "label": "Situs Address", "searchable": true },
+            { "name": "AddrLn2", "label": "Owner Mailing Address", "searchable": true },
+            { "name": "AddrLn1", "label": "Owner Mailing Address, First Line", "searchable": true, "role": "mailing-fallback" },
+            { "name": "AddrCity", "label": "Owner Mailing City", "searchable": false },
+            { "name": "AddrSt", "label": "Owner Mailing State", "searchable": false },
+            { "name": "Zip", "label": "Owner Mailing ZIP", "searchable": false },
+            { "name": "LandVal", "label": "Land Value", "searchable": false },
+            { "name": "ImprVal", "label": "Improvement Value", "searchable": false },
+            { "name": "TotVal", "label": "Total Appraised Value", "searchable": false },
+            { "name": "YrBlt", "label": "Year Built", "searchable": false },
+            { "name": "GBA", "label": "Gross Building Area", "searchable": false },
+            { "name": "PropUse", "label": "Property Use Code", "searchable": false },
+            { "name": "LglDesc", "label": "Legal Description", "searchable": false }
+          ],
+          "sampleQuery": "https://maps.bexar.org/arcgis/rest/services/Parcels/MapServer/0/query?where=UPPER(Owner)%20LIKE%20UPPER('%25SMITH%25')&outFields=PropID,Owner,Situs,AcctNumb,LandVal,ImprVal,TotVal,YrBlt,PropUse&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.bexar.org/2720/GIS-Data",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "automated",
+          "dataAsOf": { "date": null, "basis": "no-date", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Bexar County Information Technology, GIS Division / Bexar County Appraisal District (BCAD)",
+        "url": "https://www.bexar.org/2720/GIS-Data",
+        "email": null
+      },
+      "notes": "39 fields confirmed including PropID (numeric parcel ID), AcctNumb (BCAD formatted account number, e.g. '04126-236-0090'), Owner, Situs (situs address), AddrLn1/2/3 (the owner's mailing street is AddrLn2; AddrLn1 is empty on most rows and otherwise holds a second name or a care-of line), AddrCity, AddrSt, Country, Zip, Zip4, DBA, LglDesc, LandVal, ImprVal, TotVal, Nbhd (neighborhood code), GBA, TOT_GBA, YrBlt, Stories, NumRooms, Houses, Detached, State_cd, LglAcres, Acres, TaxUnits, Exempts, IS_UDI, UDIPARNT, Roll, SWP, PropUse. Owner LIKE search (including UPPER()) returns real results. The service description says the data came from the appraisal district's FTP site as of October 2022, but the rows are newer: on 2026-12-26, 12,132 of them gave 2025 as the year built and 23 gave 2026. The layer has no date for its owners. This is a periodic export, not a live feed. The current version is ArcGIS Server 11.3. The supportsQuery field shows null in layer-level metadata (common with this ArcGIS version); the service capabilities string 'Map,Query,Data' confirms query support. maps.bexar.org is the authoritative Bexar County GIS host; gis.bexar.org NXDOMAINs. BCAD's own server (bcad.org) does not expose a public REST parcel endpoint. maxRecordCount=1000. Texas Tax Code §25.025 (address-confidentiality program for protected persons) may suppress certain owner names."
+    },
+    {
+      "id": "tx-collin",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Collin",
+      "countySlug": "collin-county",
+      "countyFips": "48085",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gismaps.cityofallen.org/arcgis/rest/services/ReferenceData/Collin_County_Appraisal_District_Parcels/MapServer/1",
+          "serviceType": "MapServer",
+          "layerIndex": 1,
+          "layerName": "Collin County Appraisal District Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "GIS_DBO_AD_Entity_file_as_name", "label": "Owner Name", "searchable": true },
+            { "name": "GIS_DBO_AD_Entity_addr_line2", "label": "Owner Mailing Address", "searchable": true },
+            { "name": "GIS_DBO_AD_Entity_addr_line1", "label": "Owner Mailing Address, First Line", "searchable": true, "role": "mailing-fallback" },
+            { "name": "GIS_DBO_AD_Entity_situs_display", "label": "Situs Address", "searchable": true },
+            { "name": "GIS_DBO_Parcel_PROP_ID", "label": "Property ID (key)", "searchable": true },
+            { "name": "GIS_DBO_Parcel_GEO_ID", "label": "Geographic ID", "searchable": true }
+          ],
+          "confidentialFlag": { "field": "GIS_DBO_AD_Entity_confidential_", "values": ["T"], "safeValues": ["F"] },
+          "sampleQuery": "https://gismaps.cityofallen.org/arcgis/rest/services/ReferenceData/Collin_County_Appraisal_District_Parcels/MapServer/1/query?where=UPPER(GIS_DBO_AD_Entity_file_as_name)%20LIKE%20UPPER('%25SMITH%25')%20AND%20CAST(GIS_DBO_AD_Entity_confidential_%20AS%20VARCHAR(255))%20NOT%20LIKE%20'%25T%25'%20AND%20GIS_DBO_AD_Entity_confidential_%20IN%20('F')&outFields=GIS_DBO_Parcel_PROP_ID,GIS_DBO_AD_Entity_file_as_name,GIS_DBO_AD_Entity_situs_display,GIS_DBO_AD_Entity_confidential_&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.collincad.org/",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-10", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Collin Central Appraisal District (CCAD), hosted via City of Allen GIS",
+        "url": "https://www.collincad.org/",
+        "email": null
+      },
+      "notes": "Collin County, Texas (Plano / Frisco / McKinney, pop. ~1.1M, among the fastest-growing US counties) publishes Collin Central Appraisal District (CCAD) parcels through a City of Allen ArcGIS MapServer. Owner search uses the joined field GIS_DBO_AD_Entity_file_as_name; the situs (site) address is GIS_DBO_AD_Entity_situs_display; the parcel key is GIS_DBO_Parcel_PROP_ID. The owner's mailing street is GIS_DBO_AD_Entity_addr_line2; GIS_DBO_AD_Entity_addr_line1 is empty on most rows and otherwise holds a second name or a care-of line. The GIS_DBO_ table-join prefixes must be used verbatim in WHERE clauses. Owner LIKE query confirmed live 2026-05-30. Texas Tax Code §25.025 lets protected persons (peace officers, judges, family-violence victims) suppress owner/address records; CCAD publishes those accounts with the owner and marks them in GIS_DBO_AD_Entity_confidential_ (alias 'Confidential Flag (t/f)': measured 2026-10-25, 'T' on 1,598, 'F' on 435,783 and NULL on 15,003 of 452,384 rows). The registry's confidentialFlag marker names that column, so a flagged row is withheld on every hosted surface (the REST API, the hosted MCP and the free tools, under any spelling of the layer URL); the stdio MCP server (@urbankitstudio/mcp-atlas) adds the same exclusion to its own owner query (since its 0.3.11 release); add AND CAST(GIS_DBO_AD_Entity_confidential_ AS VARCHAR(255)) NOT LIKE '%T%' AND GIS_DBO_AD_Entity_confidential_ IN ('F') to any query of your own, as the sampleQuery does (measured 2026-10-25: 452,384 rows, 1,598 'T' and 15,003 with a NULL cell, and the CAST clause keeps 435,783, dropping both: a NULL cell fails closed). The IN list is confidentialFlag.safeValues, every distinct raw cell an unflagged owner holds (measured 2026-10-26 with returnDistinctValues): a cell that is not exactly 'F' drops out whatever the server's text handling does, and the IN clause alone, or both clauses together, keep the same 435,783 rows."
+    },
+    {
+      "id": "tx-denton",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Denton",
+      "countySlug": "denton-county",
+      "countyFips": "48121",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.dentoncounty.gov/arcgis/rest/services/Parcels/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "prop_id", "label": "Parcel ID (DCAD property ID)", "searchable": true },
+            { "name": "OWNER_NAME", "label": "Owner Name", "searchable": true },
+            { "name": "ADDR_LINE2", "label": "Owner Mailing Address", "searchable": true },
+            { "name": "ADDR_LINE1", "label": "Owner Mailing Address, First Line", "searchable": true, "role": "mailing-fallback" },
+            { "name": "SITUS", "label": "Situs Address", "searchable": true },
+            { "name": "CITY", "label": "City", "searchable": true }
+          ],
+          "sampleQuery": "https://gis.dentoncounty.gov/arcgis/rest/services/Parcels/MapServer/0/query?where=UPPER(OWNER_NAME)%20LIKE%20UPPER('%25SMITH%25')&outFields=OWNER_NAME,SITUS,CITY&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://gis.dentoncounty.gov/",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "no-date", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Denton County GIS / Denton Central Appraisal District (DCAD)",
+        "url": "https://gis.dentoncounty.gov/",
+        "email": null
+      },
+      "notes": "Denton County, Texas (north Dallas–Fort Worth metroplex, Frisco, Flower Mound, Lewisville, pop. ~900K) serves parcels via a Denton County GIS MapServer. Owner search uses OWNER_NAME; the combined site address is SITUS; CITY holds the municipality; the appraisal-district identifier is prop_id. The owner's mailing street is ADDR_LINE2, because ADDR_LINE1 is empty on almost every row and otherwise holds a care-of line. Owner LIKE query confirmed live 2026-05-30. Texas Tax Code §25.025 confidentiality provisions apply to protected persons."
+    },
+    {
+      "id": "tx-el-paso",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "El Paso",
+      "countySlug": "el-paso-county",
+      "countyFips": "48141",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.elpasotexas.gov/arcgis/rest/services/CachedServices/Parcels_Uncached/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "testing.DBO.Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "PIDN", "label": "Parcel ID Number", "searchable": true },
+            { "name": "PROP_ID", "label": "Property ID", "searchable": true },
+            { "name": "FILE_AS_NA", "label": "Owner Name", "searchable": true },
+            { "name": "SITUS_NUM", "label": "House Number", "searchable": true },
+            { "name": "SITUS_STRE", "label": "Street Name", "searchable": true },
+            { "name": "SITUS_DIR", "label": "Street Type", "searchable": false },
+            { "name": "SITUS_UNIT", "label": "Unit", "searchable": false },
+            { "name": "SITUS_CITY", "label": "Site City", "searchable": false },
+            { "name": "SITUS_ZIP", "label": "Site ZIP", "searchable": false },
+            { "name": "ADDR_LINE2", "label": "Owner Mailing Address", "searchable": true },
+            { "name": "ADDR_CITY", "label": "Owner Mailing City", "searchable": false },
+            { "name": "ADDR_STATE", "label": "Owner Mailing State", "searchable": false },
+            { "name": "ADDR_ZIP", "label": "Owner Mailing ZIP", "searchable": false }
+          ],
+          "sampleQuery": "https://gis.elpasotexas.gov/arcgis/rest/services/CachedServices/Parcels_Uncached/FeatureServer/0/query?where=UPPER(FILE_AS_NA)%20LIKE%20UPPER('%25SMITH%25')&outFields=PIDN,FILE_AS_NA,SITUS_NUM,SITUS_STRE,SITUS_DIR,ADDR_LINE2&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "restricted",
+          "licenseUrl": "https://www.elpasotexas.gov/disclaimer",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026", "basis": "tax-year", "checked": "2026-12-26" },
+          "maxRecordCount": 10000
+        }
+      ],
+      "contact": {
+        "department": "City of El Paso GIS / El Paso Central Appraisal District (EPCAD)",
+        "url": "https://city-of-el-paso-open-data-coepgis.hub.arcgis.com/",
+        "email": null
+      },
+      "notes": "El Paso County, Texas (FIPS 48141). Published by the City of El Paso on gis.elpasotexas.gov. The City calls the layer 'testing.DBO.Parcels', although it is the full one, and the records come from the El Paso Central Appraisal District (EPCAD). On 2026-12-26 the layer had 404,577 rows. The owner is in the column 'FILE_AS_NA', which is filled on 400,617 rows (99%), but 10,437 of those say 'UNKNOWN OWNER'. The owner's mailing address (column 'ADDR_LINE2') is on 398,836 rows (99%), and 280,967 (69%) have a property address with a house number. The house number, the street name and the street type are in separate columns ('SITUS_NUM', 'SITUS_STRE' and 'SITUS_DIR', which holds the type and not a direction), so compare all three. The parcel number is in the column 'PIDN'. The appraisal year is 2026. As a test, an owner search for SMITH matched 989 rows. If you write code against the layer, its server returns at most 10,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the City's website says that you may not sell its information or copy it for a commercial purpose without its written permission. Correction: until December 2026 this record gave the owner's mailing address as the property address by mistake. Check a result with the El Paso Central Appraisal District before you rely on it."
+    },
+    {
+      "id": "tx-fort-bend",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Fort Bend",
+      "countySlug": "fort-bend-county",
+      "countyFips": "48157",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gisportal.fortbendcountytx.gov/arcgis/rest/services/InteractiveMap/Parcels_Public/FeatureServer/1",
+          "serviceType": "FeatureServer",
+          "layerIndex": 1,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "CAD_Reference_Number", "label": "Parcel ID (CAD reference number)", "searchable": true },
+            { "name": "Property_Number", "label": "Property Number", "searchable": true },
+            { "name": "Owner_Name", "label": "Owner Name", "searchable": true },
+            { "name": "Situs", "label": "Situs Address", "searchable": true },
+            { "name": "Owner_Address_2", "label": "Owner Mailing Address", "searchable": true },
+            { "name": "Owner_Address_1", "label": "Owner Mailing Address, First Line", "searchable": false },
+            { "name": "Owner_City", "label": "Owner City", "searchable": false }
+          ],
+          "sampleQuery": "https://gisportal.fortbendcountytx.gov/arcgis/rest/services/InteractiveMap/Parcels_Public/FeatureServer/1/query?where=UPPER(Owner_Name)%20LIKE%20UPPER('%25SMITH%25')&outFields=CAD_Reference_Number,Owner_Name,Situs&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://fbcad-open-data-hub-fortbend.hub.arcgis.com/",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-05", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Fort Bend County GIS / Fort Bend Central Appraisal District (FBCAD)",
+        "url": "https://www.fbcad.org/",
+        "email": null
+      },
+      "notes": "Fort Bend County, Texas (Katy / Sugar Land / Missouri City, southwest Houston metro, pop. ~880K) serves parcels from a Fort Bend County GIS MapServer sourced from Fort Bend Central Appraisal District (FBCAD). Owner name is Owner_Name (the layer display field); owner mailing is Owner_Address_2 with Owner_City/Owner_State/Owner_Zip (Owner_Address_1 usually repeats the same street, but it's empty on some rows where Owner_Address_2 is filled); the site address is Situs; identifiers are CAD_Reference_Number (R-number, e.g. R328356) and Property_Number. Owner search uses UPPER(Owner_Name) LIKE. Verified live 2026-05-30 (OwnerName filled). Under Texas Tax Code §25.025, protected persons (peace officers, judges, family-violence victims) may have their owner/address records withheld. Migrated 2026-06-06: gisweb.fortbendcountytx.gov was decommissioned (Cloudflare 522) -- the public service moved to gisportal.fortbendcountytx.gov InteractiveMap/Parcels_Public/FeatureServer/1 (ArcGIS 11.3, 359,954 parcels; OwnerName search re-verified live), and at that point the field names had dropped their underscores (CADReferenceNumber, OwnerName). Renamed back 2026-09-12: the same layer (the service's only layer) publishes the underscore names again (Owner_Name, CAD_Reference_Number, Property_Number, Owner_Address_1, Owner_City; 49 fields, displayField Owner_Name). The liveness probe read that rename as field-drift on 2026-09-10 and autoheal PR #632 tried to drop the five fields; nothing was removed upstream, so the fields were re-pointed at the current names and owner search re-verified live (10 rows for %SMITH%, e.g. R100208)."
+    },
+    {
+      "id": "tx-williamson",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Williamson",
+      "countySlug": "williamson-county",
+      "countyFips": "48491",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.wilco.org/arcgis/rest/services/public/county_wcad_parcels/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "WCAD Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "PropertyNumber", "label": "Property Number (R-number)", "searchable": true },
+            { "name": "PARCELID", "label": "Parcel ID", "searchable": true },
+            { "name": "FullName", "label": "Owner Name (formatted)", "searchable": true },
+            { "name": "PrimaryOwner", "label": "Primary Owner", "searchable": true },
+            { "name": "SITEADDRESS", "label": "Site Address", "searchable": true },
+            { "name": "MailingAddress", "label": "Mailing Address", "searchable": false }
+          ],
+          "sampleQuery": "https://gis.wilco.org/arcgis/rest/services/public/county_wcad_parcels/MapServer/0/query?where=UPPER(FullName)%20LIKE%20UPPER('%25SMITH%25')&outFields=PropertyNumber,FullName,MailingAddress&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.wcad.org/",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-14", "basis": "newest-change", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Williamson County GIS / Williamson Central Appraisal District (WCAD)",
+        "url": "https://www.wcad.org/",
+        "email": null
+      },
+      "notes": "Williamson County, Texas (Round Rock / Georgetown / Cedar Park, north Austin metro, pop. ~750K) serves a parcel layer updated daily from Williamson Central Appraisal District (WCAD) via Williamson County GIS (gis.wilco.org). Owner name is available as FullName (formatted) and PrimaryOwner, with NameFirst/NameMiddle/NameLast and CNVYNAME (conveyance name) components; mailing is MailingAddress; the site address is SITEADDRESS, in one line, filled on 292,222 of 292,235 rows (read 2026-12-26); identifiers are PropertyNumber (R-number, e.g. R-01-1100-0012-0009) and PARCELID. Owner search uses UPPER(FullName) LIKE. Verified live 2026-05-30 (FullName filled). Texas Tax Code §25.025 confidentiality provisions apply to protected persons."
+    },
+    {
+      "id": "tx-hill",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Hill",
+      "countySlug": "hill-county",
+      "countyFips": "48217",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services6.arcgis.com/c1IEzrw0UDP7bzay/arcgis/rest/services/HillCADWebService/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "prop_id", "label": "Parcel ID (Hill CAD property id)", "searchable": true },
+            { "name": "geo_id", "label": "Geographic ID", "searchable": true },
+            { "name": "file_as_name", "label": "Owner Name", "searchable": true },
+            { "name": "situs_street", "label": "Situs Address (street name; house number is situs_num)", "searchable": true },
+            { "name": "situs_num", "label": "Situs House Number", "searchable": true },
+            { "name": "situs_street_prefx", "label": "Situs Street Prefix", "searchable": false },
+            { "name": "situs_street_sufix", "label": "Situs Street Suffix", "searchable": false },
+            { "name": "situs_city", "label": "Situs City", "searchable": true },
+            { "name": "situs_zip", "label": "Situs ZIP", "searchable": false },
+            { "name": "addr_line2", "label": "Owner Mailing Address (street line)", "searchable": true },
+            { "name": "addr_line1", "label": "Owner Mailing Address (care-of line)", "searchable": false },
+            { "name": "addr_line3", "label": "Owner Mailing Address line 3", "searchable": false },
+            { "name": "addr_city", "label": "Owner Mailing City", "searchable": true },
+            { "name": "addr_state", "label": "Owner Mailing State", "searchable": false },
+            { "name": "zip", "label": "Owner Mailing ZIP", "searchable": false },
+            { "name": "legal_desc", "label": "Legal Description", "searchable": true },
+            { "name": "legal_acreage", "label": "Legal Acreage", "searchable": false },
+            { "name": "market", "label": "Market Value", "searchable": false }
+          ],
+          "sampleQuery": "https://services6.arcgis.com/c1IEzrw0UDP7bzay/arcgis/rest/services/HillCADWebService/FeatureServer/0/query?where=UPPER(file_as_name)%20LIKE%20UPPER('%25SMITH%25')&outFields=prop_id,file_as_name,situs_num,situs_street,situs_city,addr_line2,addr_city&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://hillcad.org/",
+          "status": "live",
+          "lastVerified": "2026-10-10",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Hill County Appraisal District (Hill CAD)",
+        "url": "https://hillcad.org/",
+        "email": "hcad@hillcad.org"
+      },
+      "notes": "Hill County, Texas (county seat Hillsboro; FIPS 48217) was asked for through the free tools. The parcels are Hill County Appraisal District (Hill CAD) data, published as HillCADWebService FeatureServer layer 0 ('Parcels') on an ArcGIS Online organisation run by the district's GIS vendor rather than by the county or the district: 39,102 parcels on 2026-10-10, 38,923 of them with an owner. The owner is file_as_name; the owner mailing address is addr_line2 (the street line, on about 38,200 rows) with addr_line1 (a care-of or second name line, on about 5,200 rows, often starting with %) and addr_line3, plus addr_city, addr_state and zip; the parcel id is prop_id (an integer; prop_id_text holds the same value as text) with the CAD geographic id geo_id. Split situs: the site address is spread over situs_num (the house number, on about 25,100 rows), situs_street_prefx, situs_street (about 38,500 rows) and situs_street_sufix, plus situs_city and situs_zip. Rural parcels often carry a road name such as a farm-to-market road in situs_street and no situs_num. Search an address on situs_street (LIKE on a street word), adding situs_num = the house number when there is one; a LIKE on a full '123 MAIN ST' string matches nothing because no column holds it. The registry lists situs_street as the site-address column, so an address lookup verifies the street name but cannot verify the house number against the geocoded address. Owner rows carry the appraisal district's tax year (owner_tax_yr 2027, the preliminary roll year, on every owner row). Confidential owners: 213 rows read exactly 'CONFIDENTIAL' in file_as_name with a blank mailing address; Texas Tax Code §25.025 lets protected persons (peace officers, judges, family-violence victims and similar categories) have their information withheld from appraisal records, and that word is a placeholder, not an owner name. CORS answers Access-Control-Allow-Origin *. maxRecordCount is 2000 with pagination. Currency: the layer's dataLastEditDate is 2026-10-09. License and durability: the item has no description, license or contact text, and the hosting account belongs to the district's vendor, so the URL can move or be renamed on a vendor republish; re-resolve from Hill CAD if the liveness probe flags it. The contact is Hill CAD itself. Verified 2026-10-10: a count, resultRecordCount=1, an owner LIKE query (329 rows for %SMITH%) and a situs_street LIKE query on MAIN (153 rows). Paid use paused: the BIS viewer splash says the data \"cannot be used without consent\" and the Hill CAD eSearch terms bar commercial use without approval, so paid lookups are paused (county-access floor, 2026-10-21) while we ask the district for written permission.",
+      "addedAt": "2026-10-10"
+    },
+    {
+      "id": "tx-nueces",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Nueces",
+      "countySlug": "nueces-county",
+      "countyFips": "48355",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services6.arcgis.com/j94FvPaik4etwHFk/ArcGIS/rest/services/NuecesCADWebService/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "prop_id", "label": "Parcel ID (Nueces CAD property id)", "searchable": true },
+            { "name": "geo_id", "label": "Geographic ID", "searchable": true },
+            { "name": "file_as_name", "label": "Owner Name", "searchable": true },
+            { "name": "situs_street", "label": "Situs Address (street name; house number is situs_num)", "searchable": true },
+            { "name": "situs_num", "label": "Situs House Number", "searchable": true },
+            { "name": "situs_street_prefx", "label": "Situs Street Prefix", "searchable": false },
+            { "name": "situs_street_sufix", "label": "Situs Street Suffix", "searchable": false },
+            { "name": "situs_city", "label": "Situs City", "searchable": true },
+            { "name": "situs_zip", "label": "Situs ZIP", "searchable": false },
+            { "name": "addr_line2", "label": "Owner Mailing Address (street line)", "searchable": true },
+            { "name": "addr_line1", "label": "Owner Mailing Address (care-of line)", "searchable": false },
+            { "name": "addr_line3", "label": "Owner Mailing Address line 3", "searchable": false },
+            { "name": "addr_city", "label": "Owner Mailing City", "searchable": true },
+            { "name": "addr_state", "label": "Owner Mailing State", "searchable": false },
+            { "name": "zip", "label": "Owner Mailing ZIP", "searchable": false },
+            { "name": "legal_desc", "label": "Legal Description", "searchable": true },
+            { "name": "legal_acreage", "label": "Legal Acreage", "searchable": false },
+            { "name": "market", "label": "Market Value", "searchable": false }
+          ],
+          "sampleQuery": "https://services6.arcgis.com/j94FvPaik4etwHFk/ArcGIS/rest/services/NuecesCADWebService/FeatureServer/0/query?where=UPPER(file_as_name)%20LIKE%20UPPER('%25SMITH%25')&outFields=prop_id,file_as_name,situs_num,situs_street,situs_city,addr_line2,addr_city&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://nuecescad.net/",
+          "status": "live",
+          "lastVerified": "2026-10-14",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-09", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Nueces Central Appraisal District (Nueces CAD)",
+        "url": "https://nuecescad.net/",
+        "email": "info@nuecescad.net"
+      },
+      "notes": "Nueces County, Texas (county seat Corpus Christi; FIPS 48355) was asked for through the free tools. The parcels are Nueces Central Appraisal District (Nueces CAD) data, published as NuecesCADWebService FeatureServer layer 0 ('Parcels') on an ArcGIS Online organisation run by the district's GIS vendor rather than by the county or the district (the same vendor schema as the Hill County record): 157,404 parcels on 2026-10-14, 155,296 of them with an owner. The owner is file_as_name; the owner mailing address is addr_line2 (the street line, on 153,965 rows) with addr_line1 (a care-of or second name line) and addr_line3, plus addr_city, addr_state and zip; the parcel id is prop_id (an integer; prop_id_text holds the same value as text) with the CAD geographic id geo_id. Split situs: the site address is spread over situs_num (the house number), situs_street_prefx, situs_street (148,973 rows) and situs_street_sufix, plus situs_city and situs_zip; some rows carry an intersection such as 'A @ B' or only a highway name in situs_street. Search an address on situs_street (LIKE on a street word), adding situs_num = the house number when there is one; a LIKE on a full '123 MAIN ST' string matches nothing because no column holds it. The registry lists situs_street as the site-address column, so an address lookup verifies the street name but cannot verify the house number against the geocoded address. Owner rows carry the appraisal district's tax year (owner_tax_yr 2027, the preliminary roll year, the only value on every owner row). Confidential owners: 6 rows read exactly 'CONFIDENTIAL' in file_as_name; Texas Tax Code 25.025 lets protected persons have their information withheld from appraisal records, and that word is a placeholder, not an owner name. CORS answers Access-Control-Allow-Origin * (checked with Origin https://urbankitstudio.com). maxRecordCount is 2000 with pagination; the layer is in Texas South Central state plane (wkid 102741/2279) and a point query with inSR 4326 reprojects correctly (a point on a Corpus Christi downtown street corner returned no parcel, a point at the county courthouse block returned one). Currency: the layer's dataLastEditDate is 2026-10-14 (01:53 UTC). License and durability: the item carries no license text, and the hosting account belongs to the district's vendor, so the URL can move or be renamed on a vendor republish; re-resolve from Nueces CAD if the liveness probe flags it. Older third-party Nueces parcel items exist on ArcGIS Online (2017 and 2020 snapshots) and are not this layer. The contact is Nueces CAD itself. Verified 2026-10-14: a count, resultRecordCount=10 and an owner LIKE query (733 rows for %SMITH%). Paid use paused: the BIS viewer splash says the data \"cannot be used without consent\" and the Nueces CAD eSearch terms bar commercial use without approval, so paid lookups are paused (county-access floor, 2026-10-21) while we ask the district for written permission.",
+      "addedAt": "2026-10-14"
+    },
+    {
+      "id": "tx-hidalgo",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Hidalgo",
+      "countySlug": "hidalgo-county",
+      "countyFips": "48215",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.rgv911.org/server/rest/services/RGV911_Web_Apps_MIL1/MapServer/7",
+          "serviceType": "MapServer",
+          "layerIndex": 7,
+          "layerName": "Hidalgo Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "prop_id", "label": "Parcel ID (Hidalgo CAD property id)", "searchable": true },
+            { "name": "geo_id", "label": "Geographic ID", "searchable": true },
+            { "name": "file_as_name", "label": "Owner Name", "searchable": true },
+            { "name": "situs", "label": "Situs Address", "searchable": true },
+            { "name": "addr_line1", "label": "Owner Mailing Address (street line)", "searchable": true },
+            { "name": "legal_desc", "label": "Legal Description", "searchable": true },
+            { "name": "land_acres", "label": "Land Acres", "searchable": false },
+            { "name": "market", "label": "Market Value", "searchable": false }
+          ],
+          "sampleQuery": "https://gis.rgv911.org/server/rest/services/RGV911_Web_Apps_MIL1/MapServer/7/query?where=UPPER(file_as_name)%20LIKE%20UPPER('%25SMITH%25')&outFields=prop_id,file_as_name,situs,addr_line1&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.rgv911.org/",
+          "status": "live",
+          "lastVerified": "2026-10-14",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-10", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Hidalgo County Appraisal District (parcels hosted by RGV911, the regional 911 district)",
+        "url": "https://hidalgoad.org/",
+        "email": null
+      },
+      "notes": "Hidalgo County, Texas (county seat Edinburg; FIPS 48215) was asked for through the free tools. The parcels are Hidalgo County Appraisal District data, published as layer 7 ('Hidalgo Parcels') of the RGV911_Web_Apps_MIL1 MapServer on the server of RGV911, the regional emergency-communications district, not by the appraisal district itself: 334,098 parcels on 2026-10-14, 331,009 of them with an owner. The owner is file_as_name; the parcel id is prop_id (an integer) with the CAD geographic id geo_id. Situs is one full string: the situs column holds the whole site address with city and state in one value (for example a house number, street, city name and 'TX'), on 330,212 rows, so an address LIKE on a street word or a '123 MAIN' prefix works (the two largest cities, Edinburg and McAllen, show up in about 41,600 and 40,700 rows). Mailing is the street line only: addr_line1 holds the owner mailing street or PO Box line on 330,779 rows, and addr_line2, addr_line3, addr_city, addr_state and zip are published but empty (0 rows), so the mailing city, state and ZIP are not available from this layer; the registry lists addr_line1 as the mailing column for that reason. Confidential owners: 1 row reads exactly 'CONFIDENTIAL' in file_as_name; Texas Tax Code 25.025 lets protected persons have their information withheld, and that word is a placeholder, not an owner name. CORS answers Access-Control-Allow-Origin with the calling origin (checked with Origin https://urbankitstudio.com). maxRecordCount is 2000 with pagination; the layer is Web Mercator (wkid 102100) and a point query with inSR 4326 at the county courthouse in Edinburg returned one parcel whose situs is 100 N Closner Blvd, Edinburg. Currency: the newest last_edited_date and created_date in the layer are both 2026-08-14 (the layer document carries no editingInfo, so this is a row-level date, not a publish date); no tax-year column exists, so the roll year is not stated. License and durability: no license text; the host is a third-party public agency that republishes the district roll for 911 addressing, so the layer index (7) and the service name can change when RGV911 republishes its web-app map; re-resolve from the RGV911 service directory if the liveness probe flags it. The contact is the appraisal district, which owns the underlying roll. Verified 2026-10-14: a count, resultRecordCount=10, an owner LIKE query (360 rows for %SMITH%) and a point query.",
+      "addedAt": "2026-10-14"
+    },
+    {
+      "id": "tx-brazos",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Brazos",
+      "countySlug": "brazos-county",
+      "countyFips": "48041",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.bryantx.gov/server/rest/services/Streets_and_Properties/BRAZOS_COUNTY_CERTIFIED_PARCELS/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "BCAD CERTIFIED PARCELS (2025)",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "Prop_ID", "label": "Parcel ID (Brazos CAD property id)", "searchable": true },
+            { "name": "geo_id", "label": "Geographic ID", "searchable": true },
+            { "name": "OwnerName", "label": "Owner Name", "searchable": true },
+            { "name": "SitusAddr", "label": "Situs Address (trailing ' NULL' is a unit placeholder)", "searchable": true },
+            { "name": "addr_line2", "label": "Owner Mailing Address (street line)", "searchable": true },
+            { "name": "addr_line1", "label": "Owner Mailing Address (care-of line)", "searchable": false },
+            { "name": "addr_line3", "label": "Owner Mailing Address line 3", "searchable": false },
+            { "name": "addr_city", "label": "Owner Mailing City", "searchable": true },
+            { "name": "addr_state", "label": "Owner Mailing State", "searchable": false },
+            { "name": "addr_zip", "label": "Owner Mailing ZIP", "searchable": false },
+            { "name": "LegalDesc", "label": "Legal Description", "searchable": true },
+            { "name": "Acres", "label": "Acres", "searchable": false },
+            { "name": "market", "label": "Market Value", "searchable": false }
+          ],
+          "sampleQuery": "https://maps.bryantx.gov/server/rest/services/Streets_and_Properties/BRAZOS_COUNTY_CERTIFIED_PARCELS/MapServer/0/query?where=UPPER(OwnerName)%20LIKE%20UPPER('%25SMITH%25')&outFields=Prop_ID,OwnerName,SitusAddr,addr_line2,addr_city&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.brazoscad.org/",
+          "status": "live",
+          "lastVerified": "2026-10-14",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2025-06", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Brazos County Appraisal District (BCAD), parcels hosted by the City of Bryan GIS",
+        "url": "https://www.brazoscad.org/",
+        "email": null
+      },
+      "notes": "Brazos County, Texas (county seat Bryan; FIPS 48041) was asked for through the free tools. The parcels are Brazos County Appraisal District (BCAD) 2025 certified-roll data, published by the City of Bryan GIS as layer 0 ('BCAD CERTIFIED PARCELS (2025)') of the BRAZOS_COUNTY_CERTIFIED_PARCELS MapServer, and the layer covers the whole county, not only Bryan: 75,652 parcels on 2026-10-14, 75,522 of them with an owner. The owner is OwnerName (file_as_na holds the same value, display field OwnerName); the parcel id is Prop_ID (a string; prop_id_1 is the integer copy) with geo_id. The site address is SitusAddr, the full address in one string on 75,522 rows, with the house number and street first; 74,319 of the values end in a literal ' NULL' (the empty unit field was concatenated in), so LIKE on a street word or a leading '123 MAIN' works and an exact equality on the full address does not. Literal 'NULL' strings: empty source fields were written as the text NULL rather than a database null, so the usual IS NOT NULL test overstates coverage in situs_stre (69,598 rows read NULL), addr_line1 (55,547 NULL) and addr_line2 (117 NULL); owner and situs are not affected (0 rows read NULL). The owner mailing street line is addr_line2 (about 75,400 real values), with addr_line1 (a care-of line, mostly NULL), addr_line3, addr_city, addr_state and addr_zip. Confidential owners: 471 rows contain the word CONFIDENTIAL in OwnerName (none read it exactly); Texas Tax Code 25.025 lets protected persons have their information withheld from appraisal records, and that word is a placeholder, not an owner name. CORS answers Access-Control-Allow-Origin with the calling origin (checked with Origin https://urbankitstudio.com). maxRecordCount is 2000 with pagination; the layer is Texas Central state plane (wkid 102739/2277) and a point query with inSR 4326 on the courthouse blocks of downtown Bryan returned one parcel. Currency: the layer is the 2025 certified roll (the newest year-built value is 2025), not the 2026 preliminary roll; the layer document carries no editing date. Sale_Date is a text column. On 2026-12-26 it held a date on 33,173 of the 75,652 rows, with the newest sales in June 2025, and the text NULL on 42,349. License and durability: no license text, and the host is the City of Bryan, not the district, so the service path can move if Bryan reorganises its Streets_and_Properties folder or republishes next year's roll under a new service name (this one is labelled 2025); re-resolve from Bryan GIS or BCAD if the liveness probe flags it. A stale 2020 Brazos parcel item on a third-party ArcGIS Online account (65,528 parcels, last edited 2020-03) exists and is not used. The contact is BCAD. Verified 2026-10-14: a count, resultRecordCount=10 and an owner LIKE query (590 rows for %SMITH%) and point queries.",
+      "addedAt": "2026-10-14"
+    },
+    {
+      "id": "tx-ector",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Ector",
+      "countySlug": "ector-county",
+      "countyFips": "48135",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis11.cama.io/arcgis/rest/services/Ector/EctorCounty_Basemap/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "ParcelFabric",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "PIN", "label": "Parcel ID (Ector CAD PIN)", "searchable": true },
+            { "name": "strap", "label": "Account Number (strap)", "searchable": true },
+            { "name": "owner_name", "label": "Owner Name", "searchable": true },
+            { "name": "owner_addr", "label": "Owner Mailing Address (full line with city and state)", "searchable": true },
+            { "name": "use_dscr", "label": "Land Use Description", "searchable": false },
+            { "name": "tax_val", "label": "Taxable Value", "searchable": false }
+          ],
+          "confidentialFlag": { "field": "conf_flg", "values": ["1"], "safeValues": [0] },
+          "sampleQuery": "https://gis11.cama.io/arcgis/rest/services/Ector/EctorCounty_Basemap/MapServer/0/query?where=UPPER(owner_name)%20LIKE%20UPPER('%25SMITH%25')%20AND%20CAST(conf_flg%20AS%20VARCHAR(255))%20NOT%20LIKE%20'%251%25'%20AND%20conf_flg%20IN%20(0)&outFields=PIN,owner_name,owner_addr,conf_flg&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.ectorcad.org/",
+          "status": "live",
+          "lastVerified": "2026-10-25",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-08", "basis": "newest-change", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Ector County Appraisal District (Ector CAD)",
+        "url": "https://www.ectorcad.org/",
+        "email": null
+      },
+      "notes": "Ector County, Texas (county seat Odessa; FIPS 48135) was asked for through the free tools. The parcels are Ector County Appraisal District (Ector CAD) data, published as layer 0 ('ParcelFabric') of the Ector/EctorCounty_Basemap MapServer on gis11.cama.io, the server of the district's appraisal-software vendor (the layer is titled 'Ector County Appraisal District (public view)' on ArcGIS Online and the server's Ector folder also carries the district's aerials, features and thematic maps): 77,042 parcels on 2026-10-14, 76,779 of them with an owner (263 null). The owner is owner_name (the layer's display field); the owner mailing address is owner_addr, one line that includes the city and state (76,545 rows, 73,482 containing 'TX'); the parcel id is PIN (a formatted account number such as 5-5-5 digit groups, all 77,042 rows) with strap, dsp_strap and gis_parcel_id (76,779 rows each). No situs column: the layer publishes no site-address field at all, so an address lookup cannot be answered from it; the registry therefore lists owner, mailing address and parcel id only, and an address-to-parcel lookup must go through a geocoded point query (inSR 4326 point intersect, verified: a point in downtown Odessa returned one parcel) rather than a text LIKE. Confidential owners (Texas Tax Code §25.025): the layer carries a conf_flg column (smallint). Measured 2026-10-24, conf_flg = 0 on all 77,042 rows and no row carries a CONFIDENTIAL marker, so no value meaning 'confidential' has ever been observed here. The registry's confidentialFlag marker (conf_flg = 1) is a forward GUESS, not a measurement: it reads a future non-zero cell as flagged (the reader compares the cell as text, and a one-character value also matches inside the cell, so 10 or 21 would read as flagged too), at the cost of asserting a value Ector has never published. Re-measure before relying on it. In a where clause use AND CAST(conf_flg AS VARCHAR(255)) NOT LIKE '%1%' AND conf_flg IN (0), as the sampleQuery does: conf_flg is an integer, and the un-cast conf_flg NOT LIKE '%1%' answers with an ArcGIS error (code 400, inside an HTTP 200 response; 2026-10-25). The IN list is confidentialFlag.safeValues, the one distinct value the column holds (0, an integer, so it is not quoted; measured 2026-10-26 with returnDistinctValues): any other cell drops out, and the IN clause alone, or both clauses together, keep all 77,042 rows. 0 rows are flagged deleted. CORS answers Access-Control-Allow-Origin with the calling origin (checked with Origin https://urbankitstudio.com). maxRecordCount is only 1000 (pagination supported); the layer is Texas Central state plane (wkid 102739). Currency: the layer document carries no editing date; the newest dos_timestamp (date of sale) is 2026-08-05 and the newest last_rev_dt (last revision) is 2026-08-10. License and durability: no license text; the host is a vendor server (ArcGIS 10.71) and not the district's own domain, so the URL can move when the vendor migrates the district; re-resolve from Ector CAD if the liveness probe flags it. The contact is Ector CAD. Verified 2026-10-14: a count, resultRecordCount=10 and an owner LIKE query (356 rows for %SMITH%) and a point query.",
+      "addedAt": "2026-10-14"
+    },
+    {
+      "id": "tx-webb",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Webb",
+      "countySlug": "webb-county",
+      "countyFips": "48479",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Webb County Appraisal District (Webb CAD)",
+        "url": "https://www.webbcad.org/maps",
+        "email": null
+      },
+      "notes": "Webb County, Texas (county seat Laredo; FIPS 48479) was asked for through the free tools. Texas assesses by appraisal district, and Webb CAD publishes no public ArcGIS REST parcel layer with owner names that we could find on 2026-10-14. The district's own parcel map (www.webbcad.org/maps) is a single-page web app, and its GIS host gis.webbcad.org answers every request with a login page (/auth/login), so no query service is open. The only public Webb items on ArcGIS Online are partial: RGV_Webb_County_Parcels (641 parcels, data last edited 2020-06) and Webb_County_TX_parcels (395 parcels, last edited 2024-03); neither covers the county. The City of Laredo open-data organisation publishes OL_LandBase (85,157 platted lots, no owner field) and WebbCAD_Values_2025 (a downtown valuation summary), none with owner names. Control: the same Hub search shape ('<County> parcels' against the ArcGIS Hub dataset search) returned the district-wide NuecesCADWebService layer for Nueces and an ArcGIS Online item per CAD for Midland, so the absence for Webb is not a search blind spot. The statewide TxGIO StratMap Land Parcels service (feature.geographic.texas.gov, Parcels/stratmap_land_parcels_48_most_recent MapServer layer 0) documents owner fields, but on 2026-10-14 it refused every query with ArcGIS error 400 ('Requested operation is not supported by this service'), so Webb is not registered against it. Re-check if Webb CAD or the City of Laredo publishes a parcel service; the district's own contact is the way to ask. Commercial parcel data for Webb exists (about 98,000 parcels) but is not public REST. Re-checked 2026-11-01 after Webb CAD pointed us to its maps portal (www.webbcad.org/maps) in reply to our Public Information Act request: the portal is a True Prodigy app whose parcels come from the vendor's own API with a session token (a tokenless request answers 401), not a public ArcGIS REST service, so there is still nothing to register. gis.webbcad.org is still a login page, and the TxGIO StratMap service still refuses queries. A private company re-hosts the 2025 StratMap Webb extract on ArcGIS Online (98,291 parcels); it is not a public-agency source and is not used. On 2026-12-14 the City of Laredo's public planning layer (PLANNING_INFORMATION_MAY_2025 FeatureServer layer 2, 'WEBBCAD PARCEL') held 86,385 Webb CAD parcels with owner and mailing columns, but it covers Laredo, its ETJ and Rio Bravo only, with no licence and no confidential flag, so it isn't registered.",
+      "addedAt": "2026-10-14",
+      "coverage": {
+        "reason": "no-public-service",
+        "summary": "Webb County's appraisal district shows parcels in its own public map but publishes no parcel service our tools can query, and the statewide Texas service refuses queries, so we don't index it. Search the map at webbcad.org/maps, or request it and we'll tell you if that changes.",
+        "checked": "2026-12-14"
+      }
+    },
+    {
+      "id": "tx-hays",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Hays",
+      "countySlug": "hays-county",
+      "countyFips": "48209",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services5.arcgis.com/bVphnK8rPe5MHUSr/arcgis/rest/services/Hays_County_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "countygis.DBO.Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "prop_id", "label": "Parcel ID (Hays CAD property id)", "searchable": true },
+            { "name": "geo_id", "label": "Geographic ID", "searchable": true },
+            { "name": "file_as_name", "label": "Owner Name", "searchable": true },
+            { "name": "situs_street", "label": "Situs Address (street name; house number is situs_num)", "searchable": true },
+            { "name": "situs_num", "label": "Situs House Number", "searchable": true },
+            { "name": "situs_street_prefx", "label": "Situs Street Prefix", "searchable": false },
+            { "name": "situs_street_sufix", "label": "Situs Street Suffix", "searchable": false },
+            { "name": "situs_city", "label": "Situs City", "searchable": true },
+            { "name": "situs_zip", "label": "Situs ZIP", "searchable": false },
+            { "name": "addr_line1", "label": "Owner Mailing Address (street line)", "searchable": true },
+            { "name": "addr_line2", "label": "Owner Mailing Address line 2", "searchable": false },
+            { "name": "addr_line3", "label": "Owner Mailing Address line 3", "searchable": false },
+            { "name": "addr_city", "label": "Owner Mailing City", "searchable": true },
+            { "name": "addr_state", "label": "Owner Mailing State", "searchable": false },
+            { "name": "zip", "label": "Owner Mailing ZIP", "searchable": false },
+            { "name": "legal_desc", "label": "Legal Description", "searchable": true },
+            { "name": "legal_acreage", "label": "Legal Acreage", "searchable": false },
+            { "name": "market", "label": "Market Value", "searchable": false }
+          ],
+          "sampleQuery": "https://services5.arcgis.com/bVphnK8rPe5MHUSr/arcgis/rest/services/Hays_County_Parcels/FeatureServer/0/query?where=UPPER(file_as_name)%20LIKE%20UPPER('%25SMITH%25')&outFields=prop_id,geo_id,file_as_name,situs_num,situs_street,situs_city,addr_line1,addr_city&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://hays-county-haysgis.hub.arcgis.com",
+          "status": "live",
+          "lastVerified": "2026-11-21",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-02", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Hays County GIS (Hays County Development Services); appraisal data from Hays Central Appraisal District",
+        "url": "https://hays-county-haysgis.hub.arcgis.com",
+        "email": "hayscounty.gis@co.hays.tx.us"
+      },
+      "notes": "Hays County, Texas (county seat San Marcos; Kyle, Buda, Wimberley, Dripping Springs; FIPS 48209) was searched on the site in November 2026. The parcels are Hays Central Appraisal District (Hays CAD) roll data published by Hays County GIS on the county's own ArcGIS Online organisation (Hays County Development Services) as the Hays_County_Parcels FeatureServer layer 0 (item 9ee3a90ccbd744d9a3a7a6dd93b19b69, 'last updated March 2026'): 120,913 parcels on 2026-11-21, 119,468 with an owner. The 1,445 rows with no owner also have no prop_id (polygons the roll did not join). The owner is file_as_name (the display field); the parcel id is prop_id (an integer) with geo_id (e.g. 11-8416-000A-00100-2). Split situs, as on Hill CAD's layer: the house number is situs_num and the street is situs_street (117,984 rows), with situs_street_prefx, situs_street_sufix, situs_city and situs_zip; search an address on situs_street (LIKE on a street word) and add situs_num when there is one. The owner mailing address is addr_line1 (the street line, 118,478 rows) with addr_line2 and addr_line3 as continuation lines, addr_city, addr_state and zip. Confidential owners: there is no flag column; 46 rows read exactly 'CONFIDENTIAL' in file_as_name with every mailing line blank. Texas Tax Code 25.025 lets protected persons have their information withheld from appraisal records, and that word is a placeholder, not an owner name. No exemption, photo or sketch column is published (Tax Code 25.027). CORS answers Access-Control-Allow-Origin *. maxRecordCount 2000 with pagination; the layer is Texas South Central state plane, US feet (wkid 102740/2278). Currency: dataLastEditDate 2026-03-17 and owner_tax_yr 2026; Deed_Date is text (1,525 rows dated 2026, the latest in March 2026), so the layer trails the appraisal district's monthly exports by months. Terms: the item, service and layer carry no license or copyright text; the county's open data hub (hays-county-haysgis.hub.arcgis.com) carries only a general-planning, no-warranty disclaimer. Hays CAD posts its full property data exports for download on hayscad.com. The CAD's own map viewer (gis.bisclient.com/hayscad) shows a vendor splash saying the data 'cannot be used without consent'; that viewer is not this layer. Not used: HaysCADWebService1 (https://services6.arcgis.com/j94FvPaik4etwHFk/arcgis/rest/services/HaysCADWebService1/FeatureServer/0, the CAD's GIS vendor BIS Consultants' copy behind the CAD map: same schema, 123,924 rows, data edited 2026-11-21, so fresher than this layer, but it is the source the CAD viewer's 'cannot be used without consent' splash covers, which is why Hill CAD's equivalent service is paid-off; switch to it only with the Hill treatment or Hays CAD's consent); maps.co.hays.tx.us DevelopmentServices/HaysCountyParcels (Token Required); third-party copies (GBRA 2024, Jacob's Well 2025, university and broker accounts). Verified 2026-11-21: a count, an owner LIKE query (713 rows for %SMITH%), a situs_street LIKE query (180 rows for MAIN), an exact prop_id round trip and a point query.",
+      "addedAt": "2026-11-21"
+    },
+    {
+      "id": "tx-brazoria",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Brazoria",
+      "countySlug": "brazoria-county",
+      "countyFips": "48039",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.brazoriacountytx.gov/arcgis/rest/services/general/Parcels/MapServer/1",
+          "serviceType": "MapServer",
+          "layerIndex": 1,
+          "layerName": "Parcel Information",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "prop_id",
+              "label": "Parcel ID (Brazoria CAD property id)",
+              "searchable": true
+            },
+            {
+              "name": "geo_id",
+              "label": "Geographic ID",
+              "searchable": true
+            },
+            {
+              "name": "py_owner_name",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "SITUS",
+              "label": "Site Address",
+              "searchable": true
+            },
+            {
+              "name": "situs_num",
+              "label": "Situs House Number",
+              "searchable": false
+            },
+            {
+              "name": "situs_street",
+              "label": "Situs Street",
+              "searchable": false
+            },
+            {
+              "name": "situs_city",
+              "label": "Situs City",
+              "searchable": false
+            },
+            {
+              "name": "situs_zip",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "legal_desc",
+              "label": "Legal Description",
+              "searchable": true
+            },
+            {
+              "name": "legal_acreage",
+              "label": "Legal Acreage",
+              "searchable": false
+            },
+            {
+              "name": "appraised_val",
+              "label": "Appraised Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 1000000,
+          "sampleQuery": "https://maps.brazoriacountytx.gov/arcgis/rest/services/general/Parcels/MapServer/1/query?where=UPPER(py_owner_name)%20LIKE%20UPPER('%25SMITH%25')&outFields=prop_id,geo_id,py_owner_name,SITUS,situs_city,situs_zip,legal_desc&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://brazoriacad.org/public-gis-and-property-data-downloads/",
+          "status": "live",
+          "lastVerified": "2026-12-13",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "no-date", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Brazoria County Engineering Department, GIS (county-hosted parcels from the Brazoria Central Appraisal District, BCAD)",
+        "url": "https://www.brazoriacountytx.gov/departments/engineering/gis",
+        "email": "engineer-GIS@brazoriacountytx.gov"
+      },
+      "notes": "Brazoria County, Texas (county seat Angleton; Pearland, Lake Jackson, Freeport, Alvin; FIPS 48039) was requested on the site. The parcels are Brazoria Central Appraisal District (BCAD) roll data hosted by the county's Engineering Department GIS on the county's own ArcGIS Server (11.1, maps.brazoriacountytx.gov) as layer 1 'Parcel Information' of the general/Parcels map service, whose description says it holds 'the generic BCAD parcel data as well as flagged parcels' (layer 0, Flagged Parcels, is the county's own list and is not registered). Read 2026-12-13: 280,226 rows, of which 252,365 carry a BCAD property id, an owner and a site address and 27,861 have a null prop_id (polygons the roll did not join). The owner is py_owner_name; the parcel id is prop_id (an integer, the BCAD property id) with geo_id (e.g. 7457-9003-001); the site address is SITUS (one line) with the split columns situs_num, situs_street_prefx, situs_street, situs_street_suffix, situs_unit, situs_city and situs_zip beside it. prop_id is not unique: 252,365 rows carry 174,630 distinct values (the largest repeat is 2,443 rows on one id), so a lookup by prop_id can return several rows for one account; the layer's PID and NAME columns (NAME is the lot number) are not listed. The layer publishes NO owner mailing address: there is no mailing column, so a lookup returns the owner name, the site address and the legal description only. Text columns are fixed width and padded with trailing spaces. Confidential owners: there is no flag column; one row reads exactly CONFIDENTIAL in py_owner_name, and 14 rows carry an owner value that contains PROTECTED, WITHHELD or REDACTED. Texas Tax Code 25.025 lets protected persons have their information withheld from appraisal records, and that word is a placeholder, not an owner name. UPPER(py_owner_name) LIKE '%SMITH%' returns 1,748, the sample query's predicate, and UPPER(SITUS) LIKE '%MAIN%' 1,253; an exact prop_id query returned 1 row, an exact geo_id query 1, and a point inside that parcel returned the same parcel. Capabilities Map, Query and Data, maxRecordCount 1,000,000 with pagination, native Texas South Central state plane, US feet (wkid 102740, latest 2278), so a point query passes inSR=4326; CORS reflects the request Origin. No column shows how current the owner values are. Terms: the county's service and layer carry no license or copyright text. The county's GIS page says the group exists 'to provide the most updated GIS data to Brazoria County and the public' and sends requests for 'Parcel and/or Ownership/Assessment Data' to the Brazoria County Appraisal District; it adds that 'Some GIS data is sensitive, although public information', for which an Open Records Request may be necessary. BCAD's website says 'All information contained herein, is considered in the public domain and is distributed without warranty of any kind', and its GIS download page offers the parcel shapefiles with no fee, agreement or restriction stated, only an informational-purposes disclaimer. Neither states a restriction on use, commercial use or redistribution, so the license is recorded as unknown. Informational only, not a survey (BCAD's GIS download page: the product 'DOES NOT REPRESENT AN ON-THE-GROUND SURVEY'). Credit: Brazoria County, Texas, with parcel data from the Brazoria Central Appraisal District.",
+      "credit": "Brazoria County, Texas, with parcel data from the Brazoria Central Appraisal District",
+      "addedAt": "2026-12-13"
+    },
+    {
+      "id": "tx-lubbock",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Lubbock",
+      "countySlug": "lubbock-county",
+      "countyFips": "48303",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.lubbockcad.org/arcgis/rest/services/LubbockCADWebService/MapServer/129",
+          "serviceType": "MapServer",
+          "layerIndex": 129,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PROP_ID",
+              "label": "Property ID (parcel number)",
+              "searchable": true
+            },
+            {
+              "name": "OName",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "Situs",
+              "label": "Property Address (situs)",
+              "searchable": true
+            },
+            {
+              "name": "OAddr1",
+              "label": "Owner Mailing Address 1",
+              "searchable": true
+            },
+            {
+              "name": "OAddr2",
+              "label": "Owner Mailing Address 2",
+              "searchable": false
+            },
+            {
+              "name": "OwnerCity",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "OwnerState",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "OwnerZip",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "Legal",
+              "label": "Legal Description",
+              "searchable": false
+            },
+            {
+              "name": "TotalValue",
+              "label": "Total Value",
+              "searchable": false
+            },
+            {
+              "name": "LandSizeAC",
+              "label": "Acres",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 1000,
+          "sampleQuery": "https://gis.lubbockcad.org/arcgis/rest/services/LubbockCADWebService/MapServer/129/query?where=UPPER(OName)%20LIKE%20UPPER('%25SMITH%25')&outFields=PROP_ID,OName,Situs,OAddr1,OwnerCity&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "restricted",
+          "licenseUrl": "https://gis.bisclient.com/lubbockcad",
+          "status": "live",
+          "lastVerified": "2026-12-13",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-22", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Lubbock Central Appraisal District, 2109 Avenue Q, Lubbock, TX 79411",
+        "url": "https://www.lubbockcad.org/",
+        "email": "info@lubbockcad.org",
+        "phone": "(806) 776-2208"
+      },
+        "notes": "Lubbock County, Texas (FIPS 48303; county seat Lubbock; the Lubbock Central Appraisal District (LCAD) appraises it). Served by the district's LubbockCADWebService map service on gis.lubbockcad.org, layer 129 'Parcels' (ArcGIS Server 10.91). Verified 2026-12-13: 137,447 parcels; PROP_ID (the property id, for example R146340) on all of them, and an exact PROP_ID query returned 1 row; OName (owner) non-blank on 137,447; OAddr1 (the first owner mailing line) on 137,445, OAddr2 on 18,135 and OAddr3 on 1,419 (OAddr3 is not listed), with OwnerCity on 137,381, OwnerState and OwnerZip on 137,382; Situs (one text line, street, city, state and ZIP) on 135,892. An owner can be an attention line in OAddr1 with the street or PO Box in OAddr2, as for a protected series LLC. UPPER(OName) LIKE '%SMITH%' returns 988; UPPER(Situs) LIKE '%MAIN%' 420. A point query with inSR=4326 returns the parcel (native spatial reference Web Mercator, wkid 102100). maxRecordCount 1000 with pagination; CORS echoes the request Origin. Also carries the legal description (Legal), total and land values, acres, improvement class and year built. Terms: the district's GIS map says its data 'cannot be used without consent', so we asked on 2026-11-21. On 2026-12-04 its Public Information Coordinator answered: 'so long as it is single queries at a time there is no problem. If more is contemplated, then you will need to get separate permission for that.' That consent covers single-parcel lookups only, so the county access switch holds this county to them: paid bulk owner lists and radius owner lists are paused (preset paid-lists-off in src/data/county-access-floor.json). No copy of the dataset is kept and none is offered for download. Withheld owners (Texas Tax Code section 25.025 lets protected persons have their information withheld from appraisal records): we asked the district how the layer marks those accounts and it has not said. 0 rows read CONFIDENTIAL in OName and none carries a placeholder in the owner or first mailing line (16 owner values and 47 mailing values contain the word PROTECTED, and the ones read are LLC protected series), so the layer shows no marker we can read; a row whose owner, mailing or site value is a redaction marker is withheld whole as for every county. Informational only, not a survey: verify details with the Lubbock Central Appraisal District.",
+      "addedAt": "2026-12-13"
+    },
+    {
+      "id": "tx-johnson",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Johnson",
+      "countySlug": "johnson-county",
+      "countyFips": "48251",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://jcadgis.johnsoncad.com/arcgis/rest/services/Public_Map_Parcels/MapServer/1",
+          "serviceType": "MapServer",
+          "layerIndex": 1,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "ParcelID", "label": "Property ID (parcel number)", "searchable": true },
+            { "name": "GeoAccountNum", "label": "Geographic ID", "searchable": true },
+            { "name": "OwnerName", "label": "Owner Name", "searchable": true },
+            { "name": "Situs", "label": "Property Address (situs)", "searchable": true },
+            { "name": "Acres", "label": "Acres", "searchable": false },
+            { "name": "TotalValue", "label": "Total Value", "searchable": false },
+            { "name": "AppraisalYear", "label": "Appraisal Year", "searchable": false },
+            { "name": "SaleDate", "label": "Sale Date", "searchable": false }
+          ],
+          "confidentialFlag": { "field": "OwnerConf", "values": ["CONFIDENTIAL"], "safeValues": [""] },
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://jcadgis.johnsoncad.com/arcgis/rest/services/Public_Map_Parcels/MapServer/1/query?where=UPPER(OwnerName)%20LIKE%20UPPER('%25SMITH%25')%20AND%20CAST(OwnerConf%20AS%20VARCHAR(255))%20%3C%3E%20'CONFIDENTIAL'%20AND%20OwnerConf%20IN%20('')&outFields=ParcelID,GeoAccountNum,OwnerName,Situs,OwnerConf&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "restricted",
+          "licenseUrl": "https://esearch.johnsoncad.com/TermsOfUse",
+          "status": "live",
+          "lastVerified": "2026-12-14",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "not-checked", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Johnson County Appraisal District (JCAD)",
+        "url": "https://johnsoncad.com/",
+        "email": "customerservice@johnsoncad.org"
+      },
+      "notes": "Johnson County, Texas (county seat Cleburne; FIPS 48251; the Johnson County Appraisal District (JCAD) appraises it). Served by the district's own ArcGIS Server on jcadgis.johnsoncad.com (ArcGIS 11.5): Public_Map_Parcels MapServer layer 1 'Parcels'. Verified 2026-12-14: 103,589 parcels; OwnerName on 102,380; Situs (one padded text line) on 102,379; ParcelID is the property id and GeoAccountNum the geographic id (an exact GeoAccountNum query returns 1 row); AppraisalYear 2026 on every row. The layer publishes no owner mailing address, so owner mailing lists cannot be built from it. UPPER(OwnerName) LIKE '%SMITH%' returns 852, and 850 after the confidential filter. Point queries with inSR=4326 return the parcel (native Texas North Central state plane, wkid 102738). maxRecordCount 2000 with pagination; CORS echoes the request Origin. The district's ArcGIS Online copy (JohnsonCADWebService) has blank owner, mailing and situs fields on every row, and its public proxy item fails to authenticate, so neither is used. Withheld owners: Texas Tax Code section 25.025 lets protected persons have their information withheld from appraisal records. JCAD marks those accounts with OwnerConf = 'Confidential Owner' (548 rows on 2026-12-14) but still publishes the name in OwnerName, so the registry's confidentialFlag (marker CONFIDENTIAL, which the cell 'Confidential Owner' contains) withholds every row whose OwnerConf is not blank; the 1,206 rows with a null OwnerConf carry no owner. The sampleQuery excludes flagged rows with AND CAST(OwnerConf AS VARCHAR(255)) <> 'CONFIDENTIAL' AND OwnerConf IN (''), where the IN clause does the work (measured 2026-12-14 on this layer: 852 owners match SMITH, 850 survive it, and the 2 it drops carry a CONFIDENTIAL OwnerConf); add the same clause to any query of your own. Terms: the district's property search terms (BIS Consultants) say its website and data 'shall not be used in connection with any commercial endeavors except for those that are specifically endorsed or approved', so paid lookups are paused (county-access floor) while we ask the district for written permission; the map viewer's disclaimer limits warranty only. Informational only, not a survey: verify details with the Johnson County Appraisal District.",
+      "addedAt": "2026-12-14"
+    },
+    {
+      "id": "tx-jefferson",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Jefferson",
+      "countySlug": "jefferson-county",
+      "countyFips": "48245",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Jefferson Central Appraisal District",
+        "url": "https://jcad.org/",
+        "email": null
+      },
+      "notes": "Jefferson County, Texas (county seat Beaumont; FIPS 48245) has no public ArcGIS REST parcel layer we can use as of 2026-12-19. The appraisal district offers its data only as a downloadable appraisal file, with no live REST or GeoServices layer to query, so nothing is registered. Parcel and owner records are available from the appraisal district.",
+      "addedAt": "2026-12-19",
+      "coverage": {
+        "reason": "no-public-service",
+        "summary": "Jefferson County's appraisal district publishes its parcel data only as a downloadable file, with no live REST layer to query, so we don't index it. Contact the appraisal district, or request it and we'll tell you if that changes.",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "id": "tx-bell",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Bell",
+      "countySlug": "bell-county",
+      "countyFips": "48027",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Bell Appraisal District",
+        "url": "https://bellcad.org/",
+        "email": null,
+        "phone": "(254) 939-5841"
+      },
+      "notes": "Bell County, Texas (county seat Belton; FIPS 48027). The appraisal district's parcel layer has owner names and property addresses, but no terms of use are posted with it. We've written to the appraisal district for permission, and we won't register an endpoint unless it agrees.",
+      "addedAt": "2026-12-24",
+      "coverage": {
+        "reason": "licence-restricted",
+        "summary": "The Bell Appraisal District doesn't post any terms with its parcel data, so we can't offer a lookup here unless it agrees. We've asked for permission. Call the district at (254) 939-5841, or request the county and we'll tell you if that changes.",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "id": "tx-montgomery",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Montgomery",
+      "countySlug": "montgomery-county",
+      "countyFips": "48339",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Montgomery Central Appraisal District",
+        "url": "https://mcad-tx.org/",
+        "email": null,
+        "phone": "(936) 756-3354"
+      },
+      "notes": "Montgomery County, Texas (county seat Conroe; FIPS 48339). The county publishes views of the appraisal district's tax parcels with owner names and property addresses. The license on one says it should not be used for general parcel mapping, and the license on another prohibits redistribution or commercial use without prior authorization. We've written for permission, and we won't register an endpoint unless we get it. Not to be confused with Montgomery County in other states.",
+      "addedAt": "2026-12-24",
+      "coverage": {
+        "reason": "licence-restricted",
+        "summary": "Montgomery County's parcel data can't be used commercially without authorization, so we can't offer a lookup here unless we get it. We've asked for permission. Call the appraisal district at (936) 756-3354, or request the county and we'll tell you if that changes.",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "id": "tx-smith",
+      "state": "TX",
+      "stateName": "Texas",
+      "stateSlug": "texas",
+      "county": "Smith",
+      "countySlug": "smith-county",
+      "countyFips": "48423",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://www.smithcountymapsite.org/publicgis/rest/services/Gallery/TaxParcelQuery/MapServer/1",
+          "serviceType": "MapServer",
+          "layerIndex": 1,
+          "layerName": "Tax Parcels",
+          "supportsQuery": true,
+          "corsEnabled": false,
+          "searchFields": [
+            {
+              "name": "PIN",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "ACCOUNT",
+              "label": "Account Number",
+              "searchable": true
+            },
+            {
+              "name": "ParcelID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "OWN1",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "OWN2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "ADDRESS",
+              "label": "Site Address",
+              "searchable": true
+            },
+            {
+              "name": "POSTAL_CITY",
+              "label": "Site City",
+              "searchable": false
+            },
+            {
+              "name": "ZIPCODE",
+              "label": "Site ZIP",
+              "searchable": false
+            },
+            {
+              "name": "Calc_Acre",
+              "label": "Acres",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://www.smithcountymapsite.org/publicgis/rest/services/Gallery/TaxParcelQuery/MapServer/1/query?where=UPPER(OWN1)%20LIKE%20UPPER('%25SMITH%25')&outFields=PIN,OWN1,ADDRESS&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.smithcountymapsite.org/",
+          "status": "live",
+          "lastVerified": "2026-12-24",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-23", "basis": "newest-change", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Smith County Appraisal District",
+        "url": "https://www.smithcad.org/",
+        "email": null,
+        "phone": "(903) 510-8600"
+      },
+      "notes": "Smith County, Texas (FIPS 48423). Published by the Smith County GIS Consortium on www.smithcountymapsite.org, in the layer 'Tax Parcels'. On 2026-12-24 the layer had 142,400 rows, with the owner (column 'OWN1') on 140,281 (99%) and a site address that starts with a house number on 117,729 (83%). The layer has no mailing address. The parcel number (column 'PIN') is 6 digits long. 140,281 rows have a parcel number, but only 127,354 of the numbers are different, so one parcel can be on several rows. The layer's newest row was updated on 2026-12-23. As a test, an owner search for SMITH matched 1,644 rows. The server returns at most 2,000 rows a request and supports pagination. It refuses requests from web pages on other sites, so a browser can't call it directly. Terms: the county's map site tells visitors to use the data however they need to. Check a result with the Smith County Appraisal District before you rely on it.",
+      "addedAt": "2026-12-24"
+    }
+  ]
+}
