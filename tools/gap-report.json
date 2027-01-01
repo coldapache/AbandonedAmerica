@@ -1,7 +1,7 @@
 {
  "total": 2793,
  "verified": 89,
- "missing_owner": 415,
+ "missing_owner": 331,
  "missing_assessment": 374,
  "missing_source": 77,
  "assessment_format_violations": 0,
@@ -138,7 +138,7 @@
    "city": "Trenton, NJ",
    "total": 89,
    "verified": 0,
-   "missing_owner": 89,
+   "missing_owner": 5,
    "missing_assessment": 4,
    "missing_source": 0,
    "unverified": 89
