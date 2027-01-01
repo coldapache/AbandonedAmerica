@@ -16,10 +16,13 @@ raw = open(CSV, encoding="utf-8-sig").read()
 rd = csv.DictReader(io.StringIO(raw, newline=""))
 rows = list(rd)
 err = collections.defaultdict(list)
-warn = collections.defaultdict(list)
+warnmap = collections.defaultdict(list)
 
 def bad(cat, addr, msg):
     err[cat].append("%s :: %s" % (addr, msg))
+
+def warn(cat, addr, msg):
+    warnmap[cat].append("%s :: %s" % (addr, msg))
 
 for i, r in enumerate(rows, start=2):
     a = (r.get("address") or "").strip()
@@ -93,6 +96,6 @@ for cat, items in sorted(err.items(), key=lambda kv: -len(kv[1])):
 if not err:
     print("no schema ERRORS")
 print()
-for cat, items in sorted(warn.items(), key=lambda kv: -len(kv[1])):
+for cat, items in sorted(warnmap.items(), key=lambda kv: -len(kv[1])):
     print("warn  %-28s %4d   e.g. %s" % (cat, len(items), items[0] if items else ""))
 sys.exit(1 if err else 0)
