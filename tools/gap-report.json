@@ -1,12 +1,20 @@
 {
- "total": 2793,
+ "total": 2805,
  "verified": 91,
- "missing_owner": 284,
- "missing_assessment": 325,
+ "missing_owner": 283,
+ "missing_assessment": 317,
  "missing_source": 77,
  "assessment_format_violations": 0,
  "address_dups": [],
- "coord_collisions": [],
+ "coord_collisions": [
+  {
+   "coord": [
+    43.1207,
+    -87.9578
+   ],
+   "distinct_addresses": 2
+  }
+ ],
  "city_queue": [
   {
    "city": "Richmond, VA",
@@ -25,6 +33,15 @@
    "missing_assessment": 5,
    "missing_source": 0,
    "unverified": 190
+  },
+  {
+   "city": "Milwaukee, WI",
+   "total": 154,
+   "verified": 0,
+   "missing_owner": 0,
+   "missing_assessment": 2,
+   "missing_source": 0,
+   "unverified": 154
   },
   {
    "city": "Saint Louis, MO",
@@ -52,15 +69,6 @@
    "missing_assessment": 3,
    "missing_source": 0,
    "unverified": 143
-  },
-  {
-   "city": "Milwaukee, WI",
-   "total": 142,
-   "verified": 0,
-   "missing_owner": 0,
-   "missing_assessment": 2,
-   "missing_source": 0,
-   "unverified": 142
   },
   {
    "city": "Kansas City, MO",
@@ -345,8 +353,8 @@
    "city": "Bridgeport, CT",
    "total": 8,
    "verified": 4,
-   "missing_owner": 3,
-   "missing_assessment": 8,
+   "missing_owner": 2,
+   "missing_assessment": 2,
    "missing_source": 8,
    "unverified": 4
   },
@@ -508,7 +516,7 @@
    "total": 2,
    "verified": 0,
    "missing_owner": 0,
-   "missing_assessment": 1,
+   "missing_assessment": 0,
    "missing_source": 0,
    "unverified": 2
   },
@@ -616,7 +624,7 @@
    "total": 1,
    "verified": 0,
    "missing_owner": 0,
-   "missing_assessment": 1,
+   "missing_assessment": 0,
    "missing_source": 1,
    "unverified": 1
   },
