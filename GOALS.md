@@ -3,13 +3,13 @@
 Mission: identify abandoned / decayed / chronically-vacant / non-contributing properties across the US with every valuable detail (location, owner, assessment, sources). Baseline: 2,794 rows.
 
 ## Current baseline (gap-audit @ 2027-01-01)
-- verified: 89 / 2794
-- missing owner: 331 · assessment: 374 · source: 77
-- coord collisions (≥2 addresses ~10m): 65
+- verified: 89 / 2793
+- missing owner: 308 · assessment: 370 · source: 77
+- coord collisions (≥2 addresses ~10m): 0
 - assessment format violations: 0 · address dups: 0
 
 ## Queue (top unverified cities)
-Richmond VA 198 · Paterson NJ 190 · St. Louis MO 149 · Reading PA 147 · Washington DC 143 · Milwaukee WI 142 (140 missing owner!) · Kansas City MO 139 · Detroit MI 134 · New Orleans LA 125 · Baltimore MD 122 · Indianapolis IN 122 · Pittsburgh PA 113 (13 missing assess) · Cleveland OH 112 (23 missing owner) · Philadelphia PA 93 · Trenton NJ 89 (89 missing owner!)
+Richmond VA 198 · Paterson NJ 190 · St. Louis MO 149 · Reading PA 147 · Washington DC 143 · Milwaukee WI 142 (140 missing owner!) · Kansas City MO 139 · Detroit MI 134 · New Orleans LA 125 · Baltimore MD 122 · Indianapolis IN 122 · Pittsburgh PA 113 (13 missing assess) · Cleveland OH 112 (owner gap closed) · Philadelphia PA 93 · Trenton NJ 89 (5 missing owner)
 
 ## Standing cadence
 - `abandoned-america-worker` (cron, every 2h): one unit of work per shift → CSV commit + PR → merge → shift log here → hygiene sweep.
@@ -25,4 +25,6 @@ _(shift #, unit of work, before→after counts, where next shift starts)_
 
 - **Shift #2 (2027-01-01 13:20–14:10)** — Trenton NJ owner gap-fill via Mercer County MOD-IV. New tool `tools/trenton-owners.py` (Trenton City MapServer layer 4 on ags.civilsolutions.biz — layer 26 county-wide has owners redacted per Daniel's Law; layer 4 carries `M4_Owner`/`M4_NetTaxVal`). 82/89 matched by Parcel_HNUM+Parcel_HADD (abbrev street types — MOD-IV uses 'HAMPTON AVE' not 'AVENUE'); 12/14 Fountain Ave are one combined county parcel (CITY OF TRENTON) filled manually. 15 stale CSV assessments refreshed to current county NetTaxVal (Trenton revaluated). 5 rows notes-flagged `no parcel match in Mercer MOD-IV` (incl. 2-10 Asbury Pl range addr, Middle Rose St street absent). Also fixed `tools/validate-csv.py` crash (`warn` defaultdict called as function — it had been silently dying on first zip warning). Missing owner: 415 → **331**. PR #928 squash-merged. (Note: a mid-shift CSV corruption from passing dicts to csv.writer was caught by field-level diff audit and recovered from HEAD — always audit field diffs before commit.)
   **Next shift:** Cleveland OH owner gap-fill (23 missing; Cuyahoga County GIS) or SV verification batch Richmond VA (198 unverified; interpolated coords now distinguishable per chat-1) / Paterson NJ (190, aerial-fallback caveat). Trenton's 5 flagged rows + 15 assessment refreshes are SV-batch candidates.
-- **Shift #3 (2027-01-01 14:12) IN PROGRESS** — Cleveland OH owner gap-fill (23 rows + 1 Dayton) via CuyahogaGeo parcel API, keyed on Parcel numbers in notes.
+
+- **Shift #3 (2027-01-01 14:12–14:20)** — Cleveland OH owner gap-fill via Cuyahoga County open data. New tool `tools/cuyahoga-owners.py` (public `CCFO/Parcel_Fabric_Taxparcels` FeatureServer on gis.cuyahogacounty.gov — the Open_Data_Parcels MapServer and MyPlace layers are token-gated, but this FeatureServer is open; keyed on the 8-digit Parcel PIN already in each row's notes). 23/23 matched, tax yr 2026, incl. second_owner folding and 4 blank assessments filled from `tax_assessed_total`. Field-diff audit: exactly 23 owner + 4 assessment cells. Missing owner: **331 → 308**; assessment: 374 → 370. PR #929 squash-merged. Remaining OH owner gap: 1 row (800 W Third St Dayton — Montgomery County, different API).
+  **Next shift:** SV verification batch Richmond VA (198 unverified, interpolated coords now distinguishable — CORE pan-out instruction applies) or next owner gap-fill: Kansas City MO (6) / Detroit MI (5) / Pittsburgh PA (4) are small; bigger fruit = missing-assessment cities (Pittsburgh 13, Detroit 8). Cleveland is now an excellent cluster-hunt seed set (23 condemned Clark-Fulton/Ohio City parcels).
