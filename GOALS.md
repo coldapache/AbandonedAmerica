@@ -59,3 +59,7 @@ _(shift #, unit of work, before→after counts, where next shift starts)_
 - More dead ends: LA Hub CSV download `data.lacounty.gov/api/download/v1/items/70d93266f45a4080a97b285a471493cd/csv?layers=0` works (range-able!) but 4.99GB and NO owner col in 51 cols — skip; King County owner names stripped from all public layers (WA 2024 privacy law) — only apprlndval+appr_impr available, assessments-only fill possible later; Sacramento enterprise ASSESSOR MapServer = 403 urllib but browser gets "Service not found" — retired, county publishes no owner field (Clarity paywall).
 
 ## Shift #7 (2027-01-01 16:40 EST) — IN PROGRESS: Milwaukee WI 41st/Teutonia/Mill Rd (53209) cluster hunt from shift #1 seed set (16 seeds). Browser SV scan of corridors for undocumented ABNC; new rows via Milwaukee FeatureServer parcel match.
+
+## Chat shift chat-8 (2027-01-01 17:55 EST) — Seattle/King County assessment unit. 1 fill, 2 parcel-absence flags.
+- King County hosted `PARCEL_ADDRESS_PUB_AREA_3069` (services.arcgis.com/Ej0PsM5Aw677QF1W) queryable by ADDR_FULL: has APPRLNDVAL/APPR_IMPR/KCTP_TAXYR but NO owner (WA 2024 privacy law). 1001 Harbor Ave SW filled $1,860,000 (2026 assessed).
+- 3201 Beacon Ave S + 9542 Interlake Ave N absent from KC public address/parcel layer while neighbors present — third city showing the parcel-absence pattern (after Detroit/KC). Flagged for imagery check.
