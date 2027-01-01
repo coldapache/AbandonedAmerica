@@ -68,3 +68,6 @@ _(shift #, unit of work, before→after counts, where next shift starts)_
 - Philadelphia owner backlog exhausted (1 row left). 2299 Ruffner St flagged SUSPECT: city PWD roll has Ruffner St only 2129-2274 — user-submitted number likely wrong.
 - Dallas: City of Dallas `Vacant_Properties` FeatureServer (services2.arcgis.com/rwnOSbfKSwyTBcwN, 31,396 vacant parcels, TAXPANAME owner + ImpVal, 2022) filled 6 owners. Dallas CAD hosted sample layer is a 5,684-record demo — unusable; 19 remaining Dallas targets absent from the city vacant list.
 - DISCOVERY LEAD: the same Vacant_Properties layer (BLDG_CL != LAND ONLY = built improvements) is a ready-made new-row source for Dallas, and other cities publish analogous lists.
+
+## Chat shift chat-10 (2027-01-01 18:30 EST) — Nashville assessment unit. 29 fills.
+- Metro Nashville `Parcels_view` FeatureServer (services2.arcgis.com/HdTo6HJqh92wn4D8, layer 0, owner Nashville) has Owner/LandAppr/ImprAppr/TotlAppr/PropHouse/PropStreet — fills BOTH owner and assessment despite TN state TPAD WAF block. WHERE PropHouse (string) + PropStreet LIKE, verify PropAddr house prefix. 29/32 assessments filled (missing_assessment 354->325); owners were already present. 2 misses: 1418 23rd Ave N, 1725 4th Ave N.
