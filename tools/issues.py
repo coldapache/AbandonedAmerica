@@ -21,7 +21,10 @@ def gh(*args, stdin=None):
     return p.returncode, p.stdout, p.stderr
 
 def ensure_label(name, color, desc):
-    gh("label", "create", "--name", name, "--color", color, "--description", desc, "--force")
+    rc, out, _ = gh("label", "list", "--json", "name")
+    if rc == 0 and any(l["name"] == name for l in json.loads(out or "[]")):
+        return 0, "exists", ""
+    return gh("label", "create", name, "--color", color, "--description", desc)
 
 def upsert(title, body, labels):
     """Create issue or update existing one with same title."""
@@ -131,10 +134,14 @@ Batched by city via the goal-city issues. **Done when:** verified count = total 
         if dry:
             print(f"WOULD UPSERT  {t}  [{','.join(l)}]")
         else:
-            ensure_label("goal-city", "1d76db", "City-level verify + expand campaign")
-            ensure_label("goal-cluster", "e11d21", "Coordinate collision cluster needing ground truth")
-            ensure_label("goal-subset", "bfd4f2", "Data subset needing a dedicated verification process")
             print(upsert(t, b, l))
 
 if __name__ == "__main__":
+    if "--dry" not in sys.argv:
+        rc, out, err = ensure_label("goal-city", "1d76db", "City-level verify + expand campaign")
+        print("label goal-city:", rc, err.strip()[:200])
+        rc, out, err = ensure_label("goal-cluster", "e11d21", "Coordinate collision cluster needing ground truth")
+        print("label goal-cluster:", rc, err.strip()[:200])
+        rc, out, err = ensure_label("goal-subset", "bfd4f2", "Data subset needing a dedicated verification process")
+        print("label goal-subset:", rc, err.strip()[:200])
     main()
