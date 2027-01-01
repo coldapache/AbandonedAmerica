@@ -1,8 +1,8 @@
 {
  "total": 2793,
  "verified": 91,
- "missing_owner": 290,
- "missing_assessment": 355,
+ "missing_owner": 284,
+ "missing_assessment": 325,
  "missing_source": 77,
  "assessment_format_violations": 0,
  "address_dups": [],
@@ -166,7 +166,7 @@
    "total": 52,
    "verified": 0,
    "missing_owner": 0,
-   "missing_assessment": 32,
+   "missing_assessment": 3,
    "missing_source": 0,
    "unverified": 52
   },
@@ -184,7 +184,7 @@
    "total": 40,
    "verified": 0,
    "missing_owner": 40,
-   "missing_assessment": 3,
+   "missing_assessment": 2,
    "missing_source": 0,
    "unverified": 40
   },
@@ -219,7 +219,7 @@
    "city": "Dallas, TX",
    "total": 25,
    "verified": 0,
-   "missing_owner": 25,
+   "missing_owner": 19,
    "missing_assessment": 1,
    "missing_source": 0,
    "unverified": 25
