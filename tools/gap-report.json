@@ -1,8 +1,8 @@
 {
  "total": 2793,
  "verified": 91,
- "missing_owner": 308,
- "missing_assessment": 370,
+ "missing_owner": 290,
+ "missing_assessment": 355,
  "missing_source": 77,
  "assessment_format_violations": 0,
  "address_dups": [],
@@ -111,8 +111,8 @@
    "city": "Pittsburgh, PA",
    "total": 144,
    "verified": 31,
-   "missing_owner": 4,
-   "missing_assessment": 13,
+   "missing_owner": 0,
+   "missing_assessment": 1,
    "missing_source": 0,
    "unverified": 113
   },
@@ -201,8 +201,8 @@
    "city": "New York, NY",
    "total": 25,
    "verified": 0,
-   "missing_owner": 6,
-   "missing_assessment": 6,
+   "missing_owner": 4,
+   "missing_assessment": 4,
    "missing_source": 0,
    "unverified": 25
   },
@@ -264,8 +264,8 @@
    "city": "Charlotte, NC",
    "total": 19,
    "verified": 1,
-   "missing_owner": 16,
-   "missing_assessment": 3,
+   "missing_owner": 4,
+   "missing_assessment": 2,
    "missing_source": 0,
    "unverified": 18
   },
