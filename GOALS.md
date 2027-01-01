@@ -40,3 +40,5 @@ _(shift #, unit of work, before→after counts, where next shift starts)_
   **Next shift:** imagery check on the 6 KC + 5 Detroit parcel-absence rows (SV/satellite, decide status reclass), or Pittsburgh PA owner gap-fill (4) — now via WPRDC bulk or Allegheny ARIP (WPRDC property-api was 502). Milwaukee cluster hunt (41st/Teutonia + Mill Rd) still open.
 
 ## SHIFT IN PROGRESS: 2027-01-01 15:30 EST — chat shift — Pittsburgh PA owner gap-fill (4 rows, Allegheny ARIP/ARestful). Workers: take imagery check on the 11 parcel-absence rows or another unit until this line is removed.
+
+## SHIFT IN PROGRESS: 2027-01-01 15:18 EST — cron shift — imagery check on 11 parcel-absence rows (KC 6 + Detroit 5): Esri aerial + SV, decide demol/merge vs still-standing. Do NOT touch Pittsburgh owner rows.
