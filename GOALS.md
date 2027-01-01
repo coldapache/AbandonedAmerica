@@ -63,3 +63,8 @@ _(shift #, unit of work, before→after counts, where next shift starts)_
 ## Chat shift chat-8 (2027-01-01 17:55 EST) — Seattle/King County assessment unit. 1 fill, 2 parcel-absence flags.
 - King County hosted `PARCEL_ADDRESS_PUB_AREA_3069` (services.arcgis.com/Ej0PsM5Aw677QF1W) queryable by ADDR_FULL: has APPRLNDVAL/APPR_IMPR/KCTP_TAXYR but NO owner (WA 2024 privacy law). 1001 Harbor Ave SW filled $1,860,000 (2026 assessed).
 - 3201 Beacon Ave S + 9542 Interlake Ave N absent from KC public address/parcel layer while neighbors present — third city showing the parcel-absence pattern (after Detroit/KC). Flagged for imagery check.
+
+## Chat shift chat-9 (2027-01-01 18:15 EST) — Philadelphia tail + Dallas owner unit. 6 fills, 1 suspect flag.
+- Philadelphia owner backlog exhausted (1 row left). 2299 Ruffner St flagged SUSPECT: city PWD roll has Ruffner St only 2129-2274 — user-submitted number likely wrong.
+- Dallas: City of Dallas `Vacant_Properties` FeatureServer (services2.arcgis.com/rwnOSbfKSwyTBcwN, 31,396 vacant parcels, TAXPANAME owner + ImpVal, 2022) filled 6 owners. Dallas CAD hosted sample layer is a 5,684-record demo — unusable; 19 remaining Dallas targets absent from the city vacant list.
+- DISCOVERY LEAD: the same Vacant_Properties layer (BLDG_CL != LAND ONLY = built improvements) is a ready-made new-row source for Dallas, and other cities publish analogous lists.
