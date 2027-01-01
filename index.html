@@ -663,12 +663,12 @@ window.__propByAddr = {};
 // ===== MAP =====
 map = L.map('map', { zoomControl: true, preferCanvas: true }).setView([39.5, -98.35], 4);
 
-const light = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { attribution:'&copy; CartoDB', maxZoom:19 });
-const streets = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution:'&copy; OpenStreetMap', maxZoom:19 });
+const streets = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', { attribution:'&copy; Esri', maxZoom:19 });
+const topo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { attribution:'&copy; Esri', maxZoom:19 });
 const satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { attribution:'&copy; Esri', maxZoom:19 });
 
-light.addTo(map);
-L.control.layers({ 'Light': light, 'Streets': streets, 'Satellite': satellite }, null, { position: 'topright' }).addTo(map);
+streets.addTo(map);
+L.control.layers({ 'Streets (Esri)': streets, 'Topographic (Esri)': topo, 'Satellite (Esri)': satellite }, null, { position: 'topright' }).addTo(map);
 
 const HomeControl = L.Control.extend({
   options: { position: 'topleft' },

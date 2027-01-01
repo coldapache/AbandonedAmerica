@@ -81,7 +81,7 @@ Agents should use Playwright/browser automation to visually verify properties ap
 
 - `index.html` is self-contained. All CSS/JS is inline.
 - Uses CDN: Leaflet 1.9.4, Leaflet.markercluster 1.5.3, PapaParse 5.4.1
-- Map tiles: CartoDB Dark (default), OpenStreetMap, Esri Satellite
+- Map tiles: Esri World Street Map (default), Esri World Topographic, Esri World Imagery (satellite) — no API keys
 - Marker clustering is required - the database will grow to thousands of properties
 - Viewport-based marker loading caps at 500 visible markers
 - No API keys required
