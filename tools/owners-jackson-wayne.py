@@ -4,6 +4,17 @@
 Pitfall learned 2027-01-01: jcgis.jacksongov.org silently returns features:[] when
 rate-limited (HTTP 200, no error). Space queries >=8s and RETRY any zero-hit query
 once before declaring a miss.
+
+UPDATE 2027-01-01 (shift #5): the old jcgis ParcelViewer/ParcelsAscendRelate MapServer is
+RETIRED (queries now HTTP 400 even for 1=1; only Auditor/OutsideAgencies + two geocoders
+remain on jcgis). Jackson County moved to a Tyler-backed portal; the public parcel view
+with owners lives on AGOL: services3.arcgis.com/4LOAHoFXfea6Y3Et Parcel_Information
+FeatureServer layer 1 'Parcels_Tyler' — fields OWNER_NAMES, PARCEL_ADDRESS, OWNER_ADDRESS,
+ASDVAL (assessed), MKTVAL, TAXYR. No token needed, no throttle observed (1.5s spacing fine).
+PARCEL_ADDRESS format: '<num>  <STREET>  <CITY>, MO <zip>' (single OR double spaces,
+directional folded into street token e.g. '1912 E TRUMAN RD'). CSV address col carries
+full 'addr, City, ST zip' line — strip after the first comma before building the query.
+Zero-hit + neighbors present = parcel-absence (demolition/merge) signal, per chat-3 heuristic.
 """
 import csv, json, os, re, sys, time, urllib.request, urllib.parse
 
@@ -24,21 +35,28 @@ def feats(url, where, fields, tries=2):
         time.sleep(SLEEP)
     return r.get("features", [])  # empty after retries
 
-# ---------- Jackson County MO ----------
-KC_URL = "https://jcgis.jacksongov.org/arcgis/rest/services/ParcelViewer/ParcelsAscendRelate/MapServer/2/query"
+# ---------- Jackson County MO (Tyler-backed AGOL view, since 2025 portal migration) ----------
+KC_URL = "https://services3.arcgis.com/4LOAHoFXfea6Y3Et/ArcGIS/rest/services/Parcel_Information/FeatureServer/1/query"
+KC_FIELDS = "PARCEL_ADDRESS,OWNER_NAMES,OWNER_ADDRESS,ASDVAL,MKTVAL,TAXYR"
+ABBR = {"AVENUE": "AVE", "STREET": "ST", "ROAD": "RD", "DRIVE": "DR", "PLACE": "PL",
+        "LANE": "LN", "BOULEVARD": "BLVD", "COURT": "CT", "TERRACE": "TER"}
 
 def kc_lookup(row):
-    m = re.match(r"(\d+)\s+(.*)", row["address"])
+    street = row["address"].split(",")[0]  # address col carries full 'addr, City, ST zip'
+    m = re.match(r"(\d+)\s+(.*)", street)
     if not m:
         return None
-    num, rest = m.groups()
-    rest = re.sub(r"\b(STREET|AVENUE|ROAD|DRIVE|PLACE|LANE|BLVD|AVE|ST|RD|DR|PL|LN)\b",
-                  lambda x: {"STREET": "ST", "AVENUE": "AVE", "ROAD": "RD", "DRIVE": "DR",
-                             "PLACE": "PL", "LANE": "LN", "BLVD": "BLVD"}.get(x.group(), x.group()),
-                  rest).upper()
-    where = (f"situs_address LIKE '{num} {rest}%' OR situs_address LIKE '{num} {rest} %'")
-    for f in feats(KC_URL, where, "parcel_number,situs_address,owner_info,tax_year"):
-        if "KANSAS CITY" in f["attributes"].get("situs_city", ""):
+    num, rest = m.group(1), m.group(2).upper()
+    rest = re.sub(r"\b(STREET|AVENUE|ROAD|DRIVE|PLACE|LANE|BOULEVARD|COURT|TERRACE)\b",
+                  lambda x: ABBR.get(x.group(), x.group()), rest)
+    core = re.sub(r"^[NSEW][SE]?\s+", "", rest).split()[0]  # first street-name token
+    zipc = re.search(r"\b(\d{5})\b", row["address"])
+    where = f"PARCEL_ADDRESS LIKE '{num}%{core}%'"
+    if zipc:
+        where += f" AND PARCEL_ADDRESS LIKE '%{zipc.group(1)}%'"
+    for f in feats(KC_URL, where, KC_FIELDS, tries=2):
+        pa = f["attributes"].get("PARCEL_ADDRESS", "")
+        if re.match(rf"^{num}\s+{re.escape(core)}", pa):
             return f["attributes"]
     return None
 
@@ -73,7 +91,7 @@ def main():
             print("MISS:", row["address"])
             continue
         if row["city"] == "Kansas City":
-            owner = attrs.get("owner_info", "").strip()
+            owner = attrs.get("OWNER_NAMES", "").strip().rstrip(", ").strip()
         else:
             owner = ", ".join(x for x in (attrs.get("taxpayer_1", ""), attrs.get("taxpayer_2", "")) if x.strip())
             owner = owner.title()
