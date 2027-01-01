@@ -71,3 +71,7 @@ _(shift #, unit of work, before→after counts, where next shift starts)_
 
 ## Chat shift chat-10 (2027-01-01 18:30 EST) — Nashville assessment unit. 29 fills.
 - Metro Nashville `Parcels_view` FeatureServer (services2.arcgis.com/HdTo6HJqh92wn4D8, layer 0, owner Nashville) has Owner/LandAppr/ImprAppr/TotlAppr/PropHouse/PropStreet — fills BOTH owner and assessment despite TN state TPAD WAF block. WHERE PropHouse (string) + PropStreet LIKE, verify PropAddr house prefix. 29/32 assessments filled (missing_assessment 354->325); owners were already present. 2 misses: 1418 23rd Ave N, 1725 4th Ave N.
+
+## Chat shift chat-11 (2027-01-01 18:50 EST) — Connecticut statewide unit. 9 fills, 3 miss notes.
+- CT statewide CAMA Socrata `data.ct.gov/resource/ibe8-9i3q.json` (2026 collection, 2025 valuation Bridgeport / 2021 grand-list Hartford; fields owner/assessed_total/location/property_city). Query pattern: $where address_number=\x27NUM\x27 AND upper(street_name) LIKE \x27STREET%\x27, filter property_city client-side (bare street_name= param misses suffix variants; __like unsupported 400). Filled 8 assessments + 1 owner (all Bridgeport/Hartford/New Haven). 3 misses noted (491 Myrtle, 176 Clarence, 262 Old Gate).
+- Dead ends: Petersburg VA arcgis copy = Token Required; VDOT hosts unreachable from this network; JCPA guessed domains 404/DNS; Louisville portal probe failed — next try LOJIC hub FeatureServer for Jefferson KY.
