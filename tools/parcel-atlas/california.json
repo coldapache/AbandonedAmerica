@@ -1,0 +1,2376 @@
+{
+  "stateSlug": "california",
+  "stateName": "California",
+  "stateAbbrev": "CA",
+  "lastUpdated": "2026-12-29",
+  "counties": [
+    {
+      "id": "ca-los-angeles",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Los Angeles",
+      "countySlug": "los-angeles-county",
+      "relatedZoningCitySlug": "los-angeles",
+      "relatedPropertyCitySlug": "los-angeles",
+      "countyFips": "06037",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "LA County Parcel",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "AIN", "label": "Assessor Identification Number (AIN)", "searchable": true },
+            { "name": "APN", "label": "Assessor Parcel Number (formatted)", "searchable": true },
+            { "name": "SitusFullAddress", "label": "Situs Address", "searchable": true },
+            { "name": "SitusCity", "label": "City", "searchable": false },
+            { "name": "SitusZIP", "label": "ZIP Code", "searchable": false },
+            { "name": "UseCode", "label": "Use Code", "searchable": false },
+            { "name": "UseDescription", "label": "Use Description", "searchable": false },
+            { "name": "YearBuilt1", "label": "Year Built", "searchable": false }
+          ],
+          "sampleQuery": "https://public.gis.lacounty.gov/public/rest/services/LACounty_Cache/LACounty_Parcel/MapServer/0/query?where=AIN%3D%274321002009%27&outFields=*&f=json",
+          "license": "public",
+          "licenseUrl": null,
+          "status": "live",
+          "lastVerified": "2026-06-04",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-23", "basis": "newest-change", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Los Angeles County GIS",
+        "url": "https://egis-lacounty.hub.arcgis.com/",
+        "email": null
+      },
+      "notes": "Los Angeles County is the most populous US county (pop. 10M+) and contains 88 incorporated cities plus a large unincorporated area. The Assessor Identification Number (AIN) is a 10-digit numeric code unique to each parcel. The public LACounty_Cache/LACounty_Parcel MapServer layer exposes AIN, APN, and SitusFullAddress (no owner name), because the county does not publish an owner column on this layer. (Why California counties differ on this is explained on the California state page.) For ownership data, use the LA County Assessor's portal at assessor.lacounty.gov; the Assessor's office manages roughly 2.5 million parcels and publishes annual assessment rolls. Re-verified live 2026-06-04, a sample AIN query returned a real parcel. The EGIS open-data hub at egis-lacounty.hub.arcgis.com has downloadable parcel shapefiles. AIN queries use exact match: AIN='4321002009' (no dashes)."
+    },
+    {
+      "id": "ca-sacramento",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Sacramento",
+      "countySlug": "sacramento-county",
+      "countyFips": "06067",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services1.arcgis.com/5NARefyPVtAeuJPU/arcgis/rest/services/Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "APN", "label": "Assessor Parcel Number", "searchable": true },
+            { "name": "STREET_NBR", "label": "House Number", "searchable": true },
+            { "name": "STREET_NAM", "label": "Street Name", "searchable": true },
+            { "name": "CITY", "label": "City", "searchable": true },
+            { "name": "ZIP", "label": "ZIP Code", "searchable": false },
+            { "name": "TRA", "label": "Tax Rate Area", "searchable": false },
+            { "name": "LANDUSE", "label": "Land Use Code", "searchable": false },
+            { "name": "LU_GENERAL", "label": "Land Use (General)", "searchable": false },
+            { "name": "LOT_SIZE", "label": "Lot Size (sq ft)", "searchable": false },
+            { "name": "JURISDICTION", "label": "Jurisdiction", "searchable": true },
+            { "name": "PRCL_TYPE", "label": "Parcel Type", "searchable": false }
+          ],
+          "sampleQuery": "https://services1.arcgis.com/5NARefyPVtAeuJPU/arcgis/rest/services/Parcels/FeatureServer/0/query?where=JURISDICTION%3D'CITRUS+HEIGHTS'&outFields=APN,STREET_NAM,STREET_NBR,CITY,ZIP,TRA,LANDUSE,LOT_SIZE&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://data-sacramentocounty.opendata.arcgis.com/",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-21", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Sacramento County GIS / Planning and Environmental Review",
+        "url": "https://data-sacramentocounty.opendata.arcgis.com/",
+        "email": null
+      },
+      "notes": "22 fields confirmed: OBJECTID, APN, LOT_SIZE, NEIBRHC, JURISDICTION, STREET_NBR, STREET_NAM, CITY, ZIP, TRA, SUBDIVISIO, LOT, LANDUSE, LU_GENERAL, LU_SPECIF, LU_DETAIL, LU_USE, LU_SEC_USE, PRCL_KEY, PRCL_TYPE, Shape__Area, Shape__Length. Live query confirmed: JURISDICTION='CITRUS HEIGHTS' returns real Sacramento County parcels. Note: Owner name is not on this public layer. APN is the 14-character Sacramento County parcel number. Land use fields are detailed (LU_GENERAL, LU_SPECIF, LU_DETAIL). ArcGIS item ID: 8d011b99aebc46d48060b2e5bdd7f4a0. Hosted on ArcGIS Online (services1.arcgis.com/5NARefyPVtAeuJPU). Capabilities: Query, Extract. maxRecordCount=2000. Credit: Sacramento County GIS. The county's open-data catalog lists this layer under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), while its ArcGIS item reads \"This work is licensed under a Creative Commons Public Domain Dedication License\"; crediting the county satisfies either."
+    },
+    {
+      "id": "ca-sonoma",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Sonoma",
+      "countySlug": "sonoma-county",
+      "countyFips": "06097",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://socogis.sonomacounty.ca.gov/map/rest/services/OWTSPublic/Cities_GIS_Parcel_Base/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Cities GIS Parcel Base",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "APN", "label": "Assessor's Parcel Number", "searchable": true },
+            { "name": "SitusFormatted1", "label": "Situs Address (line 1)", "searchable": true },
+            { "name": "SitusStreetName", "label": "Situs Street Name", "searchable": true },
+            { "name": "SitusCity", "label": "Situs City", "searchable": true }
+          ],
+          "sampleQuery": "https://socogis.sonomacounty.ca.gov/map/rest/services/OWTSPublic/Cities_GIS_Parcel_Base/FeatureServer/0/query?where=APN%3D%27029-201-001%27&outFields=APN,SitusFormatted1,SitusStreetName,SitusCity&f=json",
+          "license": "public",
+          "licenseUrl": null,
+          "status": "live",
+          "lastVerified": "2026-05-15",
+          "verifiedBy": "automated",
+          "dataAsOf": { "date": "2023-12-23", "basis": "newest-change", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Sonoma County GIS",
+        "url": "https://gis-sonomacounty.hub.arcgis.com/",
+        "email": null
+      },
+      "notes": "Sonoma County (county seat Santa Rosa, pop. 490,000) publishes parcels through the OWTSPublic Cities_GIS_Parcel_Base FeatureServer. APN format is XXX-XXX-XXX with hyphens (e.g. '029-201-001'). Owner name is not exposed on this public layer; for ownership, use the county Assessor. (Why California counties differ on this is explained on the California state page.) The Sonoma County Assessor's parcel search is at sonomacounty.ca.gov/assessor. The address schema on this layer was refactored in 2026: the prior single SitusAddress string field was replaced by two formatted address lines (SitusFormatted1, SitusFormatted2) plus fully structured components, SitusStreetNo, SitusDirection, SitusStreetName, SitusStreetType, SitusUnitNumber, SitusCity, SitusState, SitusZip. Queries on the old SitusAddress field name will fail against the current layer; use SitusFormatted1 or SitusStreetName instead. The endpoint is hosted on the county's own ArcGIS server (socogis.sonomacounty.ca.gov). The Sonoma County GIS open-data hub is at gis-sonomacounty.hub.arcgis.com. The layer's description says its “primary difference” from the county's ‘Parcels Public’ layer is “the inclusion of additional attributes licensed for internal use ONLY”; on 2026-10-17 the only columns it had that Parcels Public lacks were editor-tracking fields (GlobalID, created_user, created_date, last_edited_user), and this record serves none of them, only the APN and situs columns Parcels Public also publishes. Credit: County of Sonoma. The layer's copyright text says: \"You must source attribution “County of Sonoma” when distributing this data\", and the service metadata (Cities_GIS_Parcel_Base MapServer, info/metadata) names the license as the “Attribution-ShareAlike” 3.0 United States (CC BY-SA 3.0 US), https://creativecommons.org/licenses/by-sa/3.0/us/legalcode."
+    },
+    {
+      "id": "ca-orange",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Orange",
+      "countySlug": "orange-county",
+      "countyFips": "06059",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://www.ocgis.com/arcpub/rest/services/Map_Layers/Parcels/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "ASSESSMENT_NO", "label": "Assessment Number (APN)", "searchable": true },
+            { "name": "SITE_ADDRESS", "label": "Site Address", "searchable": true },
+            { "name": "YEAR_BUILT", "label": "Year Built", "searchable": false },
+            { "name": "NBR_BEDROOMS", "label": "Bedrooms", "searchable": false }
+          ],
+          "sampleQuery": "https://www.ocgis.com/arcpub/rest/services/Map_Layers/Parcels/MapServer/0/query?where=ASSESSMENT_NO+LIKE+'%25072-478%25'&outFields=ASSESSMENT_NO,SITE_ADDRESS,YEAR_BUILT&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://data-ocpw.opendata.arcgis.com/",
+          "status": "live",
+          "lastVerified": "2026-05-15",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "no-date", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Orange County Public Works GIS / OC Survey",
+        "url": "https://data-ocpw.opendata.arcgis.com/",
+        "email": null
+      },
+      "notes": "Orange County CA (Anaheim/Santa Ana/Irvine), 687,000+ parcels. Only 6 fields on the public REST endpoint: ASSESSMENT_NO, SITE_ADDRESS, YEAR_BUILT, NBR_BEDROOMS, SHAPE, OBJECTID. Owner name is not on this public layer. The ASSESSMENT_NO is the APN with hyphens (e.g. '072-478-23'). Full assessor data is available through the ParcelQuest partnership at the county assessor portal (ocassessor.gov). This domain (ocgis.com) is Orange County California Public Works GIS. Note that Orange County Florida's GIS uses ocfl.net."
+    },
+    {
+      "id": "ca-san-bernardino",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "San Bernardino",
+      "countySlug": "san-bernardino-county",
+      "countyFips": "06071",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/aA3snZwJfFkVyDuP/arcgis/rest/services/Parcels_for_San_Bernardino_County/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "ParcelNumber", "label": "Parcel Number (APN)", "searchable": true },
+            { "name": "OwnerName", "label": "Owner Name (redacted per CA Gov Code 7928.205)", "searchable": false },
+            { "name": "LandValue", "label": "Land Value", "searchable": false },
+            { "name": "ImprovementValue", "label": "Improvement Value", "searchable": false },
+            { "name": "Zoning", "label": "Zoning Code", "searchable": true },
+            { "name": "Acreage", "label": "Acreage", "searchable": false }
+          ],
+          "sampleQuery": "https://services.arcgis.com/aA3snZwJfFkVyDuP/arcgis/rest/services/Parcels_for_San_Bernardino_County/FeatureServer/0/query?where=ParcelNumber+LIKE+'%25033406%25'&outFields=ParcelNumber,OwnerName,LandValue,Zoning,Acreage&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://data-sbcounty.opendata.arcgis.com/",
+          "status": "live",
+          "lastVerified": "2026-05-15",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-11-13", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "County of San Bernardino, Geographic Information Management Systems (GIMS)",
+        "url": "https://data-sbcounty.opendata.arcgis.com/",
+        "email": null
+      },
+      "notes": "San Bernardino County is the largest county by land area in the contiguous United States (20,000+ sq mi, extending from the Inland Empire to the Nevada and Arizona borders), with a population of approximately 2.2M. 21 fields confirmed including ParcelNumber (the APN), OwnerName, LandValue, ImprovementValue, PersonalPropertyValue, ExemptionValue, HomeOwnerExemption, Acreage, TaxStatus, TaxRateArea, Zoning, ZoningDescription, Jurisdiction. Critical limitation: the OwnerName field exists in the schema and is returned in query results, but its value is redacted to the string 'Protected Per CA Gov Code 7928.205' on every public record. This is a deliberate redaction applied server-side under California Assembly Bill 1785 (effective January 2023), not a field that varies by parcel. ParcelNumber, LandValue, ImprovementValue, Zoning, and Acreage remain accessible and unredacted. Hosted on ArcGIS Online (services.arcgis.com/aA3snZwJfFkVyDuP). The county Assessor portal at arc.sbcounty.gov/property-information/ provides ownership data by APN. The Geographic Information Management Systems (GIMS) division manages the spatial data. Open-data hub: data-sbcounty.opendata.arcgis.com.",
+      "ownerFieldNote": {
+        "body": "San Bernardino County's public parcel layer returns an OwnerName field, but every row's value is the literal string \"Protected Per CA Gov Code 7928.205\" rather than a name. The redaction is applied server-side to the whole layer, so no query can retrieve ownership here. Parcel number, land and improvement value, zoning, and acreage are unredacted and searchable; ownership by APN is available from the county Assessor's own portal.",
+        "source": {
+          "label": "San Bernardino County Assessor property information",
+          "url": "https://arc.sbcounty.gov/property-information/"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "county_cited_statute",
+            "note": "Every row's OwnerName value is the literal string \"Protected Per CA Gov Code 7928.205\" rather than a name. The county applies the redaction server-side to the whole layer and cites that section itself. The section protects the home address of elected and appointed officials, so this is the county's own reading applied to every parcel, not a statewide rule. Read narrowly, the section would cover a small number of parcels. The county applies it to every one.",
+            "citation": "Cal. Gov. Code 7928.205",
+            "attributedTo": "San Bernardino County",
+            "sourceUrl": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=7928.205&lawCode=GOV"
+          },
+          "lawfulAlternativeUrl": "https://arc.sbcounty.gov/property-information/"
+        }
+      }
+    },
+    {
+      "id": "ca-san-diego",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "San Diego",
+      "countySlug": "san-diego-county",
+      "countyFips": "06073",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis-public.sandiegocounty.gov/arcgis/rest/services/cosd_warehouse/parcels_all_for_public_use/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "APN", "label": "Assessor Parcel Number", "searchable": true },
+            { "name": "APN_8", "label": "APN (8-digit)", "searchable": true },
+            { "name": "SITUS_ADDRESS", "label": "Situs Street Number", "searchable": true },
+            { "name": "SITUS_STREET", "label": "Situs Street Name", "searchable": true },
+            { "name": "SITUS_SUFFIX", "label": "Situs Street Suffix", "searchable": false },
+            { "name": "SITUS_PRE_DIR", "label": "Situs Pre-direction", "searchable": false },
+            { "name": "SITUS_POST_DIR", "label": "Situs Post-direction", "searchable": false },
+            { "name": "SITUS_BUILDING", "label": "Situs Building", "searchable": false },
+            { "name": "SITUS_SUITE", "label": "Situs Suite", "searchable": false },
+            { "name": "SITUS_ZIP", "label": "Situs ZIP", "searchable": true },
+            { "name": "SITUS_JURIS", "label": "Situs Jurisdiction Code", "searchable": false },
+            { "name": "ACREAGE", "label": "Acreage", "searchable": false }
+          ],
+          "sampleQuery": "https://gis-public.sandiegocounty.gov/arcgis/rest/services/cosd_warehouse/parcels_all_for_public_use/MapServer/0/query?where=APN%3D%274982603900%27&outFields=APN,APN_8,SITUS_ADDRESS,SITUS_STREET,SITUS_SUFFIX,SITUS_ZIP&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "http://web.sangis.org/Legal_Notice.htm",
+          "status": "live",
+          "lastVerified": "2026-09-03",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "no-date", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "SanGIS / County of San Diego Assessor",
+        "url": "https://gis-public.sandiegocounty.gov/",
+        "email": null
+      },
+      "notes": "16 fields confirmed 2026-09-03 on the County of San Diego's public parcel layer (service copyright 'SanGIS, County of San Diego Assessor', service description 'County of San Diego Assessors Parcels (PARCELS_ALL) redacted for public use', ~1.09M rows, maxRecordCount 1000, native State Plane feet, add outSR=4326 for lon/lat): APN, APN_8, SITUS_ADDRESS (house number), SITUS_PRE_DIR, SITUS_STREET, SITUS_SUFFIX, SITUS_POST_DIR, SITUS_FRACTION, SITUS_BUILDING, SITUS_SUITE, SITUS_ZIP, SITUS_JURIS, ACREAGE, QUAL_CLASS_SHAPE and geometry. No owner name, mailing address, sale date, value or community name: the county redacts them on every public derivative. Until 2026-09-03 this entry pointed at the City of San Diego's GeocoderMerged/MapServer/1, which then served owner names (OWN_NAME1-3, OWN_ADDR1-4) and answered ArcGIS error 500 'Service GeocoderMerged/MapServer not started' from 2026-09-02 20:45Z (autoheal #581); a made-up service name on that host errored differently, so the service existed and was stopped. Probed 2026-09-17: the city service is running again, reports 56 fields, and no longer serves owner names. Asking it for OWN_NAME1/2/3 returns ArcGIS error 400 'Failed to execute query' while the identical request for APN and ASR_TOTAL returns a feature, so the field was withdrawn rather than the service being down. It still reports displayFieldName 'OWN_NAME1' in every response, so a metadata-only or liveness-only check reads this endpoint as owner-bearing and healthy. Do not restore it as the owner source on a restart signal alone: ask for the field.",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The County of San Diego's public parcel layer (cosd_warehouse/parcels_all_for_public_use) carries APN and situs address only; owner name, owner mailing address, sale date and assessed value are removed by county policy. The county's owner-attributed layer exists but its own metadata says it is not authorized for public use, so the atlas does not point at it.",
+            "sourceUrl": "http://web.sangis.org/Legal_Notice.htm"
+          }
+        }
+      }
+    },
+    {
+      "id": "ca-santa-clara",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Santa Clara",
+      "countySlug": "santa-clara-county",
+      "countyFips": "06085",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services2.arcgis.com/tcv2cMrq63AgvbHF/arcgis/rest/services/Parcels_Public_View/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "APN", "label": "Assessor Parcel Number", "searchable": true },
+            { "name": "APNdashed", "label": "Assessor Parcel Number with dashes", "searchable": true },
+            { "name": "AGOL_Situs_Search", "label": "Site Address (with the city)", "searchable": true },
+            { "name": "Situs_Address_Full", "label": "Site Address in full (with the city, state and ZIP)", "searchable": true },
+            { "name": "TRA", "label": "Tax Rate Area", "searchable": false },
+            { "name": "Acres_Rec", "label": "Acres", "searchable": false },
+            { "name": "Year_Built", "label": "Year Built", "searchable": false }
+          ],
+          "sampleQuery": "https://services2.arcgis.com/tcv2cMrq63AgvbHF/arcgis/rest/services/Parcels_Public_View/FeatureServer/0/query?where=AGOL_Situs_Search%20LIKE%20'%25SAN%20JOSE%25'&outFields=APN,AGOL_Situs_Search&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=beb8b2e587d1450792e66cf07d831616",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-24", "basis": "layer-edited", "checked": "2026-12-26" },
+          "maxRecordCount": 2000
+        }
+      ],
+      "contact": {
+        "department": "County of Santa Clara, Department of Planning and Development",
+        "url": "https://gis.santaclaracounty.gov/",
+        "email": null
+      },
+      "notes": "Santa Clara County, California (San Jose; FIPS 06085). Published by the county's Department of Planning and Development on ArcGIS Online, in the layer 'Parcels', which it updates every week. On 2026-12-26 the layer had 505,060 rows, with a parcel number (column 'APN', 8 digits) on 496,633 (98%) and a property address (column 'AGOL_Situs_Search') on 488,813 (97%). 481,245 of the addresses start with a house number. That column holds the address and the city, and 'Situs_Address_Full' also has the state and the ZIP code. The layer has no owner names, because the county doesn't publish them on its public layers. For the owner, ask the county assessor. ArcGIS shows that the layer was last edited on 2026-12-24. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the county says that there are no use constraints and that it doesn't guarantee the data. Check a result with the Santa Clara County Assessor before you rely on it."
+    },
+    {
+      "id": "ca-alameda",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Alameda",
+      "countySlug": "alameda-county",
+      "countyFips": "06001",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/arcgis/rest/services/Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcel Boundaries",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "APN", "label": "Assessor Parcel Number", "searchable": true },
+            { "name": "SitusStreetNumber", "label": "Situs Street Number", "searchable": false },
+            { "name": "SitusStreetName", "label": "Situs Street Name", "searchable": true },
+            { "name": "SitusUnit", "label": "Situs Unit", "searchable": false },
+            { "name": "SitusCity", "label": "Situs City", "searchable": true },
+            { "name": "SitusZip", "label": "Situs ZIP", "searchable": false },
+            { "name": "SitusAddress", "label": "Situs Address (combined)", "searchable": true },
+            { "name": "Land", "label": "Land Value", "searchable": false },
+            { "name": "Imps", "label": "Improvements Value", "searchable": false },
+            { "name": "TotalNetValue", "label": "Total Net Value", "searchable": false },
+            { "name": "UseCode", "label": "Use Code", "searchable": false },
+            { "name": "TRAPrimary", "label": "Tax Rate Area (Primary)", "searchable": false },
+            { "name": "LatestDocumentDate", "label": "Latest Document Date", "searchable": false }
+          ],
+          "sampleQuery": "https://services5.arcgis.com/ROBnTHSNjoZ2Wm1P/arcgis/rest/services/Parcels/FeatureServer/0/query?where=SitusCity%3D'OAKLAND'&outFields=APN,SitusStreetNumber,SitusStreetName,SitusCity,SitusZip,Land,Imps,TotalNetValue&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://data.acgov.org/",
+          "status": "live",
+          "lastVerified": "2026-05-15",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-10-13", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Alameda County GIS / Assessor's Office",
+        "url": "https://data.acgov.org/",
+        "email": null
+      },
+      "notes": "42 fields confirmed including APN, APN_SORT, BOOK, PAGE, PARCEL, SUB_PARCEL, CLCA_CATEGORY, CENTROID_X, CENTROID_Y, SortParcel, PrintParcel, TRAPrimary, TRASecondary, SitusStreetNumber, SitusStreetName, SitusUnit, SitusCity, SitusZip, SitusZip_4, Land, Imps, CLCALand, CLCAImps, HOEX, OTEX, TotalNetValue, LatestDocument_Prefix, LatestDocumentSeries, LatestDocumentDate, MailingAddressStreet, MailingAddressUnit, MailingAddressCityState, MailingAddressZip, MailingAddressZip_4, UseCode, EconUnit, EconomicUnit, SitusAddress, MailingAddress, Shape__Area, Shape__Length. Live query confirmed: SitusCity='OAKLAND' returns real parcel data (APN='15-1338-24', Land=458816). Note: Owner name is not exposed on this public layer; for ownership, use the county Assessor. (Why California counties differ on this is explained on the California state page.) Mailing address (owner's mailing) is available via MailingAddress/MailingAddressStreet. APN format uses dashes (e.g. '15-1338-24'). ArcGIS item ID: 2b026350b5dd40b18ed7a321fdcdba81. Hosted on ArcGIS Online (services5.arcgis.com/ROBnTHSNjoZ2Wm1P). Capabilities: Query, Extract. maxRecordCount=2000."
+    },
+    {
+      "id": "ca-contra-costa",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Contra Costa",
+      "countySlug": "contra-costa-county",
+      "countyFips": "06013",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.cccounty.us/arcgis/rest/services/CCMAP/Assessment_Parcels_ArcPro/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Assessment Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "APN", "label": "Assessor Parcel Number", "searchable": true },
+            { "name": "N_STR_NM", "label": "Situs Street Name", "searchable": true },
+            { "name": "N_STR_NBR", "label": "Situs Street Number", "searchable": false },
+            { "name": "N_CTY_ST", "label": "Situs City/State", "searchable": true },
+            { "name": "N_ZIP", "label": "Situs ZIP", "searchable": false },
+            { "name": "LAND_VALUE", "label": "Land Value", "searchable": false },
+            { "name": "IMP_VAL", "label": "Improvement Value", "searchable": false },
+            { "name": "TRA", "label": "Tax Rate Area", "searchable": false },
+            { "name": "USE_CODE", "label": "Use Code", "searchable": false },
+            { "name": "ACREAGE", "label": "Acreage", "searchable": false }
+          ],
+          "sampleQuery": "https://gis.cccounty.us/arcgis/rest/services/CCMAP/Assessment_Parcels_ArcPro/MapServer/0/query?where=N_CTY_ST+LIKE+'CONCORD%25'&outFields=APN,N_STR_NM,N_STR_NBR,N_CTY_ST,LAND_VALUE,IMP_VAL,ACREAGE&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.contracosta.ca.gov/1818/GIS",
+          "status": "live",
+          "lastVerified": "2026-05-15",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "not-checked", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Contra Costa County GIS / CCMAP, DOIT GIS Division",
+        "url": "https://contra-costa-gis-cocogis.hub.arcgis.com/",
+        "email": null
+      },
+      "notes": "42 fields confirmed including APN, APN_CHECK, TRA, N_STR_NM, N_STR_SUF, N_ODD_EVN, N_STR_NBR, N_FRAC, N_APT_NBR, N_CTY_ST, N_ZIP, N_ZIP_EXT, DESC_, VIEW_, ACREAGE, C_DED_NBR, C_DED_DT, USE_CODE, LAND_VALUE, IMP_VAL, PER_PRPTY, TOT_AREA, XMP_CODE1, XMP_AMT1. Live query confirmed: N_CTY_ST LIKE 'CONCORD%' returns real Concord CA parcels (APN='510052007', LAND_VALUE=512317). Note: Owner name is not exposed on this public layer; for ownership, use the county Assessor. (Why California counties differ on this is explained on the California state page.) The CCMAP Assessment Parcels service is the county-maintained assessor parcel layer for Contra Costa County (Concord, Richmond, Walnut Creek, Antioch, etc.). Hosted on the county's GIS server (gis.cccounty.us). The main CCMAP MapServer (/CCMAP/CCMAP) has no external query layer. maxRecordCount=2000. Capabilities: Map, Query, Data."
+    },
+    {
+      "id": "ca-ventura",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Ventura",
+      "countySlug": "ventura-county",
+      "countyFips": "06111",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.ventura.org/arcgis/rest/services/SDs/Parcels/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "APN", "label": "Assessor Parcel Number", "searchable": true },
+            { "name": "APN10", "label": "APN (10-digit)", "searchable": true },
+            { "name": "SITUS", "label": "Situs Address", "searchable": true },
+            { "name": "SITUS_NR", "label": "Situs Street Number", "searchable": false },
+            { "name": "SITUS_DIR", "label": "Situs Street Direction", "searchable": false },
+            { "name": "SITUS_STRE", "label": "Situs Street Name", "searchable": true },
+            { "name": "SITUS_TYP", "label": "Situs Street Type", "searchable": false },
+            { "name": "ZONE", "label": "Zoning", "searchable": false },
+            { "name": "ACREAGE", "label": "Acreage", "searchable": false },
+            { "name": "L_V", "label": "Land Value", "searchable": false },
+            { "name": "I_V", "label": "Improvement Value", "searchable": false },
+            { "name": "TRA", "label": "Tax Rate Area", "searchable": false }
+          ],
+          "sampleQuery": "https://maps.ventura.org/arcgis/rest/services/SDs/Parcels/MapServer/0/query?where=SITUS+LIKE+'%251000+E+MAIN%25'&outFields=APN,APN10,SITUS,ZONE,ACREAGE,L_V,I_V&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://venturacountydatadownloads-vcitsgis.hub.arcgis.com/",
+          "status": "live",
+          "lastVerified": "2026-05-15",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Ventura County Information Technology Services, GIS Division",
+        "url": "https://venturacountydatadownloads-vcitsgis.hub.arcgis.com/",
+        "email": null
+      },
+      "notes": "40 fields confirmed: APN_SUFFIX, APN_STATUS, DOC_NR, DOC_DT, DOC_TYPE, SITUS_NR, SITUS_DIR, SITUS_STRE, SITUS_TYP, TRACT, MAP_NR, ZONE, ACREAGE, L_V, I_V, APN10, SITUS, BOOK, PAGE, BLOCK, PARCEL, NON_TX_CD, SHAPE.AREA, SHAPE.LEN, OBJECTID, APN, TRA, APL_CD, CL, DIST, DT_V_TRF_Y, NGH, NUIS, QC, SQ_FT_I, STRUC_FAIL, TRAFFIC, VIEW_, SP, SHAPE. Live query confirmed: SITUS LIKE '%1000 E MAIN%' returns real Ventura County parcel data. Note: Owner name is not exposed on this public layer; for ownership, use the county Assessor. (Why California counties differ on this is explained on the California state page.) APN is the base parcel number; APN10 is the 10-digit version. Land Value (L_V) and Improvement Value (I_V) are available. SITUS is the combined site address. Hosted on Ventura County's GIS server (maps.ventura.org). Capabilities: Map, Query, Data. maxRecordCount=1000."
+    },
+    {
+      "id": "ca-riverside",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Riverside",
+      "countySlug": "riverside-county",
+      "countyFips": "06065",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.countyofriverside.us/arcgis_mapping/rest/services/OpenData/Assessor/MapServer/50",
+          "serviceType": "MapServer",
+          "layerIndex": 50,
+          "layerName": "PARCELS_CREST",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "APN", "label": "Assessor's Parcel Number", "searchable": true },
+            { "name": "SITUS_STREET", "label": "Site Street Address", "searchable": true },
+            { "name": "SITUS_CITY", "label": "Site City", "searchable": true },
+            { "name": "ZIP_CODE", "label": "Site ZIP", "searchable": false },
+            { "name": "MAIL_STREET", "label": "Mailing Street Address", "searchable": true },
+            { "name": "MAIL_CITY", "label": "Mailing City", "searchable": false },
+            { "name": "SUBDIVISION_NAME", "label": "Subdivision Name", "searchable": false },
+            { "name": "ACREAGE", "label": "Assessed Acreage", "searchable": false },
+            { "name": "LAND", "label": "Assessed Land Value", "searchable": false },
+            { "name": "STRUCTURES", "label": "Assessed Structure Value", "searchable": false },
+            { "name": "CLASS_CODE", "label": "Land Use Class", "searchable": false }
+          ],
+          "sampleQuery": "https://gis.countyofriverside.us/arcgis_mapping/rest/services/OpenData/Assessor/MapServer/50/query?where=UPPER(SITUS_CITY)+LIKE+UPPER('%25RIVERSIDE%25')&outFields=APN,SITUS_STREET,SITUS_CITY,MAIL_STREET,MAIL_CITY&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://gis.rivco.org/pages/data-distribution",
+          "status": "live",
+          "lastVerified": "2026-09-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "not-checked", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Riverside County Assessor-County Clerk-Recorder / Riverside County Information Technology (RCIT) GIS",
+        "url": "https://gis.rivco.org/pages/data-distribution",
+        "email": null
+      },
+      "notes": "Riverside County publishes assessor parcels on its arcgis_mapping host as layer 50 PARCELS_CREST of the OpenData/Assessor MapServer. The layer carries the APN, the situs address (SITUS_STREET, SITUS_CITY and the street components), the owner's mailing address without a name (MAIL_STREET, MAIL_CITY), and the subdivision, acreage, land-use class and assessed land and structure values. The service description names PRIMARY_OWNER and ALL_OWNER_LIST fields, but the public schema carries neither, and naming PRIMARY_OWNER in outFields fails with 'Failed to execute query.' Owner name is therefore recorded as not published (see capabilityOverrides). The county's other public host, arcgis_public, exposes only APN and FLAG on its parcel layer. CORS reflects the request's Origin. Re-verified 2026-09-26: the layer holds 846,251 parcels and a situs-city query returned live rows.",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "PARCELS_CREST's own service description names PRIMARY_OWNER and ALL_OWNER_LIST as fields, but the live fields array returned by the public endpoint (?f=json) has no such column, and naming PRIMARY_OWNER in outFields fails with 'Failed to execute query.' The joined CREST tables on the same service carry no owner-name column either, and Riverside's other public host (arcgis_public) exposes only APN and FLAG on its Assessor Parcel layer, so no owner name is published on any Riverside County public REST endpoint found.",
+            "sourceUrl": "https://gis.countyofriverside.us/arcgis_mapping/rest/services/OpenData/Assessor/MapServer/50"
+          }
+        }
+      }
+    },
+    {
+      "id": "ca-tulare",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Tulare",
+      "countySlug": "tulare-county",
+      "countyFips": "06107",
+      "ownerFieldNote": {
+        "body": "Tulare County's public parcel layer carries the APN, legal description, use code and acreage only: no owner name, no site address and no mailing address. Search by APN here. Ownership and addresses are held by the County Assessor. The City of Tulare's parcel layer at maps.tulare.ca.gov covers the city only and is not this county's layer.",
+        "source": {
+          "label": "Tulare County Assessor",
+          "url": "https://tularecounty.ca.gov/assessor/"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The county's public Parcels_(Public_View) layer carries APN, legal description, use code and acreage only; its field list has no owner-name column, and no other parcel service in the county's ArcGIS organisation carries one.",
+            "sourceUrl": "https://www.arcgis.com/home/item.html?id=8eb4a5d77ca64debbe9e391cd04cadf4"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The county's public Parcels_(Public_View) layer carries APN, legal description, use code and acreage only; its field list has no owner mailing-address column.",
+            "sourceUrl": "https://www.arcgis.com/home/item.html?id=8eb4a5d77ca64debbe9e391cd04cadf4"
+          }
+        },
+        "situs_address": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The county's public Parcels_(Public_View) layer carries APN, legal description, use code and acreage only; its field list has no site-address column, so a parcel cannot be found by street address here.",
+            "sourceUrl": "https://www.arcgis.com/home/item.html?id=8eb4a5d77ca64debbe9e391cd04cadf4"
+          }
+        }
+      },
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services2.arcgis.com/bYBANhmQGwSSLC0l/ArcGIS/rest/services/Parcels_(Public_View)/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Current Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "APN",
+              "label": "APN (9 digits, stored as text)",
+              "searchable": true
+            },
+            {
+              "name": "APNFormatted",
+              "label": "APN, formatted (000-000-000)",
+              "searchable": true
+            },
+            {
+              "name": "LegalDescription",
+              "label": "Legal Description",
+              "searchable": true
+            },
+            {
+              "name": "UseCodeDescription",
+              "label": "Use Code Description",
+              "searchable": false
+            },
+            {
+              "name": "UseCode",
+              "label": "Use Code",
+              "searchable": false
+            },
+            {
+              "name": "TaxRateArea",
+              "label": "Tax Rate Area",
+              "searchable": false
+            },
+            {
+              "name": "AcresAssessor",
+              "label": "Acres (Assessor)",
+              "searchable": false
+            },
+            {
+              "name": "AcresGIS",
+              "label": "Acres (GIS)",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://services2.arcgis.com/bYBANhmQGwSSLC0l/ArcGIS/rest/services/Parcels_(Public_View)/FeatureServer/0/query?where=APN%20LIKE%20%270090%25%27&outFields=APN,APNFormatted,LegalDescription,UseCodeDescription,AcresGIS&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=8eb4a5d77ca64debbe9e391cd04cadf4",
+          "status": "live",
+          "lastVerified": "2026-10-03",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-26", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Tulare County Assessor, Cadastral Mapping and GIS",
+        "url": "https://tularecounty.ca.gov/assessor/",
+        "email": null
+      },
+      "notes": "Tulare County, California (county seat Visalia) publishes its parcels from the county GIS ArcGIS Online organisation as Parcels_(Public_View) FeatureServer layer 0 (Current Parcels): 166,875 rows on 2026-10-03. The layer is APN-only. Its field list has no owner name, no site address and no mailing address, so this county answers an APN or legal-description search and nothing else. APN is a nine-digit TEXT value (e.g. 009040002), so compare it as a string: APN LIKE '0090%' or APN='009040002' works, and a numeric APN=1051002 comparison returns no rows. APNFormatted carries the dashed form (009-040-002). The layer also carries LegalDescription, TaxRateArea, UseCode, UseCodeDescription, ClassCode, CONTRACT and PRESERVE flags, SECTION, TOWNSHIP, AcresAssessor and AcresGIS. CORS is open (Access-Control-Allow-Origin: *) and maxRecordCount is 1000, half the usual page. The ArcGIS item states no license. A richer sibling, Public_Parcels FeatureServer layer 0, adds land, improvement and personal-property values and the owner's postal state and ZIP only, still with no owner name and no street address; the org's Public_Parcel_Search, Regional Parcels and n01_Parcels services carry no owner either. Do not confuse this with maps.tulare.ca.gov, the CITY of Tulare: its Public_Parcels__Tulare_County layer covers only the city's urban growth boundary with no owner or address fields, and its housing-site layers carry owners for a few hand-picked city parcels. The assessor's web pages answer HTTP 403 to automated requests. Verified live 2026-10-03: APN LIKE '0090%' returned rows (first APN 009040002, 009-040-002, POR OF NW/4 5-15-28)."
+    },
+    {
+      "id": "ca-mendocino",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Mendocino",
+      "countySlug": "mendocino-county",
+      "countyFips": "06045",
+      "ownerFieldNote": {
+        "body": "Mendocino County's public parcel layer publishes no owner name and no owner mailing address. Search by APN or by situs address here; ownership by APN has to be asked of the County Assessor.",
+        "source": {
+          "label": "Mendocino County Assessor services",
+          "url": "https://www.mendocinocounty.gov/government/assessor-county-clerk-recorder-elections/assessor-services-forms"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The county's public Parcels_Public_ layer carries APN, book/page/block/parcel, situs address, city and ZIP, class code, acreage and general plan only; its field list has no owner-name column.",
+            "sourceUrl": "https://www.arcgis.com/home/item.html?id=210b9da409d641c9b441fb62775922b4"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The county's public Parcels_Public_ layer carries APN, situs address, class code, acreage and general plan only; its field list has no owner mailing-address column.",
+            "sourceUrl": "https://www.arcgis.com/home/item.html?id=210b9da409d641c9b441fb62775922b4"
+          }
+        }
+      },
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services5.arcgis.com/8y4r60VTvWj2wnDH/arcgis/rest/services/Parcels_Public_/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "APN",
+              "label": "APN (8 characters, stored as text)",
+              "searchable": true
+            },
+            {
+              "name": "APNFULL",
+              "label": "APN, full (10 characters)",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADD",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "CLASS_CD",
+              "label": "Class Code",
+              "searchable": false
+            },
+            {
+              "name": "GEN_PLAN",
+              "label": "General Plan",
+              "searchable": false
+            },
+            {
+              "name": "ACRES",
+              "label": "Acres",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://services5.arcgis.com/8y4r60VTvWj2wnDH/arcgis/rest/services/Parcels_Public_/FeatureServer/0/query?where=APN%3D%2704608040%27&outFields=APN,APNFULL,SITUS_ADD,SITUS_CITY,SITUS_ZIP,ACRES&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=210b9da409d641c9b441fb62775922b4",
+          "status": "live",
+          "lastVerified": "2026-10-06",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-06-08", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Mendocino County Executive Office, Information Services Division, GIS Program",
+        "url": "https://gis.mendocinocounty.gov",
+        "email": "gis@mendocinocounty.gov"
+      },
+      "notes": "Mendocino County, California (county seat Ukiah) publishes its county-wide assessor parcel layer from the County's own ArcGIS Online organisation, Mendocino County GIS (org 8y4r60VTvWj2wnDH, owner account gis@mendocinocounty.gov, hub gis.mendocinocounty.gov), as Parcels_Public_ FeatureServer layer 0 (Parcels). The service name really ends in an underscore. 62,051 parcels on 2026-10-06, covering the whole county; the layer's data was last edited 2026-06-08. Fields: APN (8-character text, e.g. 04608040), APNFULL (10 characters, e.g. 0460804000), BOOK, PAGE, BLOCK, PARCEL, BOOKPAGE, SOURCE, SITUS_ADD, SITUS_CITY, SITUS_ZIP, CLASS_CD, ACRES and GEN_PLAN. APN and situs address are searchable; compare APN as a string (APN='04608040'). The layer publishes no owner name and no owner mailing address, so an owner search returns nothing here; ownership by APN has to be asked of the County Assessor. SITUS_ZIP is often empty. CORS is open (Access-Control-Allow-Origin: *), maxRecordCount is 2000, capabilities Query and Extract, native spatial reference NAD83 California zone 2 (feet, wkid 2226). Copyright: Mendocino County, Executive Office, Information Services Division, GIS Program. License (ArcGIS item terms): \"Mendocino County's GIS parcel file is not a survey product and cannot be used to determine legal boundaries. The County of Mendocino and the Executive Office make no representations or warranties regarding the accuracy or completeness of the data or its suitability or condition for a particular purpose. The user will not seek to hold the County or the Executive Office liable under any circumstances for any damages with respect to any claim by the user or any third party on account of or arising from the use of the data.\" The City of Ukiah's ArcGIS organisation (services3.arcgis.com/KYBJaItvh9UgViWU) also hosts two Ukiah-area clips of this data, an APN label layer and an Area of Interest assessor clip with an OWNER column (about 10,000 parcels); neither is county-wide, so neither is listed. Contact: gis@mendocinocounty.gov, (707) 234-6000. Verified live 2026-10-06: APN='04608040' returned 1 row (PHILO, 1 acre) and a SITUS_ADD prefix search on that row's house number and first street word returned 2.",
+      "addedAt": "2026-10-06"
+    },
+    {
+      "id": "ca-humboldt",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Humboldt",
+      "countySlug": "humboldt-county",
+      "countyFips": "06023",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://cty-gis-web.co.humboldt.ca.us/server/rest/services/Parcels/Parcels/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "APN_12", "label": "Assessor's Parcel Number (APN, 12-digit dashed)", "searchable": true },
+            { "name": "APN", "label": "APN (9-digit, no dashes)", "searchable": true },
+            { "name": "FULLADDR", "label": "Situs Address", "searchable": true },
+            { "name": "SITCITY", "label": "Situs City", "searchable": false },
+            { "name": "SITZIP", "label": "Situs ZIP", "searchable": false },
+            { "name": "ZONING", "label": "Zoning", "searchable": false },
+            { "name": "GEN_PLAN", "label": "General Plan", "searchable": false },
+            { "name": "USECODE", "label": "Use Code", "searchable": false },
+            { "name": "YEAR_BUILT", "label": "Year Built", "searchable": false },
+            { "name": "ACRES", "label": "GIS Acres", "searchable": false },
+            { "name": "LEGAL", "label": "Legal Description", "searchable": false }
+          ],
+          "sampleQuery": "https://cty-gis-web.co.humboldt.ca.us/server/rest/services/Parcels/Parcels/MapServer/0/query?where=APN_12+LIKE+'304-221%25'&outFields=APN,APN_12,FULLADDR,SITCITY,SITZIP,ZONING,GEN_PLAN,USECODE&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://humboldtgov.org/1461/Web-GIS",
+          "status": "live",
+          "lastVerified": "2026-10-08",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-03", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Humboldt County Planning and Building Department (Advance Planning, GIS)",
+        "url": "https://humboldtgov.org/1461/Web-GIS",
+        "email": null
+      },
+      "notes": "Humboldt County, California (FIPS 06023; Eureka, Arcata, Fortuna) publishes its parcel layer on its own ArcGIS Server as Parcels/Parcels, MapServer layer 0 'Parcels': 72,721 parcels on 2026-10-08 (unincorporated areas plus Arcata, Eureka and Trinidad city data), maxRecordCount 2000, resultRecordCount accepted, answers the caller's Origin with Access-Control-Allow-Origin, point and attribute queries return in about 0.3 s. Owner name is not on this public layer (no owner or mailing column among its fields), so an owner search is not offered.The parcel number is APN_12 (304-221-003-000, dashed, with a -000 suffix) and APN, the same number as 9 digits without dashes (304221003). The situs is FULLADDR (123 EXAMPLE RD) with SITCITY and SITZIP; about 53,000 rows have a non-empty FULLADDR, but unaddressed parcels hold a single space rather than null, so test for a blank before trusting it. Other attributes: ZONING, GEN_PLAN, USECODE, YEAR_BUILT (often blank), ACRES, LEGAL, LAT/LON. The layer description (Version 5.2) says the data is useful for planning purposes but should not be relied upon to determine property, zoning or general plan boundaries; copyrightText is 'Humboldt County GIS'. No separate terms page was found, so licenseUrl is the county's Web GIS page.",
+      "addedAt": "2026-10-08"
+    },
+    {
+      "id": "ca-fresno",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Fresno",
+      "countySlug": "fresno-county",
+      "countyFips": "06019",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gisprod10.co.fresno.ca.us/server/rest/services/FC_PARCEL_SELECT/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "FC_PARCEL_SELECT",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "APN", "label": "Parcel Number (APN)", "searchable": true },
+            { "name": "SITEADDRESS1", "label": "Situs Address (site street address)", "searchable": true },
+            { "name": "SITEADDRESS2", "label": "Situs City and ZIP", "searchable": false },
+            { "name": "LOT_AREA", "label": "Lot Area", "searchable": false },
+            { "name": "USE_PRIMARY", "label": "Primary Use Code", "searchable": false },
+            { "name": "TAX_AREA_CODE", "label": "Tax Area Code", "searchable": false },
+            { "name": "ASSESS_LAND_VAL", "label": "Assessed Land Value", "searchable": false },
+            { "name": "ASSESS_IMP_VAL", "label": "Assessed Improvement Value", "searchable": false },
+            { "name": "TOTAL_ASSESSED_VALUE", "label": "Total Assessed Value", "searchable": false }
+          ],
+          "sampleQuery": "https://gisprod10.co.fresno.ca.us/server/rest/services/FC_PARCEL_SELECT/MapServer/0/query?where=APN+LIKE+'041%25'&outFields=APN,SITEADDRESS1,SITEADDRESS2,LOT_AREA,USE_PRIMARY,TAX_AREA_CODE,TOTAL_ASSESSED_VALUE&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "unknown",
+          "licenseUrl": "https://www.fresnocountyca.gov/Departments/Public-Works-and-Planning/maps-and-gis-information",
+          "status": "live",
+          "lastVerified": "2026-10-08",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2025-12", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "County of Fresno Public Works and Planning (Computer Data Systems)",
+        "url": "https://www.fresnocountyca.gov/Departments/Public-Works-and-Planning/maps-and-gis-information",
+        "email": null
+      },
+      "notes": "Fresno County, California (FIPS 06019; Fresno, Clovis, Sanger, Reedley) publishes its parcel layer on its own ArcGIS Server as FC_PARCEL_SELECT, MapServer layer 0: 442,045 rows on 2026-10-08, maxRecordCount 2000, resultRecordCount accepted, answers the caller's Origin with Access-Control-Allow-Origin, point queries return in under a second, spatial reference wkid 102644. The parcel number is APN (for example 04104017S); the situs is SITEADDRESS1 (street line) and SITEADDRESS2 (city and ZIP); other attributes are LOT_AREA, USE_PRIMARY, TAX_AREA_CODE and the assessed land, improvement and total values. Many rows (for example the unit-suffixed U parcels) carry no address or values. Owner data is withheld. The county's GIS page says it cannot provide ownership information on the internet pursuant to CA.GC6254.21 (recodified in 2023 as Gov. Code 7928.205). UrbanKit Studio deliberately never requests, lists, returns or renders owner names or owner mailing addresses for this county: they are absent from searchFields, and every query to this layer names its permitted fields only. The county's GIS contact, County of Fresno Public Works and Planning (Computer Data Systems), is 559-600-5956 or 800-742-1011. For ownership, the county directs people to the Assessor: https://www.fresnocountyca.gov/Departments/Assessor . No separate terms page was found, so licenseUrl is the county's maps and GIS page and the license is recorded as unknown.",
+      "ownerFieldNote": {
+        "body": "Fresno County states that it does not publish property ownership online, citing California Government Code 6254.21 (now 7928.205), which bars state and local agencies from posting the home address of elected and appointed officials, a group that includes judges, prosecutors, peace officers and local elected officials, without their written permission. UrbanKit Studio follows federal law and the law of every state we cover, so we leave owner names and owner mailing addresses for Fresno parcels out of every tool, the API and the MCP server. Parcel number, site address, land use and assessed values are available. For ownership, contact the Fresno County Assessor.",
+        "source": {
+          "label": "County of Fresno Maps and GIS information",
+          "url": "https://www.fresnocountyca.gov/Departments/Public-Works-and-Planning/maps-and-gis-information"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "restricted",
+          "basis": {
+            "type": "county_cited_statute",
+            "note": "Fresno County states that it cannot provide ownership information on the internet pursuant to Cal. Gov. Code 6254.21 (now 7928.205), which bars state and local agencies from posting the home address of elected and appointed officials without their written permission (source: County of Fresno Maps and GIS information, citation Cal. Gov. Code 7928.205, formerly 6254.21). UrbanKit Studio follows federal law and the law of every state we cover, so we leave owner names for Fresno parcels out of every tool, the API and the MCP server.",
+            "citation": "Cal. Gov. Code 7928.205 (formerly 6254.21)",
+            "attributedTo": "County of Fresno",
+            "sourceUrl": "https://www.fresnocountyca.gov/Departments/Public-Works-and-Planning/maps-and-gis-information"
+          },
+          "lawfulAlternativeUrl": "https://www.fresnocountyca.gov/Departments/Assessor"
+        },
+        "owner_mailing_address": {
+          "status": "restricted",
+          "basis": {
+            "type": "county_cited_statute",
+            "note": "Fresno County states that it cannot provide ownership information on the internet pursuant to Cal. Gov. Code 6254.21 (now 7928.205), which bars state and local agencies from posting the home address of elected and appointed officials without their written permission (source: County of Fresno Maps and GIS information, citation Cal. Gov. Code 7928.205, formerly 6254.21). UrbanKit Studio follows federal law and the law of every state we cover, so we leave owner mailing addresses for Fresno parcels out of every tool, the API and the MCP server.",
+            "citation": "Cal. Gov. Code 7928.205 (formerly 6254.21)",
+            "attributedTo": "County of Fresno",
+            "sourceUrl": "https://www.fresnocountyca.gov/Departments/Public-Works-and-Planning/maps-and-gis-information"
+          },
+          "lawfulAlternativeUrl": "https://www.fresnocountyca.gov/Departments/Assessor"
+        }
+      },
+      "addedAt": "2026-10-08"
+    },
+    {
+      "id": "ca-san-francisco",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "San Francisco",
+      "countySlug": "san-francisco-county",
+      "relatedPropertyCitySlug": "san-francisco",
+      "countyFips": "06075",
+      "ownerFieldNote": {
+        "body": "San Francisco's public parcel layer publishes no owner name and no owner mailing address. The Assessor-Recorder says it is not allowed under state law to post ownership information online, and offers it for purchase or for free inspection at its office. Search by block and lot or by street here.",
+        "source": {
+          "label": "San Francisco Assessor-Recorder, property assessment data",
+          "url": "https://www.sf.gov/resource--secured-property-tax-data"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "county_policy",
+            "note": "The public parcel layer (SFGIS's daily ArcGIS Online copy of DataSF 'Parcels - Active and Retired') has no owner column, and DataSF's Assessor secured roll dataset carries none either. The Assessor-Recorder's property assessment data page says: \"Due to State Law, our office is not allowed to post ownership information online. However, this information is available for purchase or access for free at our main office.\" The page names no statute section.",
+            "attributedTo": "City and County of San Francisco, Office of the Assessor-Recorder",
+            "sourceUrl": "https://www.sf.gov/resource--secured-property-tax-data"
+          },
+          "lawfulAlternativeUrl": "https://www.sf.gov/resource--secured-property-tax-data"
+        },
+        "owner_mailing_address": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The public parcel layer carries block and lot, the situs house-number range and street, zoning, district and recording dates only; its field list has no owner mailing-address column.",
+            "sourceUrl": "https://www.arcgis.com/home/item.html?id=f81b5f0adb8c4d6a95282bec1ce10378"
+          }
+        }
+      },
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/Zs2aNLFN00jrS4gG/arcgis/rest/services/Active_Parcels_from_DataSF_pulled_daily_/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Active Parcels (from DataSF, pulled daily)",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "blklot", "label": "Assessor Parcel Number (block and lot, text)", "searchable": true },
+            { "name": "mapblklot", "label": "Map Block-Lot (lowest parcel number of a condominium set)", "searchable": true },
+            { "name": "from_address_num", "label": "House Number (low end of range)", "searchable": true },
+            { "name": "to_address_num", "label": "House Number (high end of range)", "searchable": false },
+            { "name": "street_name", "label": "Street Name", "searchable": true },
+            { "name": "street_type", "label": "Street Type", "searchable": false },
+            { "name": "zoning_code", "label": "Zoning Code", "searchable": false },
+            { "name": "zoning_district", "label": "Zoning District", "searchable": false },
+            { "name": "analysis_neighborhood", "label": "Neighborhood", "searchable": true }
+          ],
+          "sampleQuery": "https://services.arcgis.com/Zs2aNLFN00jrS4gG/arcgis/rest/services/Active_Parcels_from_DataSF_pulled_daily_/FeatureServer/0/query?where=street_name+LIKE+%27%25GOODLETT%25%27&outFields=blklot,mapblklot,from_address_num,to_address_num,street_name,street_type,zoning_code,zoning_district&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=f81b5f0adb8c4d6a95282bec1ce10378",
+          "status": "live",
+          "lastVerified": "2026-10-20",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-25", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "DataSF, City and County of San Francisco (open data program; the layer is published by SFGIS)",
+        "url": "https://www.sf.gov/departments--city-administrator--datasf",
+        "email": "support@datasf.org"
+      },
+      "notes": "San Francisco is a consolidated city and county (FIPS 06075). Its parcels are served from the City's ArcGIS Online organisation (org Zs2aNLFN00jrS4gG, item f81b5f0adb8c4d6a95282bec1ce10378, owner account vll_sfgis) as 'Active Parcels (from DataSF, pulled daily)', FeatureServer layer 0: SFGIS's daily copy of the DataSF dataset 'Parcels - Active and Retired' (data.sf.gov/d/acdm-wktn), filtered to active parcels. 227,695 rows on 2026-10-20, every one active (min of the active flag is 1); 211,970 are flagged as on the current Assessor secured roll and 211,695 carry both a house number and a street name. maxRecordCount 2000, resultRecordCount and resultOffset accepted, capabilities Query only, native spatial reference Web Mercator (wkid 102100), so add outSR=4326 for longitude and latitude. CORS is open (Access-Control-Allow-Origin: *). The layer publishes no owner name and no owner mailing address; the Assessor-Recorder says it does not post ownership online and offers it for purchase or free inspection at its office. The parcel number is blklot, a TEXT value of block plus lot (0787001 is block 0787, lot 001); blocks and lots can carry letter suffixes (0499002B, 0306T002A), so compare it as a string. mapblklot is the lowest parcel number of a condominium set that shares one footprint. The situs is split: from_address_num and to_address_num give the house-number range (small integers), street_name and street_type the street (DR CARLTON B GOODLETT, PL); there is no single address column, so the address lookup composes from_address_num and street_name as the situs (House Number plus Street Name), and a parcel whose range spans several house numbers (1640 to 1656 EXAMPLE ST) matches an address only at its low end. Other attributes: zoning_code and zoning_district (current Planning zoning), analysis_neighborhood, supervisor and police districts, planning district, centroid_latitude and centroid_longitude, and Public Works recording and mapping dates. Currency: the item says it was pushed to ArcGIS Online on October 20, 2026 by SFGIS; the layer was last edited 2026-10-20 12:32 UTC; the newest data_as_of is 2026-10-17 and the newest recorded-parcel addition 2026-08-04. License: the item's license is the Open Data Commons Public Domain Dedication and License (PDDL), the same license DataSF puts on the source dataset, and the DataSF terms of use make PDDL the default for its data. Credit: City and County of San Francisco (DataSF, SFGIS). Fallback: if SFGIS stops the daily push, SF Planning's PlanningData MapServer layer 23 'Parcels' on sfplanninggis.org (226,413 rows on 2026-10-20, no owner, no zoning columns, CORS reflects the request Origin) carries the same parcels. Verified live 2026-10-20: a count (227,695), a paged query (resultOffset 2000), a point query at City Hall (37.77927, -122.41924) that returned parcel 0787001, 1 DR CARLTON B GOODLETT PL, zoning P (PUBLIC), Tenderloin, and street_name LIKE '%GOODLETT%' with 2 rows, each answered with Access-Control-Allow-Origin: *.",
+      "credit": "City and County of San Francisco (DataSF, SFGIS)",
+      "addedAt": "2026-10-20"
+    },
+    {
+      "id": "ca-san-mateo",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "San Mateo",
+      "countySlug": "san-mateo-county",
+      "countyFips": "06081",
+      "ownerFieldNote": {
+        "body": "San Mateo County's Assessor parcel layer publishes no owner name and no owner mailing address, so San Mateo lookups carry neither. Parcel number, site address and city are available. For ownership, contact the San Mateo County Assessor.",
+        "source": {
+          "label": "San Mateo County GIS",
+          "url": "https://www.smcgov.org/tsd/gis"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The Assessor's public parcel layer (ACRE/ACTIVE_PARCELS, layer 0) has no owner-name column: its 20 fields are the APN, situs address parts, mobile home park fields, an area code and geometry measures.",
+            "sourceUrl": "https://gis.smcgov.org/maps/rest/services/ACRE/ACTIVE_PARCELS/MapServer/0"
+          },
+          "lawfulAlternativeUrl": "https://smcacre.gov/assessor"
+        },
+        "owner_mailing_address": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The Assessor's public parcel layer carries the APN and situs address parts only; its field list has no owner mailing-address column.",
+            "sourceUrl": "https://gis.smcgov.org/maps/rest/services/ACRE/ACTIVE_PARCELS/MapServer/0"
+          }
+        }
+      },
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.smcgov.org/maps/rest/services/ACRE/ACTIVE_PARCELS/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "ACTIVE_PARCELS_APN",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "APN",
+              "label": "Assessor Parcel Number (APN, 9 digits, text)",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDR",
+              "label": "Situs Address (street line, city appended)",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "UNINC",
+              "label": "Unincorporated Area Flag",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://gis.smcgov.org/maps/rest/services/ACRE/ACTIVE_PARCELS/MapServer/0/query?where=UPPER%28SITUS_ADDR%29+LIKE+%27%25BROADWAY%25%27+AND+SITUS_CITY%3D%27REDWOOD+CITY%27&outFields=APN,SITUS_ADDR,SITUS_CITY,UNINC&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "unknown",
+          "licenseUrl": "https://www.smcgov.org/planning/gis-terms-use",
+          "status": "live",
+          "lastVerified": "2026-11-01",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "no-date", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "County of San Mateo, Technology Services Department, GIS Team",
+        "url": "https://www.smcgov.org/tsd/gis",
+        "email": "countygis@smcgov.org"
+      },
+      "notes": "San Mateo County, California (FIPS 06081; county seat Redwood City; Daly City, San Mateo, South San Francisco, Half Moon Bay) serves its parcels from the county's ArcGIS Server (11.1) at gis.smcgov.org/maps. The record uses the Assessor's ACRE/ACTIVE_PARCELS MapServer layer 0 (ACTIVE_PARCELS_APN): 235,492 rows on 2026-11-01. APN is 9-digit text (052367010); SITUS_ADDR is the street line with the city appended ('123 EXAMPLE ST, REDWOOD CITY'), SITUS_CITY is the city (null on 3,208 rows) and UNINC marks unincorporated area. No owner data: the layer has no owner name, owner mailing address, use code or assessed value. A separate county GIS service carries an owner-names column; it is not registered, so no surface requests or shows a San Mateo owner name. maxRecordCount 2000 with pagination, NAD83 California zone III feet (a point query sets inSR=4326), CORS reflects the caller's Origin. No currency field. The old host maps.smcgov.org timed out on 2026-11-01 and is dead; third-party ArcGIS Online items still point at it. Terms: the county's GIS Terms of Use say the data is provided 'as-is', ask users to tell third parties of that disclaimer and to state 'SMC Data and San Mateo County cannot vouch for the data or analyses derived from these data.' (the credit line carries both); no commercial, resale or redistribution term and no license text on the service. Sibling Assessor layer: ACRE/Assessor_Office_Layers layer 0 (TAXPARCELS, 239,377 rows including retired parcels, adds legal description). Verified live 2026-11-01: APN 052367010 returned a Redwood City row; a point at Redwood City (37.48663, -122.22972) returned that parcel; UPPER(SITUS_ADDR) LIKE '%MAIN ST%' returned 237 rows; a page at offset 235,000 returned rows. Contact: countygis@smcgov.org. Credit: County of San Mateo GIS. The data is provided as-is, and San Mateo County makes no representations or warranties of any kind with respect to it. SMC Data and San Mateo County cannot vouch for the data or analyses derived from these data.",
+      "credit": "County of San Mateo GIS. The data is provided as-is, and San Mateo County makes no representations or warranties of any kind with respect to it. SMC Data and San Mateo County cannot vouch for the data or analyses derived from these data.",
+      "addedAt": "2026-11-01"
+    },
+    {
+      "id": "ca-nevada",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Nevada",
+      "countySlug": "nevada-county",
+      "countyFips": "06057",
+      "ownerFieldNote": {
+        "body": "Nevada County does not publish owner names online. Its GIS FAQ says the GIS Division has been instructed not to distribute owner name to any entity, and points to California Government Code 7928.205, which bars state and local agencies from posting the home address, or the name together with the parcel number, of elected and appointed officials. The county's public parcel service has no owner-name column, so Nevada County lookups carry no owner name. The same service publishes the owner mailing address, and on 2 November 2026 Nevada County's GIS Division confirmed that we may use the parcel data on its Open Data Portal, owner mailing addresses included, under CC BY 4.0 and with the county's disclaimer (see the credit). Parcel number, site address, owner mailing address, land use, zoning and assessed values are available. For ownership, the Assessor's lobby kiosks at 950 Maidu Avenue, Nevada City, search by name, address or parcel number.",
+        "source": {
+          "label": "Nevada County GIS FAQ: Why can't I view owner name in the digital data download or on My Neighborhood?",
+          "url": "https://www.nevadacountyca.gov/FAQ.aspx?TID=39"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The registered service has no owner-name column, and its own description reads \"Identical to internal version but owner name is hidden.\" Nevada County's GIS FAQ says the GIS Division has been instructed not to distribute owner name to any entity, public or private.",
+            "sourceUrl": "https://maps.nevadacountyca.gov/arcgis/rest/services/web_public/parcel_mail_situs_external/MapServer"
+          },
+          "lawfulAlternativeUrl": "https://www.nevadacountyca.gov/FAQ.aspx?TID=39"
+        }
+      },
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.nevadacountyca.gov/arcgis/rest/services/web_public/parcel_mail_situs_external/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "PARCEL_OWNER_MAIL_SITUS_SDEVW",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "APN", "label": "Assessor Parcel Number (APN, 12 digits, text)", "searchable": true },
+            { "name": "APN_FORMATTED", "label": "APN (hyphenated, 9 digits)", "searchable": true },
+            { "name": "ADDRESS", "label": "Situs Address", "searchable": true },
+            { "name": "PostOffice", "label": "Situs City (post office)", "searchable": false },
+            { "name": "ZipCode", "label": "Situs ZIP", "searchable": false },
+            { "name": "MailingAddress", "label": "Owner Mailing Address", "searchable": false },
+            { "name": "MailPO_Zip", "label": "Owner Mailing City, State and ZIP", "searchable": false },
+            { "name": "UseCode", "label": "Use Code", "searchable": false },
+            { "name": "ZONING", "label": "Zoning", "searchable": false },
+            { "name": "GPDES", "label": "General Plan", "searchable": false },
+            { "name": "JURISDICTION", "label": "Jurisdiction", "searchable": false },
+            { "name": "LegalDescription", "label": "Legal Description", "searchable": false },
+            { "name": "AssessedAcreage", "label": "Assessed Acreage", "searchable": false },
+            { "name": "TotalLandValue", "label": "Assessed Land Value", "searchable": false },
+            { "name": "TotalImproveValue", "label": "Assessed Improvement Value", "searchable": false },
+            { "name": "NetRollValue", "label": "Net Roll Value", "searchable": false },
+            { "name": "RollYear", "label": "Roll Year", "searchable": false }
+          ],
+          "sampleQuery": "https://maps.nevadacountyca.gov/arcgis/rest/services/web_public/parcel_mail_situs_external/MapServer/0/query?where=UPPER%28ADDRESS%29+LIKE+%27%25BROAD+ST%25%27&outFields=APN,APN_FORMATTED,ADDRESS,PostOffice,ZipCode,UseCode,RollYear,AssessedAcreage&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=8f06e50a475c417bb4b39a47c4811cae",
+          "status": "live",
+          "lastVerified": "2026-11-01",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026", "basis": "tax-year", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "County of Nevada, Information and General Services, Geographic Information Systems (GIS) Division",
+        "url": "https://www.nevadacountyca.gov/FAQ.aspx?TID=39",
+        "email": "MapInquiry@nevadacountyca.gov"
+      },
+      "notes": "Nevada County, California (FIPS 06057; county seat Nevada City; Grass Valley, Truckee, Penn Valley) serves its parcels from the county's own ArcGIS Server (ArcGIS 11.4) at maps.nevadacountyca.gov. The record uses web_public/parcel_mail_situs_external MapServer layer 0: 68,134 rows on 2026-11-01 for 64,349 distinct APNs, because a parcel with more than one site or mailing address is drawn as overlapping polygons (the service description says so). The layer is attached to the Assessor's roll bi-monthly; RollYear is 2026. APN is 12-digit text (005040055000) and APN_FORMATTED the hyphenated 9-digit form (005-040-055); compare both as strings. ADDRESS is the situs street line (non-blank on 67,903 rows) with PostOffice and ZipCode; the owner mailing address is MailingAddress (non-blank on 67,060 rows) with MailPO_Zip. Also UseCode, ZONING, GPDES, JURISDICTION, LegalDescription, AssessedAcreage, the land, improvement, fixture and personal-property values, exemption and gross and net roll values, TaxAreaCode and REPORT_URL. No owner name: the service description reads 'Identical to internal version but owner name is hidden', and the county GIS FAQ says the GIS Division has been instructed not to distribute owner name to any entity, citing Gov. Code 7928.205 as amended by AB 1785; the same FAQ says owner mailing address is available in the data download and the My Neighborhood export. Mailing address served: UrbanKit asked the county on 2026-11-01 whether it may show the owner mailing address without names, and on 2026-11-02 the county's GIS Division confirmed that we may use the publicly available data from its Open Data Portal as described, as long as we abide by the CC BY 4.0 license; the registered layer's mailing columns (MailingAddress, MailPO_Zip) are served, and the county asked us to show its disclaimer (it is in the credit line). maxRecordCount 2000 with pagination, Web Mercator (wkid 102100), CORS reflects the caller's Origin. License: the county publishes the same parcel attributes as open data under Creative Commons Attribution 4.0 (ArcGIS items 8f06e50a475c417bb4b39a47c4811cae 'Parcel Information' and 11bd68e8d5b648a3bb1ce983924c640c 'Parcel Situs Address', both 'public_authoritative', credit 'Nevada County GIS'); the county website's general copyright notice says its web material is for noncommercial use, but the data items carry the specific CC BY 4.0 license. Open-data fallbacks on the same server: Open_Data_Layers_Nevada_County FeatureServer 100 (situs, CC BY 4.0) and Open_Data_Layers_Nevada_County_1 FeatureServer 200 (64,402 parcels, values, districts, mailing address, LastParcelUpdate max 2026-10-09, CC BY 4.0, no situs). Verified live 2026-11-01: UPPER(ADDRESS) LIKE '%BROAD ST%' returned rows (first 005-040-055, EAST BROAD STREET, Nevada City), a point at Nevada City (39.26162, -121.01606) returned APN 005-410-045 on Sacramento Street, and a point at the county's internal point returned one unincorporated parcel. Contact: MapInquiry@nevadacountyca.gov, (530) 265-1608; ownership questions go to assessor@nevadacountyca.gov. Credit: Nevada County GIS. Licensed under Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). Parcel boundaries do not represent legal boundaries. Every reasonable effort has been made to assure the accuracy of the maps and data provided; nevertheless, some information may not be accurate. The County of Nevada assumes no responsibility arising from use of this information. THE MAPS AND ASSOCIATED DATA ARE PROVIDED WITHOUT WARRANTY OF ANY KIND, either expressed or implied, including but not limited to, the implied warranties of merchantability and fitness for a particular purpose. Before making decisions using the information provided on this map, contact the Nevada County Public Counter staff to confirm the validity of the data provided.",
+      "credit": "Nevada County GIS. Licensed under Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). Parcel boundaries do not represent legal boundaries. Every reasonable effort has been made to assure the accuracy of the maps and data provided; nevertheless, some information may not be accurate. The County of Nevada assumes no responsibility arising from use of this information. THE MAPS AND ASSOCIATED DATA ARE PROVIDED WITHOUT WARRANTY OF ANY KIND, either expressed or implied, including but not limited to, the implied warranties of merchantability and fitness for a particular purpose. Before making decisions using the information provided on this map, contact the Nevada County Public Counter staff to confirm the validity of the data provided.",
+      "addedAt": "2026-11-01"
+    },
+    {
+      "id": "ca-napa",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Napa",
+      "countySlug": "napa-county",
+      "countyFips": "06055",
+      "ownerFieldNote": {
+        "body": "Napa County's public parcel layer has no owner-name column and no owner mailing address, so Napa County lookups carry neither. The county's own description says the parcel number is the link to the county databases that hold owner name and value. Parcel number, site address, ZIP, zoning, land use and acreage are available, and the parcel number and site address are searchable. Ownership is available from the Napa County Assessor.",
+        "source": {
+          "label": "Napa County Public Parcels (county open data)",
+          "url": "https://gisdata.napacounty.gov/datasets/napa-county-public-parcels"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The registered layer has no owner-name or owner-address column; the county's own Hosted/Napa_County_Parcels service on gis.napacounty.gov requires a token.",
+            "sourceUrl": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Napa_County_Public_Parcels/FeatureServer/1"
+          },
+          "lawfulAlternativeUrl": "https://gisdata.napacounty.gov/"
+        }
+      },
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Napa_County_Public_Parcels/FeatureServer/1",
+          "serviceType": "FeatureServer",
+          "layerIndex": 1,
+          "layerName": "Napa County Public Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ASMT",
+              "label": "Assessor Parcel Number (APN, 12 digits)",
+              "searchable": true
+            },
+            {
+              "name": "ASMTWithDash",
+              "label": "APN (hyphenated)",
+              "searchable": true
+            },
+            {
+              "name": "StreetAddr",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "Zip",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "Community",
+              "label": "Community",
+              "searchable": false
+            },
+            {
+              "name": "Jurisdiction",
+              "label": "Jurisdiction",
+              "searchable": false
+            },
+            {
+              "name": "Zoning",
+              "label": "Zoning",
+              "searchable": false
+            },
+            {
+              "name": "LandUseDescription",
+              "label": "Land Use",
+              "searchable": false
+            },
+            {
+              "name": "Acres",
+              "label": "Acres",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://services1.arcgis.com/Ko5rxt00spOfjMqj/arcgis/rest/services/Napa_County_Public_Parcels/FeatureServer/1/query?where=UPPER(StreetAddr)+LIKE+UPPER('%25BEARD%25')&outFields=ASMT,ASMTWithDash,StreetAddr,Zip&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://opendatacommons.org/licenses/pddl/1-0/",
+          "status": "live",
+          "lastVerified": "2026-11-10",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-10", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Napa County GIS (Napa County Open Data Portal)",
+        "url": "https://gisdata.napacounty.gov/",
+        "email": null
+      },
+      "notes": "Napa County, California (county seat Napa; FIPS 06055). Served by the county's open-data feature service Napa_County_Public_Parcels on ArcGIS Online (item eef5363332e04774a6f52dfd40a04062, account Napa_County_GIS, flagged public_authoritative), layer 1; there is no layer 0. Read 2026-11-10: 51,295 parcels; ASMT on every row, StreetAddr non-blank on 44,589; UPPER(StreetAddr) LIKE '%BEARD%' returns 46, the sample query's predicate. ASMT is the 12-digit APN as text (001352015000) and ASMTWithDash the hyphenated form. maxRecordCount 2000 with pagination, capabilities Query and Extract, native WKID 2226 (California zone 2, feet), CORS open (Access-Control-Allow-Origin *); the layer was edited on 2026-11-10. No owner: the layer has no owner name and no owner mailing address; the county's token-only Hosted/Napa_County_Parcels service on gis.napacounty.gov is not used. Exemption columns, not listed: HomeOwnersExemption and OtherExemptions. License: the item's license reads 'The Napa County Public Parcels layer is open and made available under the Public Domain Dedication and License version v1.0'; the item credits Napa County Public Works Surveying Services, the Assessor's Mapping Section and Information Technology Services and GIS. The county warns that parcel boundary accuracy 'can vary significantly, with errors ranging from a few feet to several hundred feet'.",
+      "addedAt": "2026-11-10"
+    },
+    {
+      "id": "ca-placer",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Placer",
+      "countySlug": "placer-county",
+      "countyFips": "06061",
+      "ownerFieldNote": {
+        "body": "Placer County's public parcel layer has no owner-name column and no owner mailing address, so Placer County lookups carry neither. The Placer County Assessor's Office sells owner names and mailing addresses, as of 2026-11-10, through its Request For Data form (PCA-503), with payment in advance. Parcel number, site address, ZIP, jurisdiction and assessed land and structure value are available, and the parcel number and site address are searchable.",
+        "source": {
+          "label": "Placer County GIS and Online Maps",
+          "url": "https://www.placer.ca.gov/2842/GIS-and-Online-Maps"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The registered layer has no owner-name or owner-address column. The county's GIS page sends requests that include parcel owner information to the Assessor's Office.",
+            "sourceUrl": "https://services6.arcgis.com/PArfeTGcwA9RGNzN/ArcGIS/rest/services/Public_Parcels/FeatureServer/0"
+          },
+          "lawfulAlternativeUrl": "https://www.placer.ca.gov/Faq.aspx?QID=461"
+        }
+      },
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services6.arcgis.com/PArfeTGcwA9RGNzN/ArcGIS/rest/services/Public_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Public_Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "Apn",
+              "label": "Assessor Parcel Number (APN)",
+              "searchable": true
+            },
+            {
+              "name": "Asmt",
+              "label": "Assessment Number",
+              "searchable": true
+            },
+            {
+              "name": "SitusAddressFull",
+              "label": "Site Address",
+              "searchable": true
+            },
+            {
+              "name": "SitusZip",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "Community",
+              "label": "Community",
+              "searchable": false
+            },
+            {
+              "name": "Jurisdiction",
+              "label": "Jurisdiction",
+              "searchable": false
+            },
+            {
+              "name": "Acres",
+              "label": "Acres",
+              "searchable": false
+            },
+            {
+              "name": "LandValue",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "Structure",
+              "label": "Structure Value",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://services6.arcgis.com/PArfeTGcwA9RGNzN/ArcGIS/rest/services/Public_Parcels/FeatureServer/0/query?where=UPPER(SitusAddressFull)+LIKE+UPPER('%25FINLEY%25')&outFields=Apn,SitusAddressFull,Jurisdiction,LandValue&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://gis-placercounty.opendata.arcgis.com/",
+          "status": "live",
+          "lastVerified": "2026-11-10",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-23", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Placer County Community Development Resource Agency GIS Division; owner data: Placer County Assessor's Office",
+        "url": "https://www.placer.ca.gov/2842/GIS-and-Online-Maps",
+        "email": null
+      },
+      "notes": "Placer County, California (county seat Auburn; FIPS 06061). Served by the Public_Parcels FeatureServer layer 0 on ArcGIS Online (item e7f94185f452428aad6136fa34a4fcaf, account PCGISAdmin), listed on the county's Land Development Open Data Portal. Read 2026-11-10: 199,347 rows, more than one row per parcel (the layer carries ParcelLevel and ParentID columns, and 188,210 rows have no ParcelLevel); Apn on every row and SitusAddressFull non-blank on 189,806, written as a full line ('123 EXAMPLE ST AUBURN CA 95603'); UPPER(SitusAddressFull) LIKE '%FINLEY%' returns 47, the sample query's predicate. maxRecordCount 2000 with pagination, capabilities Query and Extract, native WKID 2226 (California zone 2, feet), CORS open (Access-Control-Allow-Origin *); the layer was edited on 2026-11-10. No owner: there is no owner name and no owner mailing address. Owner data is sold, as of 2026-11-10, by the Placer County Assessor's Office through its Request For Data form (PCA-503), whose Name/Address option is the current owner's name and mailing address, with payment before release. The county's FAQ says its free parcel download carries owner address fields, but the live layer has none. Terms: the item has no license, description or credit; sibling items on the same portal carry the county's no-warranty, planning-purposes-only disclaimer.",
+      "addedAt": "2026-11-10"
+    },
+    {
+      "id": "ca-tuolumne",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Tuolumne",
+      "countySlug": "tuolumne-county",
+      "countyFips": "06109",
+      "ownerFieldNote": {
+        "body": "Tuolumne County's public parcel layer carries the assessor parcel number and site address but no owner name and no owner mailing address, so Tuolumne County lookups carry neither. Parcel number, site address, zoning and land use are available, and the parcel number, site address and zoning are searchable. Ownership is held by the County Assessor.",
+        "source": {
+          "label": "Tuolumne County parcels with situs information (county GIS)",
+          "url": "https://www.arcgis.com/home/item.html?id=8870cd340c94487494f62257782b9a3c"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The registered layer, the county's cadastral parcels joined to the Assessor's situs information, has no owner-name or owner-address column.",
+            "sourceUrl": "https://services3.arcgis.com/afQpMaliVrwHS7Ud/arcgis/rest/services/Parcels_WithSiteAddress/FeatureServer/2"
+          },
+          "lawfulAlternativeUrl": "https://www.arcgis.com/home/item.html?id=8870cd340c94487494f62257782b9a3c"
+        }
+      },
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services3.arcgis.com/afQpMaliVrwHS7Ud/arcgis/rest/services/Parcels_WithSiteAddress/FeatureServer/2",
+          "serviceType": "FeatureServer",
+          "layerIndex": 2,
+          "layerName": "Parcels_WithSiteAddress",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "APN_Formatted",
+              "label": "APN (hyphenated)",
+              "searchable": true
+            },
+            {
+              "name": "Asmt",
+              "label": "Assessment Number (APN, 12 digits)",
+              "searchable": true
+            },
+            {
+              "name": "SitusConcat",
+              "label": "Site Address",
+              "searchable": true
+            },
+            {
+              "name": "SitusStreetZip",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "ZONING",
+              "label": "Zoning",
+              "searchable": true
+            },
+            {
+              "name": "LandUse1",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "TRA",
+              "label": "Tax Rate Area",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://services3.arcgis.com/afQpMaliVrwHS7Ud/arcgis/rest/services/Parcels_WithSiteAddress/FeatureServer/2/query?where=UPPER(SitusConcat)+LIKE+UPPER('%25MAIN%25')&outFields=APN_Formatted,Asmt,SitusConcat,SitusStreetZip&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "http://opendatacommons.org/licenses/odbl/1.0/",
+          "status": "live",
+          "lastVerified": "2026-11-10",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-22", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Tuolumne County GIS",
+        "url": "https://www.arcgis.com/home/item.html?id=8870cd340c94487494f62257782b9a3c",
+        "email": null
+      },
+      "notes": "Tuolumne County, California (county seat Sonora; FIPS 06109). Served by the Parcels_WithSiteAddress FeatureServer on ArcGIS Online (services3.arcgis.com, item 8870cd340c94487494f62257782b9a3c, accessInformation 'Tuolumne County GIS', flagged public_authoritative), whose only layer is 2: the county's cadastral parcels joined to the Assessor's situs information, source table TUOLUMNE.CDD.Parcels_Secured_Asmts_Formatted, service description 'Updated 10/20/2025'; the layer data was last edited 2026-05-22. Read 2026-11-10: 48,413 rows; APN_Formatted on 46,257; SitusConcat is non-null on 46,257 but non-blank on only 33,294, so about a third of parcels have no site address; UPPER(SitusConcat) LIKE '%MAIN%' returns 201, the sample query's predicate. maxRecordCount 2000 with pagination, capabilities Query, Extract and Sync, native WKID 2227 (California zone 3, feet), CORS open (Access-Control-Allow-Origin *). No owner: there is no owner name and no owner mailing address. License: Open Database License 1.0 (item license), with individual contents under the Database Contents License 1.0. ODbL requires attribution (see the credit), and its share-alike clause applies to a publicly used adapted database, so UrbanKit Studio queries this layer live and does not keep a copy of it. The county's other parcel items (OpenGovData layer 4, CadastralParcels_view) carry only APN, zoning and ordinance columns, and separate items such as the services5 'Parcels' layer carry a restrictive license ('Only those parties which have been given or sold official copies of this data set by the County of Tuolumne are authorized to use it') and are not used. Credit: Tuolumne County GIS. Contains information from Parcels_WithSiteAddress (TUOLUMNE.CDD.Parcels_Secured_Asmts_Formatted), which is made available under the Open Database License (ODbL) 1.0, http://opendatacommons.org/licenses/odbl/1.0/.",
+      "credit": "Tuolumne County GIS. Contains information from Parcels_WithSiteAddress (TUOLUMNE.CDD.Parcels_Secured_Asmts_Formatted), which is made available under the Open Database License (ODbL) 1.0, http://opendatacommons.org/licenses/odbl/1.0/.",
+      "addedAt": "2026-11-10"
+    },
+    {
+      "id": "ca-yolo",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Yolo",
+      "countySlug": "yolo-county",
+      "countyFips": "06113",
+      "ownerFieldNote": {
+        "body": "Yolo County's public parcel layer has no owner-name column and no owner mailing address, so Yolo County lookups carry neither. The Yolo County Assessor gives the current owner and the owner's mailing address by phone, three parcels per call. Assessment number, fee parcel number, site address, city, ZIP, jurisdiction, land use, acreage and assessed land and structure values are available, and the assessment number, fee parcel number and site address are searchable.",
+        "source": {
+          "label": "Yolo County Assessor: What's Available",
+          "url": "https://ace.yolocounty.gov/191/Whats-Available"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The registered layer has no owner-name or owner-address column, and neither has the county's ArcGIS Online copy of it.",
+            "sourceUrl": "https://gis.yolocounty.gov/ext/rest/services/Public/Parcels_Public/FeatureServer/0"
+          },
+          "lawfulAlternativeUrl": "https://ace.yolocounty.gov/191/Whats-Available"
+        }
+      },
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.yolocounty.gov/ext/rest/services/Public/Parcels_Public/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "MPTS_ASMT_NUMBER",
+              "label": "Parcel Assessment Number (12 digits)",
+              "searchable": true
+            },
+            {
+              "name": "Name",
+              "label": "Fee Parcel Number (APN, 9 characters)",
+              "searchable": true
+            },
+            {
+              "name": "Situs_Address",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "CITY",
+              "label": "City",
+              "searchable": false
+            },
+            {
+              "name": "ZIP",
+              "label": "ZIP Code",
+              "searchable": false
+            },
+            {
+              "name": "Jurisdiction",
+              "label": "Jurisdiction (City, County or State)",
+              "searchable": false
+            },
+            {
+              "name": "LU_Descr",
+              "label": "Land Use",
+              "searchable": false
+            },
+            {
+              "name": "GIS_Acres",
+              "label": "GIS Acres",
+              "searchable": false
+            },
+            {
+              "name": "Roll_Land",
+              "label": "Assessed Land Value",
+              "searchable": false
+            },
+            {
+              "name": "Roll_Structure",
+              "label": "Assessed Structure Value",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://gis.yolocounty.gov/ext/rest/services/Public/Parcels_Public/FeatureServer/0/query?where=UPPER(Situs_Address)+LIKE+UPPER('%25MAIN%25')&outFields=Name,MPTS_ASMT_NUMBER,Situs_Address,CITY&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=867d6a5e7a2c44c7a4f6e996b2d89561",
+          "status": "live",
+          "lastVerified": "2026-11-22",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-09-06", "basis": "newest-change", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Yolo County GIS (Innovation and Technology Services); owner data: Yolo County Assessor",
+        "url": "https://www.yolocounty.gov/government/general-government-departments/innovation-and-technology-services/geographical-information-system",
+        "email": null
+      },
+      "notes": "Yolo County, California (county seat Woodland; FIPS 06113). Served by the county's own ArcGIS Enterprise server, Public/Parcels_Public FeatureServer layer 0 ('Parcels') on gis.yolocounty.gov (portal item 8b6b4696d29b4a84aef0cea3d8a886d3, public). Read 2026-11-22: 66,145 parcels covering Woodland, Davis, West Sacramento, Winters and the unincorporated county (Jurisdiction City on 55,325 rows, County on 10,422, State on 159, blank on 239). The parcel id is MPTS_ASMT_NUMBER, the 12-digit assessment number (as 058360054000), on every row; Name, beside it, is the fee parcel number in 9 characters (the same digits without the trailing 000) and is on every row too. Each has 65,990 distinct values, so a parcel id can return more than one polygon. Roll_Asmt repeats the assessment number but is blank on 332 rows, so it is not listed. Situs_Address is non-blank on 62,851 rows. UPPER(Situs_Address) LIKE '%MAIN%' returns 578, the sample query's predicate. maxRecordCount 2000 with pagination (two resultOffset pages of 2,000, no overlap), capabilities Query and Extract, native WKID 2226 (NAD83 California zone 2, US feet), CORS is open. The server echoes the Origin (Access-Control-Allow-Origin https://urbankitstudio.com, credentials allowed). In an 8-parcel test, a 30 m point buffer (units esriSRUnit_Meter) returned the same polygon count as a true 30 m circle at all 8 centroids and matched a 98.4 m circle at none, so the server read the buffer unit correctly in that test. The layer has no owner name and no owner mailing address. The Yolo County Assessor gives the current owner and the owner's mailing address by phone, three parcels per call, and sells property characteristics for a fee. The county also publishes Yolo County Tax Parcels Open Data on ArcGIS Online (item 867d6a5e7a2c44c7a4f6e996b2d89561, the same columns, 66,143 rows, described as Q2 2025). That copy is missing 18 of the 300 most recently revised parcels on the county server, so the county server is the one registered. The portal item has no license text. The ArcGIS Online copy's license field holds the county's disclaimer. It says the maps and information \"are maintained by the County of Yolo for the County's internal use, and are provided to the public as a courtesy\", disclaims any warranty, and says the County is not responsible for any third party use, manipulation or adaptation. The disclaimer states no commercial use, resale or attribution term, so the license is recorded as unknown and the layer is not called open data. That copy credits the Yolo County GIS Cooperative.",
+      "addedAt": "2026-11-22"
+    },
+    {
+      "id": "ca-monterey",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Monterey",
+      "countySlug": "monterey-county",
+      "countyFips": "06053",
+      "ownerFieldNote": {
+        "body": "Monterey County's public parcel layer has no owner-name column and no owner mailing address, so Monterey County lookups carry neither. The county's owner layer in its ArcGIS organisation is shared by agreement and needs a sign-in. The site address is in a separate county table these lookups do not read, so they carry no site address either. Parcel number, land use, zoning, jurisdiction, legal description, acreage and assessed land and improvement values are available, and the parcel number is searchable. Ownership by parcel number is held by the Monterey County Assessor.",
+        "source": {
+          "label": "Monterey County Assessor, property inquiry",
+          "url": "https://www.countyofmonterey.gov/government/departments-a-h/assessor/assessor/real-property/on-line-parcel-info"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The registered layer (Land_Records/Parcels, 98 fields) has no owner-name or owner-address column, and neither have its sibling services PARCEL_ASSESSMENT, PARCEL_SITUS_ADDRESS and PARCEL_PHYS_CHARS. The county's 'Monterey County Parcel Ownership (MOU Share)' service in its ArcGIS Online organisation answers 'Token Required'.",
+            "sourceUrl": "https://maps.co.monterey.ca.us/server/rest/services/Land_Records/Parcels/FeatureServer/0"
+          },
+          "lawfulAlternativeUrl": "https://www.countyofmonterey.gov/government/departments-a-h/assessor/assessor/real-property/on-line-parcel-info"
+        },
+        "owner_mailing_address": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "No public Monterey County parcel layer or table carries an owner mailing address.",
+            "sourceUrl": "https://maps.co.monterey.ca.us/server/rest/services/Land_Records/Parcels/FeatureServer/0"
+          }
+        }
+      },
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.co.monterey.ca.us/server/rest/services/Land_Records/Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "APN", "label": "Assessor Parcel Number (APN, 12 digits, text)", "searchable": true },
+            { "name": "APN_FORMAT", "label": "APN (hyphenated)", "searchable": true },
+            { "name": "Land_Use", "label": "Land Use", "searchable": false },
+            { "name": "Land_Use_Code", "label": "Land Use Code", "searchable": false },
+            { "name": "Zoning", "label": "Zoning", "searchable": false },
+            { "name": "Jurisdiction", "label": "Jurisdiction", "searchable": false },
+            { "name": "City", "label": "City", "searchable": false },
+            { "name": "Legal_Description", "label": "Legal Description", "searchable": false },
+            { "name": "GIS_ACRES", "label": "Acres (GIS)", "searchable": false },
+            { "name": "Land_Value", "label": "Assessed Land Value", "searchable": false },
+            { "name": "Improved_Value", "label": "Assessed Improvement Value", "searchable": false },
+            { "name": "Tax_Rate_Area", "label": "Tax Rate Area", "searchable": false },
+            { "name": "Data_Status", "label": "Parcel Status (A active, I inactive)", "searchable": false },
+            { "name": "Last_Modified", "label": "Last Modified", "searchable": false }
+          ],
+          "sampleQuery": "https://maps.co.monterey.ca.us/server/rest/services/Land_Records/Parcels/FeatureServer/0/query?where=(Data_Status+%3D+'A')+AND+APN%3D'002171021000'&outFields=APN,APN_FORMAT,Land_Use,Zoning,Land_Value,Improved_Value,Last_Modified&returnGeometry=false&f=json",
+          "license": "public",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=0ef66fe5da774df5bfe1f0cd7d59c90f",
+          "status": "live",
+          "lastVerified": "2026-11-28",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-17", "basis": "newest-sale", "checked": "2026-12-26" },
+          "scopeWhere": "Data_Status = 'A'"
+        }
+      ],
+      "contact": {
+        "department": "County of Monterey, Information Technology, GIS",
+        "url": "https://gis-montereyco.opendata.arcgis.com/",
+        "email": "GISAdmin@countyofmonterey.gov"
+      },
+      "credit": "County of Monterey GIS. This GIS data is provided \"AS IS.\" Since the GIS data is dynamic, it will by its nature be inconsistent with the official COUNTY assessment roll file, surveys, maps and/or other documents produced by the County Office of the Assessor, the County Surveyor, and/or other relevant County Offices. Any use of COUNTY's GIS data is done exclusively at the risk of the party making such use.",
+      "notes": "Monterey County, California (FIPS 06053; county seat Salinas; Monterey, Seaside, Marina, Carmel-by-the-Sea, Pacific Grove, King City, Big Sur) serves its parcels from the county's own ArcGIS Server 11.5 at maps.co.monterey.ca.us. The record uses Land_Records/Parcels FeatureServer layer 0 (item 0ef66fe5da774df5bfe1f0cd7d59c90f, owner GISAdmin_MontereyCo): 124,400 rows on 2026-11-28, of which Data_Status is A on 123,417, I on 546 and null on 437; the record is scoped to the active parcels with Data_Status = 'A', so every lookup searches those 123,417. The item says it 'maintains a direct link to the County's federated Geodatabase', and max(Last_Modified) read 2026-11-27. APN is 12-digit text (002171021000) and APN_FORMAT the hyphenated form (002-171-021-000); compare as strings. The layer carries land use, zoning and zoning notes, jurisdiction and city, legal description, GIS acres, land and improved value, tax rate area, recording document numbers and dates, and about seventy Parcel Report overlays (coastal zone, flood zone, fire hazard, Williamson Act and others). NO SITUS ADDRESS on the polygon layer: the situs is the separate table Land_Records/PARCEL_SITUS_ADDRESS/FeatureServer/1 (144,164 rows, several per APN, fields APN, SEQ, SITUS1, SITUS2, SITUS_CITY, SITUS_ZIP; refreshed 06:00 every weekday from the Assessor's MegaByte system), keyed by APN; UPPER(SITUS1) LIKE '%MAIN%' returned 1,624 rows there. This record does not join that table, so Monterey lookups carry no site address and offer no address search; search by APN. NO OWNER NAME: no public layer or table has one; the county organisation's 'Parcel Ownership (MOU Share)' service answers Token Required. maxRecordCount 2000 with pagination; CORS reflects the caller's Origin. Terms: the item licence is the county's GIS disclaimer ('provided AS IS', 'Any use of COUNTY's GIS data is done exclusively at the risk of the party making such use'), with no commercial, resale or redistribution term; the same text is the Open Data site's licence. Verified live 2026-11-28: count, APN='002171021000' returned exactly 1 row, a point at that parcel's centre (36.67984, -121.65474) returned the same APN, and the situs table returned 2 rows for it (Salinas 93901). An ArcGIS Online copy of the same layer exists (services2.arcgis.com/nOGTdfb4kF4dZljH/.../Parcels/FeatureServer/0, item 187377b392e742208dc7dfeebc6bdc42, accessInformation 'County of Monterey Assessor's Office', 89 fields, also no situs and no owner). Credit: County of Monterey GIS. This GIS data is provided \"AS IS.\" Since the GIS data is dynamic, it will by its nature be inconsistent with the official COUNTY assessment roll file, surveys, maps and/or other documents produced by the County Office of the Assessor, the County Surveyor, and/or other relevant County Offices. Any use of COUNTY's GIS data is done exclusively at the risk of the party making such use.",
+      "addedAt": "2026-11-28"
+    },
+    {
+      "id": "ca-san-benito",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "San Benito",
+      "countySlug": "san-benito-county",
+      "countyFips": "06069",
+      "ownerFieldNote": {
+        "body": "San Benito County's open data parcel layer has no owner-name column and no owner mailing address, so San Benito County lookups carry neither for now. Parcel number, site address, use code, zoning, general plan, jurisdiction and acreage are available, and the parcel number and site address are searchable. Ownership by parcel number is held by the San Benito County Assessor.",
+        "source": {
+          "label": "San Benito County Open Data Portal",
+          "url": "https://opendata2-COSB.opendata.arcgis.com"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The county's authoritative open data layer 'Parcels Open Data' (Open_Data_Parcels, 32 fields) has no owner-name or owner-address column.",
+            "sourceUrl": "https://services2.arcgis.com/NjMFCzThTMQy3AJa/arcgis/rest/services/Open_Data_Parcels/FeatureServer/0"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The county's authoritative open data parcel layer carries no owner mailing address.",
+            "sourceUrl": "https://services2.arcgis.com/NjMFCzThTMQy3AJa/arcgis/rest/services/Open_Data_Parcels/FeatureServer/0"
+          }
+        }
+      },
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services2.arcgis.com/NjMFCzThTMQy3AJa/arcgis/rest/services/Open_Data_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels Open Data",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "APN", "label": "Assessor Parcel Number (APN, 10 digits, text)", "searchable": true },
+            { "name": "AltAPN", "label": "Alternate APN", "searchable": false },
+            { "name": "Situs1", "label": "Situs Address", "searchable": true },
+            { "name": "Situs2", "label": "Situs City, State and ZIP", "searchable": false },
+            { "name": "UseCode", "label": "Use Code", "searchable": false },
+            { "name": "Taxability", "label": "Taxability", "searchable": false },
+            { "name": "TRA", "label": "Tax Rate Area", "searchable": false },
+            { "name": "CountyZone", "label": "Zoning", "searchable": false },
+            { "name": "CountyGP", "label": "General Plan", "searchable": false },
+            { "name": "Jurisdicti", "label": "Jurisdiction", "searchable": false },
+            { "name": "Acres", "label": "Acres", "searchable": false },
+            { "name": "LandSize", "label": "Land Size", "searchable": false },
+            { "name": "FloodZone", "label": "Flood Zone", "searchable": false },
+            { "name": "FaultZone", "label": "Fault Zone", "searchable": false },
+            { "name": "FireHaz", "label": "Fire Hazard", "searchable": false }
+          ],
+          "sampleQuery": "https://services2.arcgis.com/NjMFCzThTMQy3AJa/arcgis/rest/services/Open_Data_Parcels/FeatureServer/0/query?where=UPPER(Situs1)+LIKE+%27%25SAN+BENITO%25%27&outFields=APN,Situs1,Situs2,UseCode,CountyZone,Acres&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "public",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=7a13c04b751c49df9d5fc86475ed3e55",
+          "status": "live",
+          "lastVerified": "2026-11-28",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-22", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "County of San Benito, Geographic Information Systems (GIS)",
+        "url": "https://opendata2-COSB.opendata.arcgis.com",
+        "email": "GIS@sanbenitocountyca.gov"
+      },
+      "credit": "County of San Benito GIS. Although every reasonable effort has been made to assure the accuracy of this data, the County of San Benito makes no warranty, representation or guaranty as to the content, sequence, accuracy, timeliness or completeness of any of the data provided herein.",
+      "notes": "San Benito County, California (FIPS 06069; county seat Hollister; San Juan Bautista, Tres Pinos, Aromas) publishes its parcels on ArcGIS Online (org NjMFCzThTMQy3AJa). The record uses Open_Data_Parcels FeatureServer layer 0, the county's 'Parcels Open Data' item 7a13c04b751c49df9d5fc86475ed3e55 (contentStatus public_authoritative, the only parcel dataset in the San Benito County Open Data Portal's DCAT feed): 26,163 rows on 2026-11-28, last edit 2026-11-19. APN is 10-digit text (0561300150); AltAPN, BKPG and AsseMap carry alternates. Situs1 is the street line (non-blank on 25,139 rows) and Situs2 the city, state and ZIP; UseCode, Taxability, TRA, county and city zoning and general plan (CountyZone, CountyGP, COSBZo, COSBGP, HolZo, HolGP, SJBGP), jurisdiction, flood, fault and fire hazard, acres. maxRecordCount 1000 with pagination; CORS answers '*'. NO OWNER NAME on this layer. A second public layer in the same organisation, ParcelsTyler2 FeatureServer layer 2 ('San Benito County Parcels', item 01b642f62e424ee0b8167aa27ae69955, access public, not marked authoritative, not in the DCAT feed), carries Owner (26,071 of 26,163 non-blank), Assessee, MailAddres and MailAddr_1 (25,563 non-blank) and TaxYear 2026, and the county's public web map 'San Benito County, CA Parcel Lookup' (fd0a7528bbeb4867abd3801a4790a44e) shows Owner, Assessee and the mailing address in its popup; it is not used. On 2026-11-30 the county's GIS Manager answered our request: 'It would be best to use the Open Data Parcel layer. We will be changing the permissions for the San Benito County Parcel layer soon.' So the record stays on the Open Data Parcels layer, which has no owner name or mailing address. Terms: both items' licence is the county's warranty disclaimer plus an indemnity ('In using the digital map layers and tabular data, the user further agrees to indemnify, defend, and hold harmless the County of San Benito ...'); no commercial, resale or redistribution term. Verified live 2026-11-28: count, UPPER(Situs1) LIKE '%SAN BENITO%' returned 319 rows, APN='0561300150' returned exactly 1 row (Hollister CA 95023), and a 30 m point buffer at Hollister City Hall (36.8519, -121.4020) returned parcels. Credit: County of San Benito GIS. Although every reasonable effort has been made to assure the accuracy of this data, the County of San Benito makes no warranty, representation or guaranty as to the content, sequence, accuracy, timeliness or completeness of any of the data provided herein.",
+      "addedAt": "2026-11-28"
+    },
+    {
+      "id": "ca-santa-cruz",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Santa Cruz",
+      "countySlug": "santa-cruz-county",
+      "countyFips": "06087",
+      "ownerFieldNote": {
+        "body": "Santa Cruz County does not post owner names online. The county's GIS viewer help says state law prohibits the County from posting owner names on the web, and its public parcel layer has no owner-name or mailing-address column, so Santa Cruz County lookups carry neither. Parcel number, site address, use code, zoning, general plan and acreage are available, and the parcel number and site address are searchable. The Assessor's Office sells an ownership and mailing list by request form.",
+        "source": {
+          "label": "Santa Cruz County Assessor, Bulk Data Purchases",
+          "url": "https://assessor.santacruzcountyca.gov/About/BulkDataPurchases.aspx"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The registered Assessor_Parcels layer (95 fields) has no owner-name or owner-address column. The county's GISWEB help says owner search is for internal users only: \"State law prohibits the County from posting owner names on the web.\" The only public county layer with an owner column, Real Property Parcels (596 rows), is the county's own property inventory, not the parcel roll.",
+            "sourceUrl": "https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Assessor_Parcels/FeatureServer/10"
+          },
+          "lawfulAlternativeUrl": "https://assessor.santacruzcountyca.gov/About/BulkDataPurchases.aspx"
+        },
+        "owner_mailing_address": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The registered layer has no owner mailing-address column; SITEADD2 is the situs city, state and ZIP.",
+            "sourceUrl": "https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Assessor_Parcels/FeatureServer/10"
+          }
+        }
+      },
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Assessor_Parcels/FeatureServer/10",
+          "serviceType": "FeatureServer",
+          "layerIndex": 10,
+          "layerName": "Assessor_Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "APN", "label": "Assessor Parcel Number (APN, hyphenated, text)", "searchable": true },
+            { "name": "APNNODASH", "label": "APN (no dashes)", "searchable": true },
+            { "name": "SITEADD", "label": "Situs Address", "searchable": true },
+            { "name": "SITEADD2", "label": "Situs City, State and ZIP", "searchable": false },
+            { "name": "USECDDESC", "label": "Use Code and Description", "searchable": false },
+            { "name": "ZONING", "label": "Zoning", "searchable": false },
+            { "name": "GPLANDUSE", "label": "General Plan Land Use", "searchable": false },
+            { "name": "CITYLIMITS", "label": "City Limits", "searchable": false },
+            { "name": "COASTALZN", "label": "Coastal Zone", "searchable": false },
+            { "name": "FLDZONE", "label": "Flood Zone", "searchable": false },
+            { "name": "FIREDIST", "label": "Fire District", "searchable": false },
+            { "name": "ACRES", "label": "Acres", "searchable": false },
+            { "name": "SQUAREFT", "label": "Square Feet", "searchable": false }
+          ],
+          "sampleQuery": "https://services1.arcgis.com/jJfZghspGKh8J9Jm/arcgis/rest/services/Assessor_Parcels/FeatureServer/10/query?where=UPPER(SITEADD)+LIKE+%27%25MAIN%25%27&outFields=APN,SITEADD,SITEADD2,USECDDESC,ZONING,ACRES&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "public",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=bc2db3b0ba8b441b84e38f54e6d441b2",
+          "status": "live",
+          "lastVerified": "2026-11-28",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-11-18", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "County of Santa Cruz, Assessor's Office (parcel data) and Information Services Department GIS",
+        "url": "https://assessor.santacruzcountyca.gov/About/BulkDataPurchases.aspx",
+        "email": "asrwebmail@santacruzcountyca.gov"
+      },
+      "credit": "County of Santa Cruz, Assessor's Office, Information Services Department.",
+      "notes": "Santa Cruz County, California (FIPS 06087; county seat Santa Cruz; Watsonville, Capitola, Scotts Valley, Aptos, Soquel) publishes its Assessor parcels on ArcGIS Online (org jJfZghspGKh8J9Jm). The record uses Assessor_Parcels FeatureServer layer 10 (item bc2db3b0ba8b441b84e38f54e6d441b2, owner SantaCruzCountyGIS, copyright 'County of Santa Cruz, Assessor's Office, Information Services Department'): 97,183 rows on 2026-11-28, last edit 2026-11-18; the service description says 'Last updated 10/15/2026' and the item says updates are published approximately quarterly. The layer index is 10, not 0. APN is hyphenated text (030-221-51) and APNNODASH the 8-digit form (03022151). SITEADD is the situs street line (non-blank on 82,199 rows) and SITEADD2 the city, state and ZIP; USECDDESC the use code with its description; ZONING, GPLANDUSE, CITYLIMITS, coastal, flood, fire, water and sanitation districts and about eighty planning overlays; ACRES and SQUAREFT. NO OWNER NAME: the county's GISWEB help says 'State law prohibits the County from posting owner names on the web', and no public parcel layer has an owner column; the Real Property Parcels service in the same organisation (596 rows, OWNNAME, 554 of them the County) is the county's own property inventory and is not used. The Assessor sells the secured roll and an ownership and mailing list by Data File Purchase Request. maxRecordCount 2000 with pagination; CORS answers '*'. Terms: the item licence is a liability limit and indemnity ('In using the digital map layers and tabular data, the user further agrees to indemnify, defend, and hold harmless the County of Santa Cruz ...'), with no commercial, resale or redistribution term; the county website Terms of Use are website-scope. Verified live 2026-11-28: count, UPPER(SITEADD) LIKE '%MAIN%' returned 361 rows, APN='030-221-51' returned exactly 1 row (Soquel), and a point in downtown Santa Cruz (36.9741, -122.0263) returned APN 005-076-08. Credit: County of Santa Cruz, Assessor's Office, Information Services Department.",
+      "addedAt": "2026-11-28"
+    },
+    {
+      "id": "ca-marin",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Marin",
+      "countySlug": "marin-county",
+      "countyFips": "06041",
+      "ownerFieldNote": {
+        "body": "Marin County's public parcel layer carries the parcel number and the parcel boundary and nothing else: no owner name, no owner mailing address and no site address. A Marin County lookup returns the parcel number and its boundary only, and the parcel number is the one thing that can be searched. Ownership and address by parcel number are held by the Marin County Assessor.",
+        "source": {
+          "label": "Marin County GIS Open Data",
+          "url": "https://gisopendata.marincounty.gov"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The county's public Parcels layer has two attribute columns, Parcel and Prop_ID, besides its object id, global id and shape measures. Its field list has no owner-name column, and no other parcel layer in the county's open data organisation carries one.",
+            "sourceUrl": "https://www.arcgis.com/home/item.html?id=b32c89cae86148b6b48ab4720a9cccbc"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The county's public Parcels layer has no owner mailing-address column; its only attribute is the parcel number in two spellings.",
+            "sourceUrl": "https://www.arcgis.com/home/item.html?id=b32c89cae86148b6b48ab4720a9cccbc"
+          }
+        },
+        "situs_address": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The county's public Parcels layer has no site-address column, so a parcel cannot be found by street address here. The county publishes site addresses as a separate point layer, Situs Address Points, which this record does not join.",
+            "sourceUrl": "https://www.arcgis.com/home/item.html?id=b32c89cae86148b6b48ab4720a9cccbc"
+          }
+        }
+      },
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services6.arcgis.com/T8eS7sop5hLmgRRH/arcgis/rest/services/Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "Prop_ID", "label": "Parcel ID (Prop_ID, dashed, text)", "searchable": true },
+            { "name": "Parcel", "label": "Parcel Number (no dashes, text)", "searchable": true }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services6.arcgis.com/T8eS7sop5hLmgRRH/arcgis/rest/services/Parcels/FeatureServer/0/query?where=Prop_ID%20LIKE%20'024-%25'&outFields=Prop_ID,Parcel&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=b32c89cae86148b6b48ab4720a9cccbc",
+          "status": "live",
+          "lastVerified": "2026-12-13",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-24", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "County of Marin GIS Open Data, with the Marin County Community Development Agency and the Marin County Assessor Office",
+        "url": "https://gisopendata.marincounty.gov",
+        "email": null
+      },
+      "notes": "Marin County, California (FIPS 06041; county seat San Rafael) publishes its parcels through its GIS open data organisation on ArcGIS Online (owner opendata_MarinCounty, listed on gisopendata.marincounty.gov) as the item 'Parcels' (b32c89cae86148b6b48ab4720a9cccbc), FeatureServer layer 0, with the copyright line 'Marin County Community Development Agency, Marin County Assessor Office'. Verified 2026-12-13: 96,239 parcels. The layer is APN-only, as Tulare's is: its columns are Parcel (the number without dashes, 02426101) and Prop_ID (the number with dashes, 024-261-01), both non-blank on all 96,239 rows, plus the shape measures. It has no owner name, no mailing address and no site address, so this county answers a parcel-number search and returns the boundary. An exact Prop_ID query returns 1 row and Prop_ID LIKE '024-%' returns 922. maxRecordCount 2000 with pagination; the layer is in California State Plane zone 3 feet (wkid 2872), so a point query passes inSR=4326. CORS answers '*'. The county's own ArcGIS Server (gis.marincounty.gov, PARCEL_BASED/PARCEL) answered a plain request with a Cloudflare challenge page (HTTP 403) on 2026-12-13, so it is not registered and was not read; the open data item above answers a plain request. Terms: the item's license text and the open data site's Conditions of Use say the county 'makes no representation or warranties, express or implied, with respect to the use or reuse of the data', that the data is provided 'as is', that 'Most data, especially parcels and administrative boundaries, are not survey precise', and that the county is not liable for damages from its use. Neither states a restriction on use or redistribution or a fee, so the license is recorded as public. Informational only and not a survey: verify with the Marin County Assessor.",
+      "addedAt": "2026-12-13"
+    },
+    {
+      "id": "ca-siskiyou",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Siskiyou",
+      "countySlug": "siskiyou-county",
+      "countyFips": "06093",
+      "ownerFieldNote": {
+        "body": "Siskiyou County's public parcel layer says of itself that it 'does not contain ownership information', and it has no owner mailing address and no site address either, so Siskiyou County lookups carry neither. The assessor parcel number, assessment number, land use code, tax rate area, acreage and township, range and section are available, and the assessor parcel number and assessment number are searchable. Ownership by parcel number is held by the Siskiyou County Assessor.",
+        "source": {
+          "label": "Siskiyou County Open Data",
+          "url": "https://open-data-siskiyou.hub.arcgis.com/"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The county's public 'Siskiyou Parcels Public' view describes itself as a parcel layer 'for public distribution' that 'does not contain ownership information', and its field list has no owner-name column.",
+            "sourceUrl": "https://www.arcgis.com/home/item.html?id=9a9d6df6fc6d4c929a3bced1dc234831"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The county's public parcel view has no owner mailing-address column.",
+            "sourceUrl": "https://www.arcgis.com/home/item.html?id=9a9d6df6fc6d4c929a3bced1dc234831"
+          }
+        },
+        "situs_address": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The county's public parcel view has no site-address column, so a parcel cannot be found by street address here.",
+            "sourceUrl": "https://www.arcgis.com/home/item.html?id=9a9d6df6fc6d4c929a3bced1dc234831"
+          }
+        }
+      },
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/Siskiyou_Parcels_Public/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Siskiyou Parcels Public",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "APN", "label": "Assessor Parcel Number (APN, dashed, text)", "searchable": true },
+            { "name": "Asmt", "label": "Assessment Number (12 digits, no dashes, text)", "searchable": true },
+            { "name": "LandUse1", "label": "Land Use Code", "searchable": false },
+            { "name": "TRA", "label": "Tax Rate Area", "searchable": false },
+            { "name": "Acres", "label": "Acres", "searchable": false },
+            { "name": "Township", "label": "Township", "searchable": false },
+            { "name": "Range", "label": "Range", "searchable": false },
+            { "name": "Section", "label": "Section", "searchable": false },
+            { "name": "TimberPreserve", "label": "Timber Preserve", "searchable": false },
+            { "name": "AgPreserve", "label": "Agricultural Preserve", "searchable": false }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services3.arcgis.com/JmPiYilyU1x5zuxM/arcgis/rest/services/Siskiyou_Parcels_Public/FeatureServer/0/query?where=APN%20LIKE%20'032-350-%25'&outFields=APN,Asmt,LandUse1,TRA,Acres&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=9a9d6df6fc6d4c929a3bced1dc234831",
+          "status": "live",
+          "lastVerified": "2026-12-13",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-21", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Siskiyou County GIS, 1312 Fairlane Road, Suite 1, Yreka, CA 96097; (530) 842-8855. Parcel details: Siskiyou County Assessor's Office",
+        "url": "https://www.siskiyoucounty.gov/201/County-GIS",
+        "email": "gis@co.siskiyou.ca.us",
+        "phone": "(530) 842-8855"
+      },
+      "notes": "Siskiyou County, California (FIPS 06093; county seat Yreka) publishes its parcels on the county GIS ArcGIS Online organisation (owner SiskiyouGIS, the county's Open Data Site at open-data-siskiyou.hub.arcgis.com) as the item 'Siskiyou Parcels Public' (9a9d6df6fc6d4c929a3bced1dc234831, a hosted view), FeatureServer layer 0, which the layer's own metadata still names 'Siskiyou Parcels Internal'. Verified 2026-12-13: 53,720 parcels. The layer is a public view with no owner, no mailing address and no site address, like Tulare's: APN non-blank on all 53,720 rows in the form 032-350-060; Asmt, the same number without dashes (032350060000); LandUse1 and TRA on 53,287; Acres above zero on 40,442; Zoning1 on only 3 rows and not listed; and section, township and range, timber and agricultural preserve flags. RollYear is empty on the rows read. An exact APN query returns 1 row and APN LIKE '032-%' returns 380. maxRecordCount 2000 with pagination; the layer is in California State Plane zone 1 feet (wkid 102641), so a point query passes inSR=4326. CORS answers '*'. Terms: the item says 'Siskiyou County Tax Parcels. This parcel layer is for public distribution and does not contain ownership information.' and its license text says the features 'are compiled from many different sources and may not be, necessarily, current or reliable', that 'The County of Siskiyou assumes no liability for the use of the data', and that it makes no warranty as to its content. It states no restriction on use or redistribution and no fee, so the license is recorded as public. The county's GIS page sends questions about a parcel to the Assessor's Office. Informational only and not a survey: verify with the Siskiyou County Assessor.",
+      "addedAt": "2026-12-13"
+    },
+    {
+      "id": "ca-alpine",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Alpine",
+      "countySlug": "alpine-county",
+      "countyFips": "06003",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services1.arcgis.com/9z9tEfqo0TExR9C8/arcgis/rest/services/AlpineCountyParcels_22_23_PublicUpdate/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "AlpineCountyParcels_Internal22_23",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "APN",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "Situs",
+              "label": "Property Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUSCITY",
+              "label": "Property City",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services1.arcgis.com/9z9tEfqo0TExR9C8/arcgis/rest/services/AlpineCountyParcels_22_23_PublicUpdate/FeatureServer/0/query?where=UPPER(Situs)%20LIKE%20UPPER('%25FOOTHILL%25')&outFields=APN,Situs&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://alpinecountyca.gov/165/Maps-and-GIS-Data",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2022",
+            "basis": "tax-year",
+            "checked": "2026-12-27"
+          }
+        }
+      ],
+      "contact": {
+        "department": "Alpine County Assessor",
+        "url": "https://www.alpinecountyca.gov/141/Assessor-Recorder",
+        "email": null,
+        "phone": "(530) 694-2283"
+      },
+      "notes": "Alpine County, California (FIPS 06003). Published by the county on ArcGIS Online, in the layer 'AlpineCountyParcels_Internal22_23'. On 2026-12-27 the layer had 3,051 rows, with a property address (column 'Situs') on 1,745 (57%). 1,710 of the addresses start with a house number, and the others don't. The layer has no owner names. For an owner, ask the Alpine County Assessor. The parcel number is in the column 'APN'. 3,051 rows have a parcel number, but only 2,846 of the numbers are different, so one parcel can be on several rows. The layer's name gives the assessment roll of 2022-23. That's more than three years old, so treat the data as outdated. As a test, a search for FOOTHILL in the property address matched 29 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the county doesn't guarantee that the data is right and accepts no liability for errors. We found no other restriction on using the data. Check a result with the Alpine County Assessor before you rely on it.",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "ca-calaveras",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Calaveras",
+      "countySlug": "calaveras-county",
+      "countyFips": "06009",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gisportal.calaverascounty.gov/server/rest/services/PARCELS/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "PARCELS",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "APN",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "ASMT",
+              "label": "Assessment Number",
+              "searchable": true
+            },
+            {
+              "name": "SITUS1",
+              "label": "Property Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS2",
+              "label": "Property City and State",
+              "searchable": false
+            },
+            {
+              "name": "LANDVALUE",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "STRCTVALUE",
+              "label": "Structure Value",
+              "searchable": false
+            },
+            {
+              "name": "NETVALUE",
+              "label": "Net Value",
+              "searchable": false
+            },
+            {
+              "name": "TAXYEAR",
+              "label": "Tax Year",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://gisportal.calaverascounty.gov/server/rest/services/PARCELS/MapServer/0/query?where=UPPER(SITUS1)%20LIKE%20UPPER('%25MAIN%25')&outFields=APN,SITUS1&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=49156b025f5543ba8eb4b60dbc49bdb6",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2023",
+            "basis": "tax-year",
+            "checked": "2026-12-27"
+          }
+        }
+      ],
+      "contact": {
+        "department": "Calaveras County Assessor",
+        "url": "https://www.calaverascounty.gov/assessor/",
+        "email": null,
+        "phone": "(209) 754-6356"
+      },
+      "notes": "Calaveras County, California (FIPS 06009). Published by the county on gisportal.calaverascounty.gov, in the layer 'PARCELS'. On 2026-12-27 the layer had 43,450 rows, with a property address (column 'SITUS1') on 34,594 (80%). 34,553 of the addresses start with a house number, and the others don't. The layer has no owner names. For an owner, ask the Calaveras County Assessor. The parcel number is in the column 'APN'. The rows are for tax year 2023. That's more than 18 months ago, so treat the data as outdated. As a test, a search for MAIN in the property address matched 587 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the county doesn't guarantee that the data is right and accepts no liability for errors. We found no other restriction on using the data. Check a result with the Calaveras County Assessor before you rely on it.",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "ca-colusa",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Colusa",
+      "countySlug": "colusa-county",
+      "countyFips": "06011",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services5.arcgis.com/RHVBVx0fVmUtvfJV/arcgis/rest/services/Colusa_County_Tax_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels 2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "APN",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_1",
+              "label": "Property Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_2",
+              "label": "Property City, State and ZIP",
+              "searchable": false
+            },
+            {
+              "name": "TAX_YEAR",
+              "label": "Tax Year",
+              "searchable": false
+            },
+            {
+              "name": "YEAR_BUILT",
+              "label": "Year Built",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services5.arcgis.com/RHVBVx0fVmUtvfJV/arcgis/rest/services/Colusa_County_Tax_Parcels/FeatureServer/0/query?where=UPPER(SITUS_1)%20LIKE%20UPPER('%25MAIN%25')&outFields=APN,SITUS_1&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=ba6fd932ef964ce7b9f17e6fdfd2f6f2",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2026",
+            "basis": "tax-year",
+            "checked": "2026-12-27"
+          }
+        }
+      ],
+      "contact": {
+        "department": "Colusa County Assessor",
+        "url": "https://www.countyofcolusaca.gov/15/Assessor",
+        "email": null,
+        "phone": "(530) 458-0450"
+      },
+      "notes": "Colusa County, California (FIPS 06011). Published by the county on ArcGIS Online, in the layer 'Parcels 2026'. On 2026-12-27 the layer had 15,056 rows, with a property address (column 'SITUS_1') on 7,351 (49%). All of these addresses start with a house number. The layer has no owner names. For an owner, ask the Colusa County Assessor. The parcel number is in the column 'APN'. The rows are for tax year 2026. As a test, a search for MAIN in the property address matched 95 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the county doesn't guarantee that the data is right, and whoever uses the map layers agrees to defend and hold the county harmless from claims. We found no other restriction on using the data. Check a result with the Colusa County Assessor before you rely on it.",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "ca-mono",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Mono",
+      "countySlug": "mono-county",
+      "countyFips": "06051",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.mono.ca.gov/webgis/rest/services/OpenData/Cadastral/MapServer/1",
+          "serviceType": "MapServer",
+          "layerIndex": 1,
+          "layerName": "TaxParcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "AsmtNum",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "FullAddress",
+              "label": "Property Address",
+              "searchable": true
+            },
+            {
+              "name": "Community",
+              "label": "Community",
+              "searchable": true
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://gis.mono.ca.gov/webgis/rest/services/OpenData/Cadastral/MapServer/1/query?where=UPPER(FullAddress)%20LIKE%20UPPER('%25MAIN%25')&outFields=AsmtNum,FullAddress&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=d2af6617c12e4c769ddb1e1c4c3f3fe2",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": null,
+            "basis": "no-date",
+            "checked": "2026-12-27"
+          }
+        }
+      ],
+      "contact": {
+        "department": "Mono County Assessor",
+        "url": "https://www.monocounty.ca.gov/1640/Assessor",
+        "email": null,
+        "phone": "(760) 932-5510"
+      },
+      "notes": "Mono County, California (FIPS 06051). Published by the county on gis.mono.ca.gov, in the layer 'TaxParcels'. On 2026-12-27 the layer had 20,519 rows, with a property address (column 'FullAddress') on 14,369 (70%). All of these addresses start with a house number. On another 5,732 rows the address column only says 'Unassigned', alone or with the name of a road. Street types are written out, such as ROAD and LANE, so search for the street without its type. The layer has no owner names. For an owner, ask the Mono County Assessor. The parcel number is in the column 'AsmtNum'. The layer has no date for the data as a whole. Only 997 rows have a start date ('LegalStartDate'), the newest from November 2026. The county says that it updates the data every night. As a test, a search for MAIN in the property address matched 134 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: Creative Commons Attribution-ShareAlike 4.0, so you have to name the source and share anything you make from the data under the same license. The county also says that nobody may change the data and pass it on as an original Mono County product, and it gives no warranty. Credit: Geographic Data by Mono County GIS. Licensed under Creative Commons Attribution-ShareAlike 4.0 International (https://creativecommons.org/licenses/by-sa/4.0/). Check a result with the Mono County Assessor before you rely on it.",
+      "addedAt": "2026-12-29",
+      "credit": "Geographic Data by Mono County GIS. Licensed under Creative Commons Attribution-ShareAlike 4.0 International (https://creativecommons.org/licenses/by-sa/4.0/)."
+    },
+    {
+      "id": "ca-shasta",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Shasta",
+      "countySlug": "shasta-county",
+      "countyFips": "06089",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services2.arcgis.com/22p1CUjMjjRWlw6O/ArcGIS/rest/services/ParcelSitusAddress/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "ParcelSitusAddress",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ASMT",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "Situs_Address",
+              "label": "Property Address",
+              "searchable": true
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services2.arcgis.com/22p1CUjMjjRWlw6O/ArcGIS/rest/services/ParcelSitusAddress/FeatureServer/0/query?where=UPPER(Situs_Address)%20LIKE%20UPPER('%25MAIN%25')&outFields=ASMT,Situs_Address&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.shastacounty.gov/1032/Data-Disclaimer-and-Data-License",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2026-12-14",
+            "basis": "layer-edited",
+            "checked": "2026-12-27"
+          }
+        }
+      ],
+      "contact": {
+        "department": "Shasta County Assessor",
+        "url": "https://www.shastacounty.gov/463/Assessor",
+        "email": null,
+        "phone": "(530) 225-3600"
+      },
+      "notes": "Shasta County, California (FIPS 06089). Published by the county on ArcGIS Online, in the layer 'ParcelSitusAddress'. On 2026-12-27 the layer had 100,284 rows, with a property address (column 'Situs_Address') on 75,243 (75%). 71,456 of the addresses start with a house number, and the others don't. The layer has no owner names. For an owner, ask the Shasta County Assessor. The parcel number is in the column 'ASMT'. 100,284 rows have a parcel number, but only 96,756 of the numbers are different, so one parcel can be on several rows. The address column also holds the city, state and ZIP code. The county publishes the layer again every week. ArcGIS shows that it was last edited on 2026-12-14. As a test, a search for MAIN in the property address matched 440 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the county gives the data as is, for general information, and asks you to name the County of Shasta GIS as the source. We found no other restriction on using the data. Credit: County of Shasta GIS. Check a result with the Shasta County Assessor before you rely on it.",
+      "addedAt": "2026-12-29",
+      "credit": "County of Shasta GIS."
+    },
+    {
+      "id": "ca-sutter",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Sutter",
+      "countySlug": "sutter-county",
+      "countyFips": "06101",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services6.arcgis.com/rHMUPKWdiOvdGXkw/arcgis/rest/services/Tax_Parcels_DS/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Tax Parcels - DS",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "APN",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADD",
+              "label": "Property Address",
+              "searchable": true
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services6.arcgis.com/rHMUPKWdiOvdGXkw/arcgis/rest/services/Tax_Parcels_DS/FeatureServer/0/query?where=UPPER(SITUS_ADD)%20LIKE%20UPPER('%25MAIN%25')&outFields=APN,SITUS_ADD&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=e0d08a9e0e2f432bbd3818f1234192ec",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2026-12-26",
+            "basis": "layer-edited",
+            "checked": "2026-12-27"
+          }
+        }
+      ],
+      "contact": {
+        "department": "Sutter County Assessor",
+        "url": "https://www.sutter.gov/government/county-departments/assessor",
+        "email": null,
+        "phone": "(530) 822-7160"
+      },
+      "notes": "Sutter County, California (FIPS 06101). Published by the county on ArcGIS Online, in the layer 'Tax Parcels - DS'. On 2026-12-27 the layer had 36,143 rows, with a property address (column 'SITUS_ADD') on 34,139 (94%). 30,223 of the addresses start with a house number, and the others don't. On another 1,278 rows the address column only says 'NONE'. The layer has no owner names. For an owner, ask the Sutter County Assessor. The parcel number is in the column 'APN'. ArcGIS shows that the layer was last edited on 2026-12-26. As a test, a search for MAIN in the property address matched 177 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the county gives the data for information only, as is and without a warranty, and accepts no liability for how it's used. We found no other restriction on using the data. Check a result with the Sutter County Assessor before you rely on it.",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "ca-trinity",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Trinity",
+      "countySlug": "trinity-county",
+      "countyFips": "06105",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services2.arcgis.com/32siQkg0O6da8zFF/arcgis/rest/services/Parcel_Service/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "APN",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "STREET_NUMBER",
+              "label": "House Number",
+              "searchable": true
+            },
+            {
+              "name": "STREET_NAME",
+              "label": "Street Name",
+              "searchable": true
+            },
+            {
+              "name": "STREET_TYPE",
+              "label": "Street Type",
+              "searchable": false
+            },
+            {
+              "name": "COMMUNITY",
+              "label": "Community",
+              "searchable": true
+            },
+            {
+              "name": "ZIP_CODE",
+              "label": "Property ZIP",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 1000,
+          "sampleQuery": "https://services2.arcgis.com/32siQkg0O6da8zFF/arcgis/rest/services/Parcel_Service/FeatureServer/0/query?where=UPPER(STREET_NAME)%20LIKE%20UPPER('%25MAIN%25')&outFields=APN,STREET_NUMBER,STREET_NAME&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=b972133bc6c442749b0990192ac8b45b",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2026-08-21",
+            "basis": "layer-edited",
+            "checked": "2026-12-27"
+          }
+        }
+      ],
+      "contact": {
+        "department": "Trinity County Assessor",
+        "url": "https://www.trinitycounty.org/Assessor",
+        "email": null,
+        "phone": "(530) 623-1257"
+      },
+      "notes": "Trinity County, California (FIPS 06105). Published by the county on ArcGIS Online, in the layer 'Parcels'. On 2026-12-27 the layer had 16,620 rows, with a property address with a house number on 11,976 (72%). The house number and the street name are in separate columns ('STREET_NUMBER' and 'STREET_NAME'), so compare both. The layer has no owner names. For an owner, ask the Trinity County Assessor. The parcel number is in the column 'APN'. ArcGIS shows that the layer was last edited on 2026-08-21. As a test, a search for MAIN in the property address matched 166 rows. If you write code against the layer, its server returns at most 1,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the county says that this is public information with no limits on access or use. It adds that the data hasn't been fully checked and is meant for planning. Check a result with the Trinity County Assessor before you rely on it.",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "ca-yuba",
+      "state": "CA",
+      "stateName": "California",
+      "stateSlug": "california",
+      "county": "Yuba",
+      "countySlug": "yuba-county",
+      "countyFips": "06115",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.yuba.org/arcgis/rest/services/Public/Parcels_Public/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels Public",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "APN",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "Situs1",
+              "label": "Property Address",
+              "searchable": true
+            },
+            {
+              "name": "Situs2",
+              "label": "Property City and State",
+              "searchable": false
+            },
+            {
+              "name": "AsmtRollYear",
+              "label": "Assessment Roll Year",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://gis.yuba.org/arcgis/rest/services/Public/Parcels_Public/MapServer/0/query?where=UPPER(Situs1)%20LIKE%20UPPER('%25MAIN%25')&outFields=APN,Situs1&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=47678c53ae574e218d3a45f0c22c4d0e",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2026-12-26",
+            "basis": "newest-change",
+            "checked": "2026-12-27"
+          }
+        }
+      ],
+      "contact": {
+        "department": "Yuba County Assessor",
+        "url": "https://www.yuba.gov/departments/assessor/index.php",
+        "email": null,
+        "phone": "(530) 749-7820"
+      },
+      "notes": "Yuba County, California (FIPS 06115). Published by the county on gis.yuba.org, in the layer 'Parcels Public'. On 2026-12-27 the layer had 36,583 rows, with a property address (column 'Situs1') on 29,111 (80%). All of these addresses start with a house number. The layer has no owner names. For an owner, ask the Yuba County Assessor. The parcel number is in the column 'APN'. Every row was last updated on 2026-12-26. As a test, a search for MAIN in the property address matched 59 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the county says that the data may be dated or have errors, and that you should check with the Assessor or a licensed surveyor before you act on it. Anyone who uses the data has to pass this notice on. Credit: Yuba County. This data may be dated or have errors. Before you act on it, check with the Yuba County Assessor's office or a licensed surveyor. Check a result with the Yuba County Assessor before you rely on it.",
+      "addedAt": "2026-12-29",
+      "credit": "Yuba County. This data may be dated or have errors. Before you act on it, check with the Yuba County Assessor's office or a licensed surveyor."
+    }
+  ]
+}

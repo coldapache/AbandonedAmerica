@@ -1,0 +1,231 @@
+{
+  "stateSlug": "massachusetts",
+  "stateName": "Massachusetts",
+  "stateAbbrev": "MA",
+  "lastUpdated": "2026-12-13",
+  "counties": [
+    {
+      "id": "ma-statewide",
+      "state": "MA",
+      "stateName": "Massachusetts",
+      "stateSlug": "massachusetts",
+      "county": "Statewide",
+      "countySlug": "statewide",
+      "countyFips": null,
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassachusettsPropertyTaxParcels/FeatureServer/1",
+          "serviceType": "FeatureServer",
+          "layerIndex": 1,
+          "layerName": "Tax Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            {
+              "name": "TOWN_ID",
+              "label": "Town/City Numeric ID (filter by municipality)",
+              "searchable": true
+            },
+            {
+              "name": "MAP_PAR_ID",
+              "label": "Map-Parcel Identifier",
+              "searchable": true
+            },
+            {
+              "name": "LOC_ID",
+              "label": "Location ID (links to L3_ASSESS table)",
+              "searchable": true
+            },
+            {
+              "name": "POLY_TYPE",
+              "label": "Polygon Type Code",
+              "searchable": false
+            },
+            {
+              "name": "LU_CODES",
+              "label": "Land Use Codes",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassachusettsPropertyTaxParcels/FeatureServer/1/query?where=TOWN_ID%3D274&outFields=TOWN_ID,MAP_PAR_ID,LOC_ID,LU_CODES&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.mass.gov/info-details/massgis-data-property-tax-parcels",
+          "status": "live",
+          "lastVerified": "2026-05-15",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "not-checked", "checked": "2026-12-26" }
+        },
+        {
+          "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassachusettsPropertyTaxParcels/FeatureServer/4",
+          "serviceType": "FeatureServer",
+          "layerIndex": 4,
+          "layerName": "GISDATA.L3_ASSESS (Assessor Table)",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            {
+              "name": "LOC_ID",
+              "label": "Location ID (join key to Tax Parcels layer 1)",
+              "searchable": true
+            },
+            {
+              "name": "PROP_ID",
+              "label": "Property ID",
+              "searchable": true
+            },
+            {
+              "name": "MA_PROP_ID",
+              "label": "Statewide Property ID",
+              "searchable": true
+            },
+            {
+              "name": "OWNER1",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "SITE_ADDR",
+              "label": "Site Address",
+              "searchable": true
+            },
+            {
+              "name": "FULL_STR",
+              "label": "Full Street Name",
+              "searchable": true
+            },
+            {
+              "name": "CITY",
+              "label": "City / Town",
+              "searchable": true
+            },
+            {
+              "name": "ZIP",
+              "label": "ZIP Code",
+              "searchable": false
+            },
+            {
+              "name": "TOTAL_VAL",
+              "label": "Total Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "LAND_VAL",
+              "label": "Land Value",
+              "searchable": false
+            },
+            {
+              "name": "BLDG_VAL",
+              "label": "Building Value",
+              "searchable": false
+            },
+            {
+              "name": "USE_CODE",
+              "label": "Use Code",
+              "searchable": false
+            },
+            {
+              "name": "YEAR_BUILT",
+              "label": "Year Built",
+              "searchable": false
+            },
+            {
+              "name": "ZONING",
+              "label": "Zoning Code",
+              "searchable": false
+            },
+            {
+              "name": "TOWN_ID",
+              "label": "Town Numeric ID",
+              "searchable": true
+            }
+          ],
+          "sampleQuery": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassachusettsPropertyTaxParcels/FeatureServer/4/query?where=UPPER(OWNER1)+LIKE+UPPER('%25SMITH%25')&outFields=OWNER1,SITE_ADDR,CITY,ZIP,TOTAL_VAL,MA_PROP_ID,TOWN_ID&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.mass.gov/info-details/massgis-data-property-tax-parcels",
+          "status": "live",
+          "lastVerified": "2026-05-15",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "not-checked", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "MassGIS (Bureau of Geographic Information), Executive Office of Technology Services and Security",
+        "url": "https://www.mass.gov/info-details/massgis-data-property-tax-parcels",
+        "email": null
+      },
+      "notes": "MassGIS Level 3 (L3) Standardized Assessors' Parcel data, a single statewide service covering all 351 Massachusetts municipalities including all 6 target counties: Suffolk (Boston), Middlesex, Worcester, Norfolk, Essex, and Plymouth. Parcels are organized by municipality (TOWN_ID numeric code), not by county. To filter by county: Suffolk towns include Boston (274), Chelsea (54), Revere (223), Winthrop (349); Middlesex includes Cambridge (49), Lowell (168), Newton (195); use the MassGIS town-code lookup at mass.gov for the full list. Two-layer workflow: layer 1 (Tax Parcels) carries polygon geometry and parcel ID; layer 4 (L3_ASSESS table, no geometry) carries owner name, address, and assessment data, join on LOC_ID. OWNER_NAME field is public.",
+      "ownerFieldNote": null,
+      "capabilityOverrides": null
+    },
+    {
+      "id": "ma-plymouth",
+      "state": "MA",
+      "stateName": "Massachusetts",
+      "stateSlug": "massachusetts",
+      "county": "Plymouth",
+      "countySlug": "plymouth-county",
+      "countyFips": "25023",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "MassGIS (Bureau of Geographic Information), Executive Office of Technology Services and Security",
+        "url": "https://www.mass.gov/info-details/massgis-data-property-tax-parcels",
+        "email": null
+      },
+      "notes": "Plymouth County, Massachusetts. Massachusetts counties do not assess property: each city and town does, and MassGIS publishes every municipality's standardized (Level 3) assessor parcels in one statewide service, the two layers the Massachusetts statewide record lists (FeatureServer layers 1 and 4), which carry Plymouth County's parcels. MassGIS also publishes the two joined as one flattened layer on ArcGIS Online (https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0, 2,559,749 rows read 2026-11-14), which selects towns by the same numeric TOWN_ID. Why no endpoint yet: a county record on a shared layer needs a filter to the county's towns, and on these layers the only column that selects a town exactly is the numeric TOWN_ID. The atlas's county filter takes a list of quoted values only; the quoted form (TOWN_ID IN ('1','42')) is refused by the service with HTTP 400, and the unquoted numeric list the service accepts is not yet a filter the atlas takes. This record gets an endpoint when it does. The county's 27 municipalities by MassGIS TOWN_ID, taken on 2026-11-14 from MassGIS's Census 2020 Towns layer (AGOL/Census2020_Towns FeatureServer layer 2, FIPS_STCO20 = 25023): Abington 1, Bridgewater 42, Brockton 44, Carver 52, Duxbury 82, East Bridgewater 83, Halifax 118, Hanover 122, Hanson 123, Hingham 131, Hull 142, Kingston 145, Lakeville 146, Marion 169, Marshfield 171, Mattapoisett 173, Middleborough 182, Norwell 219, Pembroke 231, Plymouth 239, Plympton 240, Rochester 250, Rockland 251, Scituate 264, Wareham 310, West Bridgewater 322, Whitman 338. Filtered by those ids (TOWN_ID IN (1,42,...)) the layers hold 198,942 of the state's 2,197,531 parcel polygons on layer 1 and 215,720 of 2,553,985 assessment rows on layer 4, read 2026-11-14; layer 4 (GISDATA.L3_ASSESS) carries the owner, the site address and the owner mailing address, joined to layer 1 on LOC_ID. Terms: MassGIS publishes the service with one use note, that assessor parcel mapping represents property boundaries and is not an authoritative source; it states no limit on commercial use or redistribution. To search Plymouth County now, use the Massachusetts statewide record's layers with that TOWN_ID filter.",
+      "addedAt": "2026-11-14",
+      "coverage": {
+        "reason": "technical",
+        "summary": "Massachusetts's statewide parcel layers, the atlas's Massachusetts statewide record, carry Plymouth County but select a county only by numeric town ids, which our county filter can't take yet. Use the statewide record, or request it and we'll tell you if that changes.",
+        "checked": "2026-12-14"
+      }
+    },
+    {
+      "id": "ma-norfolk",
+      "state": "MA",
+      "stateName": "Massachusetts",
+      "stateSlug": "massachusetts",
+      "county": "Norfolk",
+      "countySlug": "norfolk-county",
+      "countyFips": "25021",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "MassGIS (Bureau of Geographic Information), Executive Office of Technology Services and Security",
+        "url": "https://www.mass.gov/info-details/massgis-data-property-tax-parcels",
+        "email": null
+      },
+      "notes": "Norfolk County, Massachusetts. Massachusetts counties do not assess property: each city and town does, and MassGIS publishes every municipality's standardized (Level 3) assessor parcels in one statewide service, the two layers the Massachusetts statewide record lists (FeatureServer layers 1 and 4), which carry Norfolk County's parcels. MassGIS also publishes the two joined as one flattened layer on ArcGIS Online (https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0). Why no endpoint yet: the same reason as the Plymouth County record. A county record on a shared layer needs a filter to the county's towns, and the only column that selects a town exactly is the numeric TOWN_ID. The atlas's county filter takes a list of quoted values only; on 2026-11-21 the quoted form (TOWN_ID IN ('40','73')) was again refused by layer 4 with HTTP 400 ('Query with count request failed'), and on the flattened ArcGIS Online layer it timed out. The flattened layer's text column TOWNID_UC joins the town id and the use code (e.g. 40_101), so it cannot select a town by equality either. This record gets an endpoint when the atlas takes an unquoted numeric list. The county's 28 municipalities by MassGIS TOWN_ID, taken on 2026-11-21 from MassGIS's Census 2020 Towns layer (AGOL/Census2020_Towns FeatureServer layer 2, FIPS_STCO20 = 25021): Avon 18, Bellingham 25, Braintree 40, Brookline 46, Canton 50, Cohasset 65, Dedham 73, Dover 78, Foxborough 99, Franklin 101, Holbrook 133, Medfield 175, Medway 177, Millis 187, Milton 189, Needham 199, Norfolk 208, Norwood 220, Plainville 238, Quincy 243, Randolph 244, Sharon 266, Stoughton 285, Walpole 307, Wellesley 317, Westwood 335, Weymouth 336, Wrentham 350. Filtered by those ids (TOWN_ID IN (18,25,...,350)) the layers hold 207,367 of the state's 2,197,531 parcel polygons on layer 1 and 246,227 of 2,553,985 assessment rows on layer 4, read 2026-11-21. Layer 4 (GISDATA.L3_ASSESS) carries the owner (OWNER1, present on 246,062 rows), the site address (SITE_ADDR, 235,328) and the owner mailing address (OWN_ADDR, 245,890), joined to layer 1 on LOC_ID; fiscal years run FY2022 (Holbrook) to FY2027. On this server an empty-string comparison (OWNER1 <> '') matches no rows at all, so count present values with IS NOT NULL. Terms: MassGIS publishes the service with one use note, that assessor parcel mapping represents property boundaries and is not an authoritative source; it states no limit on commercial use or redistribution. To search Norfolk County now, use the Massachusetts statewide record's layers with that TOWN_ID filter.",
+      "addedAt": "2026-11-21",
+      "coverage": {
+        "reason": "technical",
+        "summary": "Massachusetts's statewide parcel layers, the atlas's Massachusetts statewide record, carry Norfolk County but select a county only by numeric town ids, which our county filter can't take yet. Use the statewide record, or request it and we'll tell you if that changes.",
+        "checked": "2026-12-14"
+      }
+    },
+    {
+      "id": "ma-middlesex",
+      "state": "MA",
+      "stateName": "Massachusetts",
+      "stateSlug": "massachusetts",
+      "county": "Middlesex",
+      "countySlug": "middlesex-county",
+      "countyFips": "25017",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "MassGIS (Bureau of Geographic Information), Executive Office of Technology Services and Security",
+        "url": "https://www.mass.gov/info-details/massgis-data-property-tax-parcels",
+        "email": null
+      },
+      "notes": "Middlesex County, Massachusetts (Cambridge, Lowell, Newton, Somerville, Framingham; FIPS 25017). Massachusetts counties do not assess property: each city and town does, and MassGIS publishes every municipality's standardized (Level 3) assessor parcels in one statewide service, the two layers the Massachusetts statewide record lists (FeatureServer layers 1 and 4), which carry Middlesex County's parcels. MassGIS also publishes the two joined as one flattened layer on ArcGIS Online (https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0). Why no endpoint yet: the same reason as the Plymouth and Norfolk County records. A county record on a shared layer needs a filter to the county's towns, and on these layers the only column that selects a town exactly is the numeric TOWN_ID. The atlas's county filter takes a list of quoted values only; on 2026-12-13 the quoted form (TOWN_ID IN ('2','10')) was again refused by layer 4 with HTTP 400 ('Query with count request failed'), while the unquoted numeric list the service accepts is not yet a filter the atlas takes. This record gets an endpoint when it does. The county's 54 municipalities by MassGIS TOWN_ID, taken on 2026-12-13 from MassGIS's Census 2020 Towns layer (AGOL/Census2020_Towns FeatureServer layer 2, FIPS_STCO20 = 25017, field TOWN20): ACTON 2, ARLINGTON 10, ASHBY 12, ASHLAND 14, AYER 19, BEDFORD 23, BELMONT 26, BILLERICA 31, BOXBOROUGH 37, BURLINGTON 48, CAMBRIDGE 49, CARLISLE 51, CHELMSFORD 56, CONCORD 67, DRACUT 79, DUNSTABLE 81, EVERETT 93, FRAMINGHAM 100, GROTON 115, HOLLISTON 136, HOPKINTON 139, HUDSON 141, LEXINGTON 155, LINCOLN 157, LITTLETON 158, LOWELL 160, MALDEN 165, MARLBOROUGH 170, MAYNARD 174, MEDFORD 176, MELROSE 178, NATICK 198, NEWTON 207, NORTH READING 213, PEPPERELL 232, READING 246, SHERBORN 269, SHIRLEY 270, SOMERVILLE 274, STONEHAM 284, STOW 286, SUDBURY 288, TEWKSBURY 295, TOWNSEND 299, TYNGSBOROUGH 301, WAKEFIELD 305, WALTHAM 308, WATERTOWN 314, WAYLAND 315, WESTFORD 330, WESTON 333, WILMINGTON 342, WINCHESTER 344, WOBURN 347. Filtered by those ids (TOWN_ID IN (2,10,12,14,19,23,26,31,37,48,49,51,56,67,79,81,93,100,115,136,139,141,155,157,158,160,165,170,174,176,178,198,207,213,232,246,269,270,274,284,286,288,295,299,301,305,308,314,315,330,333,342,344,347)) the layers hold 426,459 of the state's 2,197,695 parcel polygons on layer 1 and 525,165 of 2,554,414 assessment rows on layer 4, read 2026-12-13. Layer 4 (GISDATA.L3_ASSESS) carries the owner (OWNER1, present on 518,188 of those rows), the site address (SITE_ADDR, 510,262) and the owner mailing address (OWN_ADDR, 518,535), joined to layer 1 on LOC_ID. Count present values with IS NOT NULL: on this server an empty-string comparison matches no rows. Terms: MassGIS publishes the service with one use note, that 'Assessor's parcel mapping is a representation of property boundaries, not an authoritative source', and describes the assessing extract as an 'as is' copy of each assessor's records with 'errors and discrepancies'; it states no limit on commercial use or redistribution. To search Middlesex County now, use the Massachusetts statewide record's layers with that TOWN_ID filter.",
+      "addedAt": "2026-12-13",
+      "coverage": {
+        "reason": "technical",
+        "summary": "Massachusetts's statewide parcel layers, the atlas's Massachusetts statewide record, carry Middlesex County but select a county only by numeric town ids, which our county filter can't take yet. Use the statewide record, or request it and we'll tell you if that changes.",
+        "checked": "2026-12-13"
+      }
+    }
+  ]
+}

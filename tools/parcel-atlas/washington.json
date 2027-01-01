@@ -1,0 +1,3083 @@
+{
+  "stateSlug": "washington",
+  "stateName": "Washington",
+  "stateAbbrev": "WA",
+  "lastUpdated": "2026-12-26",
+  "counties": [
+    {
+      "id": "wa-king",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "King",
+      "countySlug": "king-county",
+      "countyFips": "53033",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gismaps.kingcounty.gov/arcgis/rest/services/Property/KingCo_Parcels/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "King County Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "PIN", "label": "Parcel Identification Number", "searchable": true },
+            { "name": "MAJOR", "label": "Major (first 6 of PIN)", "searchable": true },
+            { "name": "MINOR", "label": "Minor (last 4 of PIN)", "searchable": true }
+          ],
+          "sampleQuery": "https://gismaps.kingcounty.gov/arcgis/rest/services/Property/KingCo_Parcels/MapServer/0/query?where=PIN%3D%270000200001%27&outFields=*&f=json",
+          "license": "public",
+          "licenseUrl": "https://kingcounty.gov/services/gis/GISData.aspx",
+          "status": "live",
+          "lastVerified": "2026-06-06",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "not-checked", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "King County GIS Center",
+        "url": "https://kingcounty.gov/services/gis.aspx",
+        "email": null
+      },
+      "notes": "King County, Washington (Seattle metro, pop. 2.3M, county seat Seattle) is the most populous Washington county, containing Seattle, Bellevue, Redmond, Renton, and Kent. The KingCo_Parcels MapServer layer publishes parcel polygons with three identifier fields: PIN (10-digit Parcel Identification Number), MAJOR (first 6 digits of PIN, identifying the parcel block), and MINOR (last 4 digits, the parcel within the block). No owner name, situs address, or assessment values are on this public REST layer. Washington State law broadly restricts owner-name exposure on public REST endpoints; King County follows this consistently. Confirmed live 2026-06-06 -- 638,577 parcels, PIN-searchable. For ownership lookups, use the King County Assessor's eReal Property portal at info.kingcounty.gov/assessor/emap/ (search by address, PIN, or complex name). The interactive Parcel Viewer is at gismaps.kingcounty.gov/parcelviewer2/. Bulk GIS downloads: kingcounty.gov/services/gis/GISData.aspx.\n\nKing County's open-data portal at data.kingcounty.gov runs on Socrata and does not carry a live, address-searchable parcel master table. The id tise-fzs9 surfaces in King County parcel searches; it identifies a Metro vanpool-ridership dataset, not parcels. Two Socrata tables carry the same PIN format used above and stay current: Property Legal Descriptions (id 4854-i48r, filter by parcel_number, https://data.kingcounty.gov/resource/4854-i48r.csv) and Real Property Tax Receivables (id dkna-i698, filter by account_number, https://data.kingcounty.gov/resource/dkna-i698.csv). Resolve an address to a PIN with eReal Property or Parcel Viewer above, then query either table with that PIN as the filter value. Parcel 0000200001, the same PIN in the ArcGIS sample query, returns its legal description at https://data.kingcounty.gov/resource/4854-i48r.csv?parcel_number=0000200001.",
+      "relatedPropertyCitySlug": "seattle"
+    },
+    {
+      "id": "wa-spokane",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Spokane",
+      "countySlug": "spokane-county",
+      "countyFips": "53063",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services1.arcgis.com/ozNll27nt9ZtPWOn/arcgis/rest/services/Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "PID_NUM", "label": "Parcel ID Number", "searchable": true },
+            { "name": "parcel", "label": "Parcel Number (display format)", "searchable": true },
+            { "name": "site_address", "label": "Site Address", "searchable": true },
+            { "name": "site_city", "label": "Site City", "searchable": false },
+            { "name": "site_zip", "label": "Site ZIP", "searchable": false },
+            { "name": "acreage", "label": "Acreage", "searchable": false },
+            { "name": "assessed_amt", "label": "Assessed Amount", "searchable": false },
+            { "name": "taxable_amt", "label": "Taxable Amount", "searchable": false },
+            { "name": "prop_use_desc", "label": "Property Use Description", "searchable": false },
+            { "name": "tax_year", "label": "Tax Year", "searchable": false }
+          ],
+          "sampleQuery": "https://services1.arcgis.com/ozNll27nt9ZtPWOn/arcgis/rest/services/Parcels/FeatureServer/0/query?where=parcel+LIKE+'%2535163%25'&outFields=PID_NUM,parcel,site_address,site_city,acreage,assessed_amt&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://gisdatacatalog-spokanecounty.opendata.arcgis.com/",
+          "status": "live",
+          "lastVerified": "2026-05-15",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-25", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Spokane County GIS / Assessor's Department",
+        "url": "https://gisdatacatalog-spokanecounty.opendata.arcgis.com/",
+        "email": null
+      },
+      "notes": "43 fields confirmed including PID_NUM, ACO_NUM, PIDMAP, parcel, exmp_code, exmp_amt, nbhd_code, nbhd_name, prop_use_code, prop_use_desc, tax_year, site_address, site_str_nbr, site_str_nbr_suf, site_str_dir, site_str_dir_suf, site_str_name, site_str_type, site_apartment, site_city, site_state, site_zip, soil_id, bldg_only_flag, vacant_land_flag, res_com_flag, appraiser_id, acreage, assessed_amt, taxable_amt, tax_code_area, inspection_cycle, parcel_location, land_value, asmt_year_exmp_code, asmt_year_exmp_amt, eff_from_date, eff_to_date, asmt_year, seg_status, Shape__Area, Shape__Length. Live query confirmed: parcel LIKE '35163%' returns Spokane addresses with assessed values. Note: Owner name is not on this public FeatureServer, per Washington State law (RCW 42.56.070(8)) owner name data is restricted. Hosted on ArcGIS Online (services1.arcgis.com/ozNll27nt9ZtPWOn). Item ID: 228db1be1d6940a3b5e3f2104e470134. maxRecordCount=2000."
+    },
+    {
+      "id": "wa-snohomish",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Snohomish",
+      "countySlug": "snohomish-county",
+      "countyFips": "53061",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "PARCEL_ID", "label": "Parcel ID", "searchable": true },
+            { "name": "OWNERNAME", "label": "Owner Name", "searchable": true },
+            { "name": "TAXPRNAME", "label": "Taxpayer Name", "searchable": true },
+            { "name": "SITUSLINE1", "label": "Site Address", "searchable": true },
+            { "name": "SITUSHOUSE", "label": "Situs House Number", "searchable": false },
+            { "name": "SITUSCITY", "label": "Situs City", "searchable": true },
+            { "name": "SITUSSTATE", "label": "Situs State", "searchable": false },
+            { "name": "SITUSZIP", "label": "Situs ZIP", "searchable": false },
+            { "name": "MKLND", "label": "Market Value (Land)", "searchable": false },
+            { "name": "MKIMP", "label": "Market Value (Improvements)", "searchable": false },
+            { "name": "MKTTL", "label": "Market Value (Total)", "searchable": false },
+            { "name": "USECODE", "label": "Use Code", "searchable": false }
+          ],
+          "sampleQuery": "https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Parcels/FeatureServer/0/query?where=UPPER(OWNERNAME)+LIKE+UPPER('%25SMITH%25')&outFields=PARCEL_ID,SITUSLINE1,SITUSHOUSE,SITUSCITY,SITUSZIP,OWNERNAME,MKLND,MKIMP,MKTTL&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/",
+          "status": "live",
+          "lastVerified": "2026-06-27",
+          "verifiedBy": "automated",
+          "dataAsOf": { "date": "2026-12-25", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Snohomish County GIS / Assessor's Office",
+        "url": "https://snohomish-county-open-data-portal-snoco-gis.hub.arcgis.com/",
+        "email": null
+      },
+      "notes": "54 fields in live schema as of 2026-06-27: OBJECTID, PARCEL_ID, PAR_OID, REVOBJID, TAX_YEAR, STATUS, CREATEDATE, CORRDATE, RETIREDATE, SOURCE, COMMENT, GIS_SQ_FT, GIS_ACRES, TAB_ACRES, TCANUMBER, USECODE, TVR, MKIMP, MKLND, CUIMP, CULND, MKTTL, XMPTDESCR, SITUSLINE1, SITUSHOUSE, SITUSPREFX, SITUSSTRT, SITUSSTTYP, SITUSPOSTD, SITUSUNIT, SITUSCITY, SITUSSTATE, SITUSZIP, TAXPRNAME, TAXPRLINE1-3, TAXPRCITY, TAXPRSTATE, TAXPRZIP, OWNERNAME, OWNERLINE1-3, OWNERCITY, OWNERSTATE, OWNERZIP, NBHDCODE, STACKED, FLATTEN, X_COORD, Y_COORD, SHAPE__Area, SHAPE__Length. Note 2026-06-27: LRSN (Assessor Account Number) is no longer in the live schema (schema drift), removed from searchFields. REVOBJID is a revision object identifier present in the live schema but is not a direct replacement for LRSN. Owner name confirmed live (OWNERNAME field present). Unlike most WA counties, Snohomish exposes OWNERNAME on the public layer. Hosted on ArcGIS Online (services6.arcgis.com/z6WYi9VRHfgwgtyW). Item ID: 60a6a62688db48e2a5f2ab7712b95658. Updated 3x/week. maxRecordCount=2000. Verified 2026-06-27: metadata 200, query 200, 319K parcels."
+    },
+    {
+      "id": "wa-thurston",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Thurston",
+      "countySlug": "thurston-county",
+      "countyFips": "53067",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Thurston County GeoData Center / Assessor's Department",
+        "url": "https://gisdata-thurston.opendata.arcgis.com/",
+        "email": "GeoData@thurstoncountywa.gov"
+      },
+      "notes": "Thurston County (Olympia, Lacey, Tumwater; FIPS 53067) parcel data is published by the Thurston County GeoData Center. The atlas lists no endpoint for Thurston: the endpoint was retired on 2026-10-20 after the county's reply of 2026-10-19 set out its data terms as non-negotiable. Term 8 bars making the data available to third parties naming Thurston County as the source, and term 10 bars commercial owner mailing lists. The terms are published at https://www.thurstoncountywa.gov/map-viewer-disclaimer/disclaimer-data. Owner names were never on the county's public layer; the mailing address was. If you would like this service, contact the county at GeoData@thurstoncountywa.gov and ask it to allow it.",
+      "coverage": {
+        "reason": "licence-restricted",
+        "summary": "Thurston County's data terms don't allow sites like ours to show its parcel data, so we don't index it. If you'd like this to change, ask the county at GeoData@thurstoncountywa.gov.",
+        "checked": "2026-10-20",
+        "requestable": false
+      }
+    },
+    {
+      "id": "wa-island",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Island",
+      "countySlug": "island-county",
+      "countyFips": "53029",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.islandcountywa.gov/arcgis/rest/services/Geocortex/Base/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "taxpayer", "label": "Owner Name (Taxpayer)", "searchable": true },
+            { "name": "ParcelNo", "label": "Parcel ID", "searchable": true },
+            { "name": "physical_addr", "label": "Site Address", "searchable": true },
+            { "name": "physical_addr_city", "label": "Site City", "searchable": true },
+            { "name": "physical_addr_zip", "label": "Site ZIP", "searchable": false },
+            { "name": "mailing_addr1", "label": "Owner Mailing Address Line 1", "searchable": true },
+            { "name": "mailing_addr2", "label": "Owner Mailing Address Line 2", "searchable": false },
+            { "name": "mailing_addr_city", "label": "Owner Mailing City", "searchable": true },
+            { "name": "mailing_addr_state", "label": "Owner Mailing State", "searchable": false },
+            { "name": "mailing_addr_zip", "label": "Owner Mailing ZIP", "searchable": false },
+            { "name": "property_land_use_code", "label": "Land Use Code", "searchable": false },
+            { "name": "legal_acreage", "label": "Legal Acreage", "searchable": false }
+          ],
+          "sampleQuery": "https://maps.islandcountywa.gov/arcgis/rest/services/Geocortex/Base/MapServer/0/query?where=UPPER(taxpayer)%20LIKE%20'SMITH%25'&outFields=ParcelNo,taxpayer,physical_addr,mailing_addr1&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "unknown",
+          "licenseUrl": "https://maps.islandcountywa.gov",
+          "status": "live",
+          "lastVerified": "2026-10-03",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-09", "basis": "newest-change", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Island County Assessor / GIS",
+        "url": "https://maps.islandcountywa.gov",
+        "email": null
+      },
+      "notes": "Island County, Washington (county seat Coupeville) serves its parcels from the Assessor's own ArcGIS Server, joined to the PACS assessor data and exported nightly per the service description. The owner field is called taxpayer, the parcel id ParcelNo (for example R03213-384-4950), the site address physical_addr with its city, state and ZIP parts, and the owner mailing address mailing_addr1 to mailing_addr3 with city, state and ZIP. ParcelNo and taxpayer values carry trailing spaces, so trim on display, and some parcels (vacant land) have a blank physical_addr. Named outFields are accepted. CORS reflects the request Origin and sends Access-Control-Allow-Credentials true, so it is not a wildcard. maxRecordCount is 60000. The layer's copyright text reads DO NOT USE AS LEGAL DOCUMENT and no license is stated. Two sibling services carry the same data and serve as fallbacks: SmartGov/Parcels MapServer and Auditor/BaseMap MapServer layer 0. The contact URL is the county map server root, which answered HTTP 200 on 2026-10-03; no separate Assessor contact page was retrieved. Verified live 2026-10-03: owner SMITH returned rows (first row R13334-372-1430)."
+    },
+    {
+      "id": "wa-clark",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Clark",
+      "countySlug": "clark-county",
+      "countyFips": "53011",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.clark.wa.gov/arcgisfed2/rest/services/MapsOnline/MailingLabels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Owner Addresses",
+          "supportsQuery": true,
+          "corsEnabled": false,
+          "searchFields": [
+            { "name": "Prop_id", "label": "Parcel ID (Assessor Property ID)", "searchable": true },
+            { "name": "SitusAddrs", "label": "Situs Address", "searchable": true },
+            { "name": "SitusCityStateZip", "label": "Situs City, State and ZIP", "searchable": false },
+            { "name": "MailAddrs", "label": "Owner Mailing Address", "searchable": true },
+            { "name": "MailCityStateCountryZip", "label": "Owner Mailing City, State, Country and ZIP", "searchable": false },
+            { "name": "MailName", "label": "Owner Name (taxpayer mailing name)", "searchable": true },
+            { "name": "MailCareOf", "label": "Owner Care-Of Line", "searchable": false },
+            { "name": "DateOfParcels", "label": "Parcel Publish Date", "searchable": false }
+          ],
+          "sampleQuery": "https://gis.clark.wa.gov/arcgisfed2/rest/services/MapsOnline/MailingLabels/FeatureServer/0/query?where=UPPER(MailName)+LIKE+UPPER('%25SMITH%25')&outFields=Prop_id,MailName,SitusAddrs,MailAddrs,MailCityStateCountryZip&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "unknown",
+          "licenseUrl": "https://gis.clark.wa.gov/gishome/",
+          "status": "live",
+          "lastVerified": "2026-10-10",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-24", "basis": "release", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Clark County GIS (MapsOnline); Clark County Assessor for the owner records",
+        "url": "https://gis.clark.wa.gov/gishome/",
+        "email": null
+      },
+      "notes": "Clark County, Washington (Vancouver; FIPS 53011). The county's own ArcGIS Server publishes the layer behind its MapsOnline mailing-label tool as MapsOnline/MailingLabels FeatureServer layer 0 ('Owner Addresses', one polygon per taxlot): 196,284 rows on 2026-10-10, every one with an owner name. The owner is MailName (the taxpayer mailing name) with MailCareOf (a care-of line, on 3,652 rows); the owner mailing address is MailAddrs (street line, padded with trailing spaces) plus MailCityStateCountryZip (city, state, country and ZIP in one string); the situs is SitusAddrs (street only) with SitusCityStateZip beside it (both blank on 17,980 rows); the parcel id is Prop_id, the Assessor's numeric property id (an integer, so search it with = rather than LIKE). The layer has no sale or value fields. Currency: DateOfParcels ('Parcel Publish Date') is 2026-10-09 on every row, so the layer is republished whole from the Assessor's parcels; it is the freshness field this record relies on. CORS: no Access-Control-Allow-Origin header is sent, with or without an Origin header, so a browser on another site cannot read it and corsEnabled is false; query it from a server, the metered API or the MCP. maxRecordCount is 5,000 with pagination. Sibling not used: MapsOnline/PropertyFinder MapServer layer 1 ('Taxlots', 196,283 rows, same Prop_id) also carries the owner, but it has no date field, gives the mailing address only as MailAddrs1-3 street lines with no city, state or ZIP (line 1 is sometimes a care-of name), runs city and ZIP into its single situs string, and its own description says it 'is still under development and may change without notice'. The Assessor's Recent Sales layer (LandRecords MapServer 6) had sales through 2026-09-29 and a publish date of 2026-10-02 on 2026-10-10. Washington law: RCW 42.56.070(8) bars agencies from releasing lists of individuals for commercial purposes, and some Washington counties (Pierce, Spokane) withhold owner names from their public layers for that reason; Clark publishes them on this public layer. No license or terms text is published on the service. Verified 2026-10-10: a count, resultRecordCount=1, an owner LIKE query (1,447 rows for %SMITH%), a situs LIKE query on MAIN ST (363 rows) and a point query at the county's internal point (one parcel, with an owner).",
+      "addedAt": "2026-10-10"
+    },
+    {
+      "id": "wa-pierce",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Pierce",
+      "countySlug": "pierce-county",
+      "countyFips": "53053",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services2.arcgis.com/1UvBaQ5y1ubjUPmd/arcgis/rest/services/Tax_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Tax Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "TaxParcelNumber",
+              "label": "Parcel Number (10 digits, text)",
+              "searchable": true
+            },
+            {
+              "name": "Site_Address",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "Delivery_Address",
+              "label": "Owner Mailing Address",
+              "searchable": false
+            },
+            {
+              "name": "City_State",
+              "label": "Owner Mailing City and State",
+              "searchable": false
+            },
+            {
+              "name": "Zipcode",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "Business_Name",
+              "label": "Business or mobile home park name (set by the commercial appraiser)",
+              "searchable": false
+            },
+            {
+              "name": "Use_Code",
+              "label": "Use Code",
+              "searchable": false
+            },
+            {
+              "name": "Landuse_Description",
+              "label": "Land Use Description",
+              "searchable": false
+            },
+            {
+              "name": "Land_Acres",
+              "label": "Land Acres",
+              "searchable": false
+            },
+            {
+              "name": "Land_Value",
+              "label": "Assessed Land Value",
+              "searchable": false
+            },
+            {
+              "name": "Improvement_Value",
+              "label": "Assessed Improvement Value",
+              "searchable": false
+            },
+            {
+              "name": "Taxable_Value",
+              "label": "Taxable Value",
+              "searchable": false
+            },
+            {
+              "name": "Legal_Description",
+              "label": "Legal Description",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services2.arcgis.com/1UvBaQ5y1ubjUPmd/arcgis/rest/services/Tax_Parcels/FeatureServer/0/query?where=UPPER%28Site_Address%29+LIKE+%27%25PACIFIC+AVE%25%27&outFields=TaxParcelNumber,Site_Address,Use_Code,Landuse_Description,Taxable_Value&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "unknown",
+          "licenseUrl": "https://matterhorn.piercecountywa.gov/Disclaimer/PierceCountyGISDataTermsofUse.pdf",
+          "status": "live",
+          "lastVerified": "2026-11-01",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-25", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Pierce County Finance and Enterprise Services, Information Technology (GIS); parcel attributes from the Assessor-Treasurer",
+        "url": "https://www.piercecountywa.gov/736/Data-Downloads",
+        "email": "PC_GIS_Support@piercecountywa.gov"
+      },
+      "notes": "Pierce County, Washington (FIPS 53053; Tacoma). The county publishes its tax parcels on ArcGIS Online as Tax_Parcels FeatureServer layer 0 (owner PCWA_OpenData): 340,158 rows on 2026-11-01, including condo units in 3D; the county's own query for one row per parcel (TaxParcelType = 'Base Parcel' OR TaxParcelType = 'Tax Purpose Only' OR Land_Acres > 0) returns 328,958. No taxpayer name: the county's metadata says the Tax Payer Name attribute is removed from public requests per RCW 42.17.260(9), so owner search is not offered. The layer does carry the taxpayer mailing address: Delivery_Address (street), City_State (mailing city and state, not the site city) and Zipcode. Site_Address has no city of its own and reads 'Undetermined Situs' on unaddressed land. Business_Name (43,370 rows) is, in the county's metadata, '(Business Name) A commercial property business name, or mobile home park name. The field is populated and maintained by the commercial appraisers.' The same metadata adds: 'Business names are determined by the appraiser and may be set to be the parcel owner, rather than the name of a strip mall or a specific business.' Also Use_Code, Landuse_Description, Land_Acres, Land, Improvement and Taxable values, Tax_Area_Code, Exemption_Code, Legal_Description. EditDate max 2026-10-29. CORS open (*). Terms: the Pierce County GIS Data Terms of Use (May 29, 2026) make the data free on condition that users pass the county's no-warranty disclaimers to their end users and do not present products as county products or use the county logo; no commercial or resale restriction. Verified live 2026-11-01: Site_Address LIKE '%PACIFIC AVE%' returned rows (first 0319042012), a point in downtown Tacoma (47.25450, -122.44090) returned 2009060020, and a point at the county's internal point returned designated forest land 0518151002. Credit: Pierce County GIS data (Pierce County Assessor-Treasurer). Pierce County does not warrant the Data in any way and makes each of the disclaimers set out in its GIS Data Terms of Use (https://matterhorn.piercecountywa.gov/Disclaimer/PierceCountyGISDataTermsofUse.pdf). This is not a Pierce County product.",
+      "addedAt": "2026-10-17",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "county_cited_statute",
+            "note": "Pierce County's public parcel data has no taxpayer name field. The county's layer metadata says the Tax Payer Name attribute is removed from public requests and cites RCW 42.17.260(9). This records the county's own claim; the statute itself was not reviewed here.",
+            "citation": "RCW 42.17.260(9)",
+            "attributedTo": "Pierce County",
+            "sourceUrl": "https://matterhorn.piercecountywa.gov/GISmetadata/pdbparc_taxparcel.html"
+          },
+          "lawfulAlternativeUrl": "https://www.piercecountywa.gov/91/Assessor---Treasurer"
+        }
+      },
+      "credit": "Pierce County GIS data (Pierce County Assessor-Treasurer). Pierce County does not warrant the Data in any way and makes each of the disclaimers set out in its GIS Data Terms of Use (https://matterhorn.piercecountywa.gov/Disclaimer/PierceCountyGISDataTermsofUse.pdf). This is not a Pierce County product."
+    },
+    {
+      "id": "wa-jefferson",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Jefferson",
+      "countySlug": "jefferson-county",
+      "countyFips": "53031",
+      "ownerFieldNote": {
+        "body": "Jefferson County replaces every individual owner's name on its public parcel layer with the words INDIVIDUAL OWNER and names only businesses, government bodies and organisations, so we register no owner field for Jefferson County: there is no owner search, no owner card and no owner billing. The views that list every column the county publishes (Parcel Lookup, Find My Parcel Number and the GeoJSON converter) show the county's own Owner_Name column as the county publishes it, under CC BY 4.0, with its Owner_Type, Owner_ID and Mailing_Line2 columns. The layer carries the owner's mailing city and state only, not a mailing street address, so there is no owner mailing address either. Parcel number, site address, land use, acreage, certified market value and the latest sale are available, and the parcel number and site address are searchable.",
+        "source": {
+          "label": "Jefferson County GIS",
+          "url": "https://www.co.jefferson.wa.us/293/GIS"
+        }
+      },
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "county_policy",
+            "note": "Owner_Name on the county's Tax Parcels layer holds the literal INDIVIDUAL OWNER in place of every individual owner's name (25,787 of 32,830 rows, exactly the rows with Owner_Type 'I'), and the atlas's redaction-marker rule does not read that value as withheld, so the record registers neither Owner_Name nor Owner_Type.",
+            "sourceUrl": "https://gisweb.jeffcowa.us/server/rest/services/OpenData/OpenData/MapServer/4",
+            "attributedTo": "Jefferson County, Washington"
+          }
+        },
+        "owner_mailing_address": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "The public Tax Parcels layer has no owner mailing street address: Mailing_Line2 carries the mailing city, state and ZIP only, and no other column holds a mailing line.",
+            "sourceUrl": "https://gisweb.jeffcowa.us/server/rest/services/OpenData/OpenData/MapServer/4"
+          }
+        }
+      },
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gisweb.jeffcowa.us/server/rest/services/OpenData/OpenData/MapServer/4",
+          "serviceType": "MapServer",
+          "layerIndex": 4,
+          "layerName": "Tax Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "PIN_STRING", "label": "Parcel Number (9 digits, text)", "searchable": true },
+            { "name": "PIN", "label": "Parcel Number (integer)", "searchable": false },
+            { "name": "Situs_Addr", "label": "Situs Address", "searchable": true },
+            { "name": "Situs_City", "label": "Situs City", "searchable": false },
+            { "name": "Situs_Zip", "label": "Situs ZIP", "searchable": false },
+            { "name": "LU_Desc", "label": "Land Use", "searchable": false },
+            { "name": "Ttl_Acres", "label": "Total Acres", "searchable": false },
+            { "name": "Legal_Desc", "label": "Legal Description", "searchable": false },
+            { "name": "CFMV_Land", "label": "Certified Market Value, Land", "searchable": false },
+            { "name": "CFMV_Imps", "label": "Certified Market Value, Improvements", "searchable": false },
+            { "name": "CFMV_Total", "label": "Certified Market Value, Total", "searchable": false },
+            { "name": "Sale_Price", "label": "Last Sale Price", "searchable": false },
+            { "name": "Sale_Date", "label": "Last Sale Date", "searchable": false },
+            { "name": "Planning_Area", "label": "Planning Area", "searchable": false }
+          ],
+          "sampleQuery": "https://gisweb.jeffcowa.us/server/rest/services/OpenData/OpenData/MapServer/4/query?where=UPPER(Situs_Addr)+LIKE+%27%25MAIN%25%27&outFields=PIN_STRING,Situs_Addr,Situs_City,LU_Desc,CFMV_Total&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "open-data",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "status": "live",
+          "lastVerified": "2026-11-28",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026", "basis": "tax-year", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Jefferson County, Central Services, Geographic Information Systems (GIS)",
+        "url": "https://www.co.jefferson.wa.us/293/GIS",
+        "email": null
+      },
+      "credit": "Jefferson County GIS. Licensed under Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). Jefferson County does not attest to the accuracy of the data contained herein and makes no warranty with respect to its correctness or validity.",
+      "notes": "Jefferson County, Washington (FIPS 53031; county seat Port Townsend; Port Hadlock, Chimacum, Quilcene, Brinnon, and the west end at Forks' edge) publishes its parcels from the county's own ArcGIS Server 10.91 at gisweb.jeffcowa.us. The record uses OpenData/OpenData MapServer layer 4 'Tax Parcels', the source of the county's open data item 'Public Parcels' (c0fa49b507ed4d57b9aa2dbc4314c4f0, owner JeffersonCountyWA, contentStatus public_authoritative, 'Data is updated nightly'); FeatureServer/4 on the same service is its twin. 32,830 rows on 2026-11-28; max(Down_Date) about 2026-11-27. PIN_STRING is the 9-digit text parcel number ('990700044'), PIN its integer. Owner_Name is non-blank on 32,083 rows, BUT the county replaces every individual's name with the literal 'INDIVIDUAL OWNER' (25,787 rows, exactly the rows with Owner_Type 'I'); business (B, 3,179), government (G, 2,322) and non-profit (N, 792) owners are named; 747 rows have no Owner_Type. UPPER(Owner_Name) LIKE UPPER('%SMITH%') counts 2. The atlas's redaction-marker rule does not read 'INDIVIDUAL OWNER' as a withheld value, so this record registers neither Owner_Name nor Owner_Type, so there is no owner search, no owner card and no owner billing for Jefferson. The all-fields views (Parcel Lookup, Find My Parcel Number and the GeoJSON converter) ask the county for every column and show them as the county publishes them under CC BY 4.0: Owner_Name (INDIVIDUAL OWNER on individuals' parcels, businesses and public owners named), Owner_Type, Owner_ID and Mailing_Line2. Mailing_Line2 is the owner's mailing city, state and ZIP only, so there is no owner mailing address. Situs_Addr non-blank on 20,396 rows; also land use, acres, legal description, certified market values, taxable value, last sale (REET, deed, price, date) and planning area. maxRecordCount 1000 with pagination; CORS reflects the caller's Origin. Terms: the item and its DCAT entry license the data under CC BY 4.0, with the county's accuracy disclaimer; the county GIS page adds an AS-IS website disclaimer. The county's 'Tax Parcel Viewer' web map item says 'For Internal County use only.', which is that web map, not the data. The county's terms do not cite RCW 42.56.070(8), unlike Clark and Snohomish. Verified live 2026-11-28: count, UPPER(Situs_Addr) LIKE '%MAIN%' returned 9 rows, PIN_STRING='990700044' returned exactly 1 row, and a point in Port Townsend returned parcel 989713601. Contact: the county GIS team through its GIS page (no role mailbox is published). Credit: Jefferson County GIS. Licensed under Creative Commons Attribution 4.0 International (https://creativecommons.org/licenses/by/4.0/). Jefferson County does not attest to the accuracy of the data contained herein and makes no warranty with respect to its correctness or validity.",
+      "addedAt": "2026-11-28"
+    },
+    {
+      "id": "wa-yakima",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Yakima",
+      "countySlug": "yakima-county",
+      "countyFips": "53077",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.yakimacounty.us/server/rest/services/Assessor/Taxlots/FeatureServer/2",
+          "serviceType": "FeatureServer",
+          "layerIndex": 2,
+          "layerName": "Taxlots",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ASSESSOR_N",
+              "label": "Assessor Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "TAXLOT_N",
+              "label": "Taxlot Number (hyphenated)",
+              "searchable": true
+            },
+            {
+              "name": "LAST_NAME",
+              "label": "Owner Last Name",
+              "searchable": true
+            },
+            {
+              "name": "FIRST_NAME",
+              "label": "Owner First Name",
+              "searchable": true
+            },
+            {
+              "name": "MIDDLE_NAME",
+              "label": "Owner Middle Name",
+              "searchable": false
+            },
+            {
+              "name": "ORG_NAME",
+              "label": "Owner Organization Name (when the owner is an organization)",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDR",
+              "label": "Site Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY",
+              "label": "Site City",
+              "searchable": false
+            },
+            {
+              "name": "SITUS_ZIP",
+              "label": "Site ZIP",
+              "searchable": false
+            },
+            {
+              "name": "MAILING_AD",
+              "label": "Owner Mailing Address",
+              "searchable": false
+            },
+            {
+              "name": "MAILING_CI",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "MAILING_STATE",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "MAILING_ZIP",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "ACRES",
+              "label": "Acres",
+              "searchable": false
+            },
+            {
+              "name": "USE_CODE",
+              "label": "Land Use",
+              "searchable": false
+            },
+            {
+              "name": "MKT_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "MKT_IMPVT",
+              "label": "Market Improvement Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://maps.yakimacounty.us/server/rest/services/Assessor/Taxlots/FeatureServer/2/query?where=UPPER(LAST_NAME)+LIKE+UPPER('%25SMITH%25')&outFields=ASSESSOR_N,LAST_NAME,FIRST_NAME,ORG_NAME,SITUS_ADDR,MAILING_AD,MAILING_CI&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "unknown",
+          "licenseUrl": "https://maps.yakimacounty.us/portal/home/item.html?id=53dcc06ff47544488ba847b472b32366",
+          "status": "live",
+          "lastVerified": "2026-12-19",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2027", "basis": "tax-year", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Yakima County Assessor (with Yakima County GIS)",
+        "url": "https://yakimacounty.us/918/Parcel-Information",
+        "email": null
+      },
+      "notes": "Yakima County, Washington (county seat Yakima; FIPS 53077). Served by the county's own ArcGIS Enterprise on maps.yakimacounty.us: Assessor/Taxlots FeatureServer layer 2 ('Taxlots'). Verified 2026-12-19: 99,260 rows, all carrying tax year 2027 but 36. The owner is split across columns: LAST_NAME on 75,629 rows (with FIRST_NAME and MIDDLE_NAME) when the owner is a person, and ORG_NAME on 23,590 rows when the owner is an organization; 41 rows carry neither and no row carries both. A search on LAST_NAME therefore does not find organization-owned parcels, which are searched on ORG_NAME: UPPER(LAST_NAME) LIKE '%SMITH%' returns 391 and UPPER(ORG_NAME) LIKE '%SMITH%' returns 48. LAST_NAME is declared before FIRST_NAME and ORG_NAME because the site's owner-field classifier and the stdio MCP server search the first owner-matching field. The owner mailing address is MAILING_AD (99,219 rows) with MAILING_CI, MAILING_STATE and MAILING_ZIP; the situs is SITUS_ADDR (99,169 rows, 5,218 of them the placeholder 'UN-ASSIGNED') with SITUS_CITY and SITUS_ZIP; the parcel id is ASSESSOR_N, eleven digits (for example 11071211002; an exact query returns 1 row), and TAXLOT_N is the hyphenated form of it. ACRES, USE_CODE, market values and current-use values are carried; no sale date is published. maxRecordCount 2000 with pagination; Query and Extract are enabled; CORS echoes the request Origin. License: the layer carries no licence text, so license is unknown. Informational only and not a legal record: verify with the Yakima County Assessor.",
+      "addedAt": "2026-12-19"
+    },
+    {
+      "id": "wa-benton",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Benton",
+      "countySlug": "benton-county",
+      "countyFips": "53005",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Benton County Geographic Information Systems",
+        "url": "https://www.bentoncountywa.gov/departments/geographic_information_systems/index.php",
+        "email": "GIS@co.benton.wa.us",
+        "phone": "509-786-5485"
+      },
+      "notes": "Benton County, Washington (Kennewick, Richland, Prosser; FIPS 53005) was requested on the site. The county's own ArcGIS Online layer, Parcels_and_Assess, carries 80,312 parcels with owner names, owner addresses and site addresses, refreshed daily (checked 2026-12-19). The atlas lists no endpoint for Benton because the layer's licence reads 'Benton County authorizes the user access, for non-commercial use only', and the county website's terms say any use other than personal, educational or non-commercial use 'requires prior written permission from Benton County, WA'. A paid lookup service is commercial use, and we have no permission. The Washington State Geoportal's open Current Parcels layer covers the county but has no owner fields, so it is not registered for owner lookups. Contact the county GIS office (below) about access.",
+      "addedAt": "2026-12-20",
+      "coverage": {
+        "reason": "licence-restricted",
+        "summary": "Benton County licenses its parcel data for non-commercial use only, and we don't have its written permission, so we don't index it. Ask the county GIS office at GIS@co.benton.wa.us or 509-786-5485, or request it and we'll tell you if that changes.",
+        "checked": "2026-12-20"
+      }
+    },
+    {
+      "id": "wa-cowlitz",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Cowlitz",
+      "countySlug": "cowlitz-county",
+      "countyFips": "53015",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.cowlitzwa.gov/ccserver/rest/services/Assessor/Parcels/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            {
+              "name": "PARCNO",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "ACCOUNTNO",
+              "label": "Account Number",
+              "searchable": true
+            },
+            {
+              "name": "DEED_HOLDER_NAME",
+              "label": "Owner Name (deed holder)",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_STREET_NAME",
+              "label": "Situs Address (street name; house number is SITUS_STREET_NUMBER)",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_STREET_NUMBER",
+              "label": "Situs House Number",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_STREET_DIRECTION",
+              "label": "Situs Street Direction",
+              "searchable": false
+            },
+            {
+              "name": "SITUS_STREET_SUFFIX",
+              "label": "Situs Street Type",
+              "searchable": false
+            },
+            {
+              "name": "SITUS_STREET_UNIT",
+              "label": "Situs Unit",
+              "searchable": false
+            },
+            {
+              "name": "SITUS_CITY",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_CODE",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "DEED_HOLDER_ADDRESS_2",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "DEED_HOLDER_ADDRESS_1",
+              "label": "Owner Mailing Address (first line, mostly empty)",
+              "searchable": false
+            },
+            {
+              "name": "DEED_HOLDER_CITY",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "DEED_HOLDER_STATE",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "DEED_HOLDER_ZIPCODE",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "USE_CODE_DESCRIPTION",
+              "label": "Land Use",
+              "searchable": false
+            },
+            {
+              "name": "SUBDIVISION",
+              "label": "Subdivision",
+              "searchable": false
+            },
+            {
+              "name": "LAND_ASSESSED_VALUE",
+              "label": "Assessed Land Value",
+              "searchable": false
+            },
+            {
+              "name": "IMPR_ASSESSED_VALUE",
+              "label": "Assessed Improvement Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://gis.cowlitzwa.gov/ccserver/rest/services/Assessor/Parcels/MapServer/0/query?where=UPPER(DEED_HOLDER_NAME)%20LIKE%20UPPER('%25SMITH%25')&outFields=PARCNO,DEED_HOLDER_NAME,SITUS_STREET_NUMBER,SITUS_STREET_NAME,SITUS_CITY&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2aaad0d4adec4fb9ba18c38304b6ce69",
+          "status": "live",
+          "lastVerified": "2026-12-24",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "no-date", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Cowlitz County Assessor",
+        "url": null,
+        "email": null,
+        "phone": "(360) 577-3010"
+      },
+      "notes": "Cowlitz County, Washington (FIPS 53015). Served by the Assessor's 'Parcels' map service on the county's own server. Read 2026-12-24: 58,000 rows, with PARCNO on 57,999 and the owner (DEED_HOLDER_NAME) on 57,959 (over 99%). PARCNO is not always unique: one value read that day was on 102 rows. The owner's street or box is in DEED_HOLDER_ADDRESS_2, on 57,637 (over 99%); DEED_HOLDER_ADDRESS_1 is filled on only 4,712. The site address is split: SITUS_STREET_NUMBER and SITUS_STREET_NAME are both filled on 46,005 (79%), with the direction, type and unit in columns of their own. This record lists only the street name as the site address, so UrbanKit Studio's hosted address lookup can't check the house number and returns no owner here. Search by owner, by parcel id, or on the house number and street name together. An owner search for SMITH matches 525 rows. The server returns at most 2,000 rows a request and supports pagination. The server sent no cross-origin header, so a browser may be refused. Terms: 'Public data. No restrictions noted'.",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "wa-okanogan",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Okanogan",
+      "countySlug": "okanogan-county",
+      "countyFips": "53047",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '47')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='47'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-24",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='47'"
+        }
+      ],
+      "contact": {
+        "department": "Okanogan County Assessor",
+        "url": "https://www.okanogancounty.gov/",
+        "email": null,
+        "phone": "(509) 422-7190"
+      },
+      "notes": "Okanogan County, Washington (FIPS 53047). Served by the Washington State Geoportal's 'Current Parcels' layer, which the state builds from the counties' data, filtered with COUNTY_NM='47' (the column holds the county code, not the name). The state last edited this data on 2026-04-08, so a later change can be missing. Read 2026-12-24: 57,593 rows, with the county's parcel id (ORIG_PARCEL_ID) on 57,583 (over 99%). The layer has no owner columns, so it can't answer who owns a parcel. The site address (SITUS_ADDRESS) is filled on 15,496 (27%) and starts with a house number on 15,453, so an address lookup can find only those parcels. DATA_LINK, a link to the county's record of the parcel, is on 50,880 (88%). The sample query, for MAIN in SITUS_ADDRESS, matches 93 rows. The server returns at most 2,000 rows a request, supports pagination and allows browser requests from any site. Terms: open data, 'for any purpose, including commercial use', with no warranty; it is not meant for legal, engineering or surveying use.",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "wa-stevens",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Stevens",
+      "countySlug": "stevens-county",
+      "countyFips": "53065",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '65')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='65'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-24",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='65'"
+        }
+      ],
+      "contact": {
+        "department": "Stevens County Assessor",
+        "url": "https://www.stevenscountywa.gov/20835/assessor",
+        "email": null,
+        "phone": "(509) 684-6161"
+      },
+      "notes": "Stevens County, Washington (FIPS 53065). Served by the Washington State Geoportal's 'Current Parcels' layer, which the state builds from the counties' data, filtered with COUNTY_NM='65' (the column holds the county code, not the name). The state last edited this data on 2026-04-08, so a later change can be missing. Read 2026-12-24: 42,943 rows, with the county's parcel id (ORIG_PARCEL_ID) on 42,942 (over 99%). The layer has no owner columns, so it can't answer who owns a parcel. The site address (SITUS_ADDRESS) is filled on 25,080 (58%) and starts with a house number on 25,079, so an address lookup can find only those parcels. DATA_LINK, a link to the county's record of the parcel, is on every row. The sample query, for MAIN in SITUS_ADDRESS, matches 331 rows. The server returns at most 2,000 rows a request, supports pagination and allows browser requests from any site. Terms: open data, 'for any purpose, including commercial use', with no warranty; it is not meant for legal, engineering or surveying use.",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "wa-adams",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Adams",
+      "countySlug": "adams-county",
+      "countyFips": "53001",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '1')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='1'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='1'"
+        }
+      ],
+      "contact": {
+        "department": "Adams County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Adams County, Washington (FIPS 53001). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='1'. The column holds the county code, not the name. On 2026-12-26 the county had 13,719 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 13,709 (over 99%). Only 13,324 of the numbers are different, so one parcel can be on several rows. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 6,584 (48%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Adams County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 266 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Adams County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-asotin",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Asotin",
+      "countySlug": "asotin-county",
+      "countyFips": "53003",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '3')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='3'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25RIVER%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='3'"
+        }
+      ],
+      "contact": {
+        "department": "Asotin County Assessor",
+        "url": "https://www.asotincountywa.gov/500/Property-Search",
+        "email": null
+      },
+      "notes": "Asotin County, Washington (FIPS 53003). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='3'. The column holds the county code, not the name. On 2026-12-26 the county had 13,629 rows. The parcel number (column 'ORIG_PARCEL_ID') is on every row. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 9,486 (70%), so an address lookup can't find the other parcels. The address column holds the town too. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Asotin County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for RIVER in the property address matched 405 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Asotin County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-chelan",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Chelan",
+      "countySlug": "chelan-county",
+      "countyFips": "53007",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '7')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='7'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='7'"
+        }
+      ],
+      "contact": {
+        "department": "Chelan County Assessor",
+        "url": "https://www.co.chelan.wa.us/assessor",
+        "email": null
+      },
+      "notes": "Chelan County, Washington (FIPS 53007). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='7'. The column holds the county code, not the name. On 2026-12-26 the county had 48,714 rows. The parcel number (column 'ORIG_PARCEL_ID') is on every row. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 38,775 (80%), so an address lookup can't find the other parcels. The address column holds the town too. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Chelan County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 120 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Chelan County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-clallam",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Clallam",
+      "countySlug": "clallam-county",
+      "countyFips": "53009",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '9')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='9'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='9'"
+        }
+      ],
+      "contact": {
+        "department": "Clallam County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Clallam County, Washington (FIPS 53009). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='9'. The column holds the county code, not the name. On 2026-12-26 the county had 54,516 rows. The parcel number (column 'ORIG_PARCEL_ID') is on every row. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 35,408 (65%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Clallam County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 22 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Clallam County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-columbia",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Columbia",
+      "countySlug": "columbia-county",
+      "countyFips": "53013",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '13')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='13'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='13'"
+        }
+      ],
+      "contact": {
+        "department": "Columbia County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Columbia County, Washington (FIPS 53013). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='13'. The column holds the county code, not the name. On 2026-12-26 the county had 5,477 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 5,470 (over 99%). Only 5,280 of the numbers are different, so one parcel can be on several rows. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 2,466 (45%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Columbia County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 184 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Columbia County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-douglas",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Douglas",
+      "countySlug": "douglas-county",
+      "countyFips": "53017",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '17')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='17'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='17'"
+        }
+      ],
+      "contact": {
+        "department": "Douglas County Assessor",
+        "url": "https://www.douglascountywa.gov/240/GIS-Maps",
+        "email": null
+      },
+      "notes": "Douglas County, Washington (FIPS 53017). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='17'. The column holds the county code, not the name. On 2026-12-26 the county had 29,832 rows. The parcel number (column 'ORIG_PARCEL_ID') is on every row. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 18,270 (61%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Douglas County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 37 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Douglas County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-ferry",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Ferry",
+      "countySlug": "ferry-county",
+      "countyFips": "53019",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '19')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='19'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='19'"
+        }
+      ],
+      "contact": {
+        "department": "Ferry County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Ferry County, Washington (FIPS 53019). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='19'. The column holds the county code, not the name. On 2026-12-26 the county had 9,229 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 9,220 (over 99%). A property address that starts with a house number (column 'SITUS_ADDRESS') is on 4,588 (50%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Ferry County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 22 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Ferry County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-franklin",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Franklin",
+      "countySlug": "franklin-county",
+      "countyFips": "53021",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '21')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='21'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='21'"
+        }
+      ],
+      "contact": {
+        "department": "Franklin County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Franklin County, Washington (FIPS 53021). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='21'. The column holds the county code, not the name. On 2026-12-26 the county had 34,528 rows. The parcel number (column 'ORIG_PARCEL_ID') is on every row. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 28,456 (82%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Franklin County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 12 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Franklin County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-garfield",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Garfield",
+      "countySlug": "garfield-county",
+      "countyFips": "53023",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '23')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='23'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='23'"
+        }
+      ],
+      "contact": {
+        "department": "Garfield County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Garfield County, Washington (FIPS 53023). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='23'. The column holds the county code, not the name. On 2026-12-26 the county had 4,159 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 4,158 (over 99%). A property address that starts with a house number (column 'SITUS_ADDRESS') is on 1,169 (28%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Garfield County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 143 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Garfield County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-grant",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Grant",
+      "countySlug": "grant-county",
+      "countyFips": "53025",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '25')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='25'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='25'"
+        }
+      ],
+      "contact": {
+        "department": "Grant County Assessor",
+        "url": "https://www.grantcountywa.gov/248/Assessor",
+        "email": null
+      },
+      "notes": "Grant County, Washington (FIPS 53025). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='25'. The column holds the county code, not the name. On 2026-12-26 the county had 59,368 rows. The parcel number (column 'ORIG_PARCEL_ID') is on every row. Only 58,222 of the numbers are different, so one parcel can be on several rows. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 39,701 (67%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Grant County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 380 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Grant County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-grays-harbor",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Grays Harbor",
+      "countySlug": "grays-harbor-county",
+      "countyFips": "53027",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: 'GraysHarbor')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='GraysHarbor'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='GraysHarbor'"
+        }
+      ],
+      "contact": {
+        "department": "Grays Harbor County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Grays Harbor County, Washington (FIPS 53027). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='GraysHarbor'. On 2026-12-26 the county had 61,944 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 61,115 (99%). A property address that starts with a house number (column 'SITUS_ADDRESS') is on 41,956 (68%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Grays Harbor County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 286 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Grays Harbor County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-kitsap",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Kitsap",
+      "countySlug": "kitsap-county",
+      "countyFips": "53035",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '35')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='35'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='35'"
+        }
+      ],
+      "contact": {
+        "department": "Kitsap County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Kitsap County, Washington (FIPS 53035). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='35'. The column holds the county code, not the name. On 2026-12-26 the county had 139,602 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 129,578 (93%). Only 116,900 of the numbers are different, so one parcel can be on several rows. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 109,581 (78%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Kitsap County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 61 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Kitsap County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-kittitas",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Kittitas",
+      "countySlug": "kittitas-county",
+      "countyFips": "53037",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '37')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='37'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='37'"
+        }
+      ],
+      "contact": {
+        "department": "Kittitas County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Kittitas County, Washington (FIPS 53037). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='37'. The column holds the county code, not the name. On 2026-12-26 the county had 38,844 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 38,760 (over 99%). Only 38,172 of the numbers are different, so one parcel can be on several rows. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 25,046 (64%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Kittitas County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 243 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Kittitas County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-klickitat",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Klickitat",
+      "countySlug": "klickitat-county",
+      "countyFips": "53039",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '39')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='39'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='39'"
+        }
+      ],
+      "contact": {
+        "department": "Klickitat County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Klickitat County, Washington (FIPS 53039). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='39'. The column holds the county code, not the name. On 2026-12-26 the county had 21,643 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 21,328 (99%). A property address that starts with a house number (column 'SITUS_ADDRESS') is on 10,999 (51%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Klickitat County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 332 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Klickitat County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-lewis",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Lewis",
+      "countySlug": "lewis-county",
+      "countyFips": "53041",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '41')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='41'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='41'"
+        }
+      ],
+      "contact": {
+        "department": "Lewis County Assessor",
+        "url": "https://lewiscountywa.gov/offices/assessor/",
+        "email": null
+      },
+      "notes": "Lewis County, Washington (FIPS 53041). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='41'. The column holds the county code, not the name. On 2026-12-26 the county had 57,929 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 57,601 (99%). Only 55,873 of the numbers are different, so one parcel can be on several rows. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 37,936 (65%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Lewis County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 522 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Lewis County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-lincoln",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Lincoln",
+      "countySlug": "lincoln-county",
+      "countyFips": "53043",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '43')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='43'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='43'"
+        }
+      ],
+      "contact": {
+        "department": "Lincoln County Assessor",
+        "url": "https://www.co.lincoln.wa.us/250/Assessor",
+        "email": null
+      },
+      "notes": "Lincoln County, Washington (FIPS 53043). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='43'. The column holds the county code, not the name. On 2026-12-26 the county had 36,743 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 33,805 (92%). Only 17,042 of the numbers are different, so one parcel can be on several rows. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 31,833 (87%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Lincoln County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 562 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Lincoln County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-mason",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Mason",
+      "countySlug": "mason-county",
+      "countyFips": "53045",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '45')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='45'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='45'"
+        }
+      ],
+      "contact": {
+        "department": "Mason County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Mason County, Washington (FIPS 53045). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='45'. The column holds the county code, not the name. On 2026-12-26 the county had 60,563 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 60,561 (over 99%). Only 55,123 of the numbers are different, so one parcel can be on several rows. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 41,165 (68%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Mason County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 15 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Mason County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-pacific",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Pacific",
+      "countySlug": "pacific-county",
+      "countyFips": "53049",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '49')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='49'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='49'"
+        }
+      ],
+      "contact": {
+        "department": "Pacific County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Pacific County, Washington (FIPS 53049). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='49'. The column holds the county code, not the name. On 2026-12-26 the county had 56,864 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 56,694 (over 99%). Only 32,994 of the numbers are different, so one parcel can be on several rows. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 27,823 (49%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Pacific County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 70 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Pacific County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-pend-oreille",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Pend Oreille",
+      "countySlug": "pend-oreille-county",
+      "countyFips": "53051",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: 'PendOreille')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='PendOreille'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='PendOreille'"
+        }
+      ],
+      "contact": {
+        "department": "Pend Oreille County Assessor",
+        "url": "https://www.pendoreille.gov/assessor/page/real-property-search",
+        "email": null
+      },
+      "notes": "Pend Oreille County, Washington (FIPS 53051). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='PendOreille'. On 2026-12-26 the county had 16,852 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 15,649 (93%). A property address that starts with a house number (column 'SITUS_ADDRESS') is on 10,396 (62%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Pend Oreille County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 143 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Pend Oreille County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-san-juan",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "San Juan",
+      "countySlug": "san-juan-county",
+      "countyFips": "53055",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: 'SanJuan')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='SanJuan'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='SanJuan'"
+        }
+      ],
+      "contact": {
+        "department": "San Juan County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "San Juan County, Washington (FIPS 53055). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='SanJuan'. On 2026-12-26 the county had 17,401 rows. The parcel number (column 'ORIG_PARCEL_ID') is on every row. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 11,211 (64%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the San Juan County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 20 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the San Juan County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-skagit",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Skagit",
+      "countySlug": "skagit-county",
+      "countyFips": "53057",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '57')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='57'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='57'"
+        }
+      ],
+      "contact": {
+        "department": "Skagit County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Skagit County, Washington (FIPS 53057). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='57'. The column holds the county code, not the name. On 2026-12-26 the county had 83,089 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 77,654 (93%). Only 72,973 of the numbers are different, so one parcel can be on several rows. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 53,762 (65%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Skagit County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 238 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Skagit County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-skamania",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Skamania",
+      "countySlug": "skamania-county",
+      "countyFips": "53059",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '59')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='59'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25RIVER%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='59'"
+        }
+      ],
+      "contact": {
+        "department": "Skamania County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Skamania County, Washington (FIPS 53059). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='59'. The column holds the county code, not the name. On 2026-12-26 the county had 8,362 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 8,354 (over 99%). A property address that starts with a house number (column 'SITUS_ADDRESS') is on 5,419 (65%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Skamania County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for RIVER in the property address matched 305 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Skamania County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-wahkiakum",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Wahkiakum",
+      "countySlug": "wahkiakum-county",
+      "countyFips": "53069",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '69')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='69'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='69'"
+        }
+      ],
+      "contact": {
+        "department": "Wahkiakum County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Wahkiakum County, Washington (FIPS 53069). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='69'. The column holds the county code, not the name. On 2026-12-26 the county had 4,441 rows. The parcel number (column 'ORIG_PARCEL_ID') is on every row. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 2,858 (64%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Wahkiakum County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 24 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Wahkiakum County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-whatcom",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Whatcom",
+      "countySlug": "whatcom-county",
+      "countyFips": "53073",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '73')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='73'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='73'"
+        }
+      ],
+      "contact": {
+        "department": "Whatcom County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Whatcom County, Washington (FIPS 53073). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='73'. The column holds the county code, not the name. On 2026-12-26 the county had 117,813 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 116,368 (99%). A property address that starts with a house number (column 'SITUS_ADDRESS') is on 97,009 (82%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Whatcom County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 662 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Whatcom County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "wa-whitman",
+      "state": "WA",
+      "stateName": "Washington",
+      "stateSlug": "washington",
+      "county": "Whitman",
+      "countySlug": "whitman-county",
+      "countyFips": "53075",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2026",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ORIG_PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID_NR",
+              "label": "State Parcel ID (county code and parcel id)",
+              "searchable": true
+            },
+            {
+              "name": "COUNTY_NM",
+              "label": "County Code (filter: '75')",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ADDRESS",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY_NM",
+              "label": "Situs City",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_ZIP_NR",
+              "label": "Situs ZIP",
+              "searchable": false
+            },
+            {
+              "name": "LANDUSE_CD",
+              "label": "Land Use Code",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_LAND",
+              "label": "Market Land Value",
+              "searchable": false
+            },
+            {
+              "name": "VALUE_BLDG",
+              "label": "Market Building Value",
+              "searchable": false
+            },
+            {
+              "name": "DATA_LINK",
+              "label": "County Record Link",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services.arcgis.com/jsIt88o09Q0r1j8h/arcgis/rest/services/Current_Parcels/FeatureServer/0/query?where=COUNTY_NM='75'%20AND%20UPPER(SITUS_ADDRESS)%20LIKE%20UPPER('%25MAIN%25')&outFields=ORIG_PARCEL_ID,SITUS_ADDRESS,SITUS_CITY_NM&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=2b603a599a0842a3b2284c04c8927f35",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-08", "basis": "layer-edited", "checked": "2026-12-26" },
+          "scopeWhere": "COUNTY_NM='75'"
+        }
+      ],
+      "contact": {
+        "department": "Whitman County Assessor",
+        "url": null,
+        "email": null
+      },
+      "notes": "Whitman County, Washington (FIPS 53075). This is the county's part of a parcel layer that the State of Washington puts together from the data of all 39 counties, so always filter it with COUNTY_NM='75'. The column holds the county code, not the name. On 2026-12-26 the county had 34,998 rows. The parcel number (column 'ORIG_PARCEL_ID') is on 33,225 (95%). Only 32,952 of the numbers are different, so one parcel can be on several rows. A property address that starts with a house number (column 'SITUS_ADDRESS') is on 11,892 (34%), so an address lookup can't find the other parcels. The layer has no owner names. For an owner, open the link in the column 'DATA_LINK' or ask the Whitman County Assessor. The state last edited this data on 2026-04-08, so a later change can be missing. As a test, a search for MAIN in the property address matched 432 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the state calls this open data and allows any use, including commercial use. It gives no warranty and says the data isn't meant for legal, engineering or surveying work. Check a result with the Whitman County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    }
+  ]
+}

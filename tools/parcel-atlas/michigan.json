@@ -1,0 +1,956 @@
+{
+  "stateSlug": "michigan",
+  "stateName": "Michigan",
+  "stateAbbrev": "MI",
+  "lastUpdated": "2026-12-26",
+  "counties": [
+    {
+      "id": "mi-kent",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Kent",
+      "countySlug": "kent-county",
+      "countyFips": "26081",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Kent County GIS",
+        "url": "https://www.kentcountymi.gov/246/Geographic-Information-System-GIS",
+        "email": null
+      },
+      "notes": "Retired 2026-11-13, with the reason: around 2026-11-12 Kent County locked its public ArcGIS server (gis.kentcountymi.gov/agisprod). On 2026-11-13, anonymous requests for the registered layer (ParcelsWithCondos MapServer layer 0) and for its service answer ArcGIS error 499 'Token Required', and ParcelsWithCondos is no longer in the server's anonymous service list; the OpenData folder also answers 499 'Token Required'. The same request for the server's service list answers 200 and lists only BaseMap, Kent_County_Public_Incidents, MasterGeocoder, ParcelAnnotation, SafeMeds_SafeSharp and a Utilities folder, so the server is up and the parcel services are the part that went private. The open data hub address the record carried (www.kentcountymi-accesskent.opendata.arcgis.com) presents a TLS certificate issued for a different host name, so it is not a usable source either. No statewide public parcel layer with owner names was found for Michigan as of 2026-11-13, so there is no other public copy to point at. Re-register from the county's server if it republishes the parcel layer anonymously. On 2026-11-23 the county's Bureau of Equalization answered our request with its 2026 fee schedule for parcel data exports (dated 4/23/2026): name, address, assessed and taxable values at $0.025 per record, and the same plus sales or descriptions at $0.05 per record, for 227,169 real parcels, $5,679.23 or $11,358.45 for the whole county; a $25.00 custom query fee; prior payment required. The schedule adds that individual parcels may be viewed free on kentcountymi.gov. An export is a copy, not a layer this atlas can query, and UrbanKit has not bought one. Observed 2026-11-23: the server's anonymous service list now also lists ParcelsPublicView, as a MapServer (capabilities Map, Query, Data) and a FeatureServer (Query), each with one layer 0 'Parcels With Condos' of 232,246 polygons. Its fields are PPN_TEXT, PPN, PNUM, TAXPARCEL_FLAG, INROW_FLAG, PROPERTYADDRESS, PROPADDRESSCITY, PROPADDRESSSTATE_ZIPCODE, PROPERTYCLASS, GOVERNMENTALUNIT, SCHOOLDISTRICT, SEVTRIBUNAL1, TAXABLETRIBUNAL1, ACREAGE, SUMMARYTOTALACREAGE, CONDO_FLAG, HYDRO_FLAG, RAILRDROW_FLAG, COMMONELEMENT_FLAG and geometry, with no owner name or owner mailing address. That public view is not indexed yet, so this record still has no endpoint; the owner columns stay behind the login (ParcelsWithCondos and the OpenData folder still answer 499 'Token Required' that day). Prior record (Kent County, Michigan; Grand Rapids metro; FIPS 26081; last verified live 2026-08-29): a countywide parcel layer including condominium units, 232,036 parcels, 22 fields: PPN, TAXPARCEL_FLAG, OWNERNAME1, OWNERNAME2, OWNERCAREOF, OWNERADDRESS, OWNERCITY, OWNERZIPCODE, PROPERTYADDRESS, PROPADDRESSCITY, PROPADDRESSSTATE_ZIPCODE, PROPERTYCLASS, GOVERNMENTALUNIT, SCHOOLDISTRICT, SEV and taxable value fields, ACREAGE, PNUM, geometry. PPN was a 10-digit county-township-parcel number and values were space-padded. The earlier 2026-06-06 outage note (the whole server was offline) is superseded: the server answered again by 2026-08-29 and is now locked on purpose.",
+      "coverage": {
+        "reason": "login-required",
+        "summary": "Since around 2026-11-12 Kent County's parcel data with owner names needs a login token, so we don't index it; its public parcel view has no owners. The county sells parcel exports from $0.025 a record. Ask Kent County GIS, or request it and we'll tell you if that changes.",
+        "checked": "2026-12-14"
+      }
+    },
+    {
+      "id": "mi-oakland",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Oakland",
+      "countySlug": "oakland-county",
+      "ownerFieldNote": {
+        "body": "Oakland County's public parcel layer documents NAME1 and NAME2 as owner columns, but neither is populated on the public service: a live sample of 300 records returned no value in either, so no query can retrieve ownership here. The service publishes no stated reason. Key PIN, parcel identification number, site address, site city and property class code are populated and searchable. Ownership is available from the county directly.",
+        "source": {
+          "label": "Oakland County Enterprise GIS",
+          "url": "https://www.oakgov.com/government/information-technology/enterprise-gis"
+        }
+      },
+      "countyFips": "26125",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gisservices.oakgov.com/arcgis/rest/services/Enterprise/EnterpriseOpenParcelDataMapService/MapServer/1",
+          "serviceType": "MapServer",
+          "layerIndex": 1,
+          "layerName": "Tax Parcel Plus",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            {
+              "name": "KEYPIN",
+              "label": "Key PIN",
+              "searchable": true
+            },
+            {
+              "name": "PIN",
+              "label": "Parcel Identification Number",
+              "searchable": true
+            },
+            {
+              "name": "NAME1",
+              "label": "Owner Name 1 (redacted on public layer)",
+              "searchable": false
+            },
+            {
+              "name": "NAME2",
+              "label": "Owner Name 2 (redacted on public layer)",
+              "searchable": false
+            },
+            {
+              "name": "SITEADDRESS",
+              "label": "Site Address",
+              "searchable": true
+            },
+            {
+              "name": "SITECITY",
+              "label": "Site City",
+              "searchable": true
+            },
+            {
+              "name": "CVTTAXDESCRIPTION",
+              "label": "City/Village/Township Tax Description",
+              "searchable": false
+            },
+            {
+              "name": "CLASSCODE",
+              "label": "Property Class Code",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://gisservices.oakgov.com/arcgis/rest/services/Enterprise/EnterpriseOpenParcelDataMapService/MapServer/1/query?where=PIN%3D'2536483012'&outFields=PIN,NAME1,SITEADDRESS,SITECITY&returnGeometry=false&f=json",
+          "license": "public",
+          "licenseUrl": "https://accessoakland.oakgov.com/",
+          "status": "live",
+          "lastVerified": "2026-05-15",
+          "verifiedBy": "automated",
+          "dataAsOf": { "date": "2026-12-18", "basis": "newest-change", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Oakland County Enterprise GIS",
+        "url": "https://www.oakgov.com/government/information-technology/enterprise-gis",
+        "email": "servicecenter@oakgov.com"
+      },
+      "notes": "Oakland County (Detroit metro NW, county seat Pontiac) serves 332k+ parcels via EnterpriseOpenParcelDataMapService/MapServer/1 (branded 'Tax Parcel Plus'). The public layer exposes PIN, KEYPIN, SITEADDRESS, SITECITY, SITESTATE, SITEZIP5, POSTALADDRESS, CLASSCODE, CVTTAXCODE, CVTTAXDESCRIPTION, ASSESSEDVALUE, TAXABLEVALUE, STRUCTURE_DESC, LIVING_AREA_SQFT, NUM_BEDS, NUM_BATHS. Owner name redacted: NAME1 and NAME2 fields are present in the schema but return null in all public query results as of 2026-05-15. Full owner data is available only through the fee-based Property Gateway at gis.oakgov.com/PropertyGateway/. The public Access Oakland portal (accessoakland.oakgov.com) hosts the same OC Tax Parcels (Public) dataset. PIN format is 10-digit Michigan standard. For parcel-boundary-only use cases (without owner), this endpoint is fully functional.",
+      "capabilityOverrides": {
+        "owner_name": {
+          "status": "not_published",
+          "basis": {
+            "type": "endpoint_schema",
+            "note": "Oakland County's public parcel layer documents NAME1 and NAME2 as owner columns, but neither carries a value in any record sampled, so no query can return ownership here. The service states no reason.",
+            "sourceUrl": "https://www.oakgov.com/government/information-technology/enterprise-gis"
+          }
+        }
+      }
+    },
+    {
+      "id": "mi-wayne",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Wayne",
+      "countySlug": "wayne-county",
+      "countyFips": "26163",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services1.arcgis.com/b6rkZNtCd6Mx2gvB/arcgis/rest/services/Parcels_AssessmentData/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "ParcelsFINAL5",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "pnum",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "OwnerName",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "Address",
+              "label": "Site Address",
+              "searchable": true
+            },
+            {
+              "name": "Muni",
+              "label": "City or Township",
+              "searchable": true
+            },
+            {
+              "name": "OwnerAddress",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "OwnerCity",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "OwnerState",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "OwnerZip",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "PropertyClass",
+              "label": "Property Class Code",
+              "searchable": false
+            },
+            {
+              "name": "Acerage",
+              "label": "Acres",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://services1.arcgis.com/b6rkZNtCd6Mx2gvB/arcgis/rest/services/Parcels_AssessmentData/FeatureServer/0/query?where=UPPER(OwnerName)%20LIKE%20UPPER('%25SMITH%25')&outFields=pnum,OwnerName,Address,Muni,OwnerAddress&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.waynecountymi.gov/Services/Maps-Data/Parcel-GIS-Viewer",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026", "basis": "tax-year", "checked": "2026-12-26" },
+          "maxRecordCount": 2000
+        }
+      ],
+      "contact": {
+        "department": "Wayne County GIS",
+        "url": "https://data-wayne.opendata.arcgis.com/",
+        "email": null
+      },
+      "notes": "Wayne County, Michigan (Detroit; FIPS 26163). Published by the county on ArcGIS Online, in the layer 'ParcelsFINAL5'. It covers Detroit and the county's 42 other cities and townships. On 2026-12-26 the layer had 812,672 rows, with the owner (column 'OwnerName') on 805,355 (99%), the owner's mailing address (column 'OwnerAddress') on 805,288 (99%) and a property address (column 'Address') on 805,152 (99%). 784,547 of the addresses start with a house number, and most of them leave out the street type, such as ST or AVE. The city or township is in the column 'Muni'. The parcel number is in the column 'pnum' and has 14 digits. ArcGIS shows that the layer was last edited on 2026-12-16, but the owner names are older. We checked samples of parcels sold in Detroit. The layer names the new owner on 97% of those sold from July to September 2025, on 63% from October to December 2025, and on 2% since July 2026. So most of its owner names are from about the end of 2025. As a test, an owner search for SMITH matched 6,487 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the county's parcel viewer says that the data is for public reference and general knowledge, and that people who use it exempt the county from legal liability. The county collects the data from its cities and townships and doesn't own it. We found no other restriction on using the data. Check a result with the city or township assessor before you rely on it."
+    },
+    {
+      "id": "mi-macomb",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Macomb",
+      "countySlug": "macomb-county",
+      "countyFips": "26099",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services6.arcgis.com/K0qS4r8AEJxrE8em/arcgis/rest/services/Macomb_County_Parcel_Data/FeatureServer/10",
+          "serviceType": "FeatureServer",
+          "layerIndex": 10,
+          "layerName": "Macomb County Tax Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "TAX_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "ownername1",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "propstreetcombined",
+              "label": "Site Address",
+              "searchable": true
+            },
+            {
+              "name": "propertyCityStateZip",
+              "label": "Site City, State and ZIP",
+              "searchable": true
+            },
+            {
+              "name": "CVT_NAME",
+              "label": "Community",
+              "searchable": true
+            },
+            {
+              "name": "zoning",
+              "label": "Zoning",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://services6.arcgis.com/K0qS4r8AEJxrE8em/arcgis/rest/services/Macomb_County_Parcel_Data/FeatureServer/10/query?where=UPPER(ownername1)%20LIKE%20UPPER('%25SMITH%25')&outFields=TAX_ID,ownername1,propstreetcombined,propertyCityStateZip&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": null,
+          "status": "live",
+          "lastVerified": "2026-08-25",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-11-28", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Macomb County GIS",
+        "url": "https://gis.macombgov.org/",
+        "email": null
+      },
+      "notes": "Tax parcel layer at layer index 10 of the Macomb County Parcel Data service, not layer 0. 332,971 parcels with owner names on 331,114 rows (99.4 percent), real individuals. Columns: TAX_ID, ownername1, propstreetcombined, propertyCityStateZip, CVT_NAME, zoning. No mailing address. The service metadata reports wkid null, which normally signals a projection problem, but the buffered spatial query answers correctly and was verified against a live address; the null is a metadata quirk rather than a broken layer."
+    },
+    {
+      "id": "mi-lenawee",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Lenawee",
+      "countySlug": "lenawee-county",
+      "countyFips": "26091",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services6.arcgis.com/mjEvhc9AE3ceAXtG/arcgis/rest/services/Lenawee_Parcels_Public/FeatureServer/2",
+          "serviceType": "FeatureServer",
+          "layerIndex": 2,
+          "layerName": "Lenawee Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "TAXID",
+              "label": "Parcel ID (Tax ID)",
+              "searchable": true
+            },
+            {
+              "name": "PACKPARNUM",
+              "label": "Packed Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "OWNNM1",
+              "label": "Owner Name 1",
+              "searchable": true
+            },
+            {
+              "name": "OWNNM2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "PRADDCOMB",
+              "label": "Property Address (Combined)",
+              "searchable": true
+            },
+            {
+              "name": "PRADDRCITY",
+              "label": "Property Address City",
+              "searchable": true
+            },
+            {
+              "name": "LIBERPAGE",
+              "label": "Liber/Page (Deed Reference)",
+              "searchable": false
+            },
+            {
+              "name": "ACRECALC",
+              "label": "Calculated Acreage",
+              "searchable": false
+            },
+            {
+              "name": "BSALink",
+              "label": "BS&A Online Record Link",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://services6.arcgis.com/mjEvhc9AE3ceAXtG/arcgis/rest/services/Lenawee_Parcels_Public/FeatureServer/2/query?where=UPPER(OWNNM1)%20LIKE%20UPPER('%25SMITH%25')&outFields=TAXID,PACKPARNUM,OWNNM1,OWNNM2,PRADDCOMB,PRADDRCITY&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.lenawee.mi.us/214/Mapping-GIS",
+          "status": "live",
+          "lastVerified": "2026-09-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-03", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Lenawee County Equalization Department, GIS Division",
+        "url": "https://www.lenawee.mi.us/214/Mapping-GIS",
+        "email": null
+      },
+      "notes": "Lenawee County (county seat Adrian) publishes its countywide parcels as layer 2 'Lenawee Parcels' of the hosted feature service Lenawee_Parcels_Public. The layer carries TAXID, the dashed Michigan parcel number (for example RG0-109-4150-00), and its packed form PACKPARNUM; owner names OWNNM1 and OWNNM2; and the property (situs) address in PRADDCOMB with its components PRADDRNUM, PRADDRSTR, PRADDRCITY and PRADDRZIP. There is no owner mailing-address field. LIBERPAGE is the deed liber and page, and BSALink is a per-parcel link into the county's BS&A Online record for deed and tax detail. Re-verified 2026-09-26: the layer holds 55,211 parcels and an UPPER(OWNNM1) LIKE '%SMITH%' query returned live owner rows. CORS is open (Access-Control-Allow-Origin: *). The layer's item page carries the county's standard disclaimer that the map is for reference only and is not a legal description."
+    },
+    {
+      "id": "mi-iron",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Iron",
+      "countySlug": "iron-county",
+      "countyFips": "26071",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Iron County Equalization Department",
+        "url": "https://ironmi.com/equalization",
+        "email": null
+      },
+      "notes": "Iron County, Michigan (Crystal Falls and Iron River; FIPS 26071) has no public ArcGIS REST service with owner names as of 2026-11-10. The county's Equalization Department links a Colligo GIS viewer, which is a proprietary web map with no query service, and the only Iron County parcel layer on ArcGIS Online, 'Parcels - MI - Iron County' (last modified 2022-07-27), answers 'Token Required' (re-tested 2026-12-13 with the same result, so the layer needs a login). No statewide public parcel layer with owner names was found as of 2026-11-10. Parcel and tax records can be searched through the county's BS&A Online portal, which returns no geometry and offers no field-level API, and through the Equalization Department's viewer. Two same-name ArcGIS parcel applications belong to other states and do not cover this county: Iron County, Utah's and Iron County, Missouri's.",
+      "coverage": {
+        "reason": "login-required",
+        "summary": "Iron County, Michigan shows parcels in a Colligo viewer, and the only parcel layer on ArcGIS Online needs a login, so we don't index it. Use the county's viewer or its BS&A Online portal, or request it and we'll tell you if that changes.",
+        "checked": "2026-12-14"
+      }
+    },
+    {
+      "id": "mi-alcona",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Alcona",
+      "countySlug": "alcona-county",
+      "countyFips": "26001",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Alcona County Equalization Department (106 5th St., P.O. Box 322, Harrisville, MI 48740)",
+        "url": "https://alconacountymi.com/home/equalization-department/",
+        "email": null,
+        "phone": "(989) 724-9430"
+      },
+      "notes": "No public ArcGIS REST parcel layer with owner names was found for Alcona County, Michigan (county seat Harrisville; FIPS 26001) as of 2026-11-01. The county website's GIS Property Maps link opens a Schneider Beacon application (beacon.schneidercorp.com, AppID 1164), which answered a scripted request with a bot-check page, and its Equalization page links BS&A Online for assessing records; neither is a query service we can use. No statewide public parcel layer with owner names was found as of 2026-11-10. ArcGIS Online searches for Alcona parcels found a 2021 parcel layer covering Alcona Township only, a 2023 third-party copy in an aggregator's schema on a university account, and county broadband and boundary layers without parcels; none is a county parcel source. The same search shape finds Lenawee County's own parcel layer, registered in this file, so the absence is meaningful. Owner and tax records can be looked up on the county's Beacon map or BS&A Online, or by asking the Equalization Department. Re-check if the county publishes a public parcel service.",
+      "addedAt": "2026-11-01",
+      "coverage": {
+        "reason": "no-public-service",
+        "summary": "Alcona County shows parcels only on its Beacon map and BS&A Online, which have no public query service we can use, so we don't index it. Use the county's Beacon map, or request it and we'll tell you if that changes.",
+        "checked": "2026-12-14"
+      }
+    },
+    {
+      "id": "mi-shiawassee",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Shiawassee",
+      "countySlug": "shiawassee-county",
+      "countyFips": "26155",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Shiawassee County GIS (Drain Office)",
+        "url": "https://shiawassee.net/gis/",
+        "email": null
+      },
+      "notes": "Shiawassee County, Michigan (Corunna; FIPS 26155) sells its parcel data and publishes no public ArcGIS REST service as of 2026-11-10. The county's GIS page offers a Fetch GIS web viewer, and its board-approved GIS pricing sheet lists parcel data at $7,500 for the entire county, with the condition that \"Reproduction and/or redistribution of the data provided by Shiawassee County is prohibited without the express written consent of Shiawassee County.\" Because that term requires written consent before the data is passed on, this atlas does not index Shiawassee County. The county's viewer shows parcels, and the county's Drain Office and GIS sell the parcel data.",
+      "addedAt": "2026-11-10",
+      "coverage": {
+        "reason": "owner-data-sold",
+        "summary": "Shiawassee County sells its parcel data and prohibits redistribution without its written consent, so we don't index it. Use the county's Fetch GIS viewer, or request it and we'll tell you if that changes.",
+        "countyProduct": {
+          "name": "Shiawassee County GIS parcel data (county price sheet)",
+          "url": "https://shiawassee.net/gis/"
+        },
+        "checked": "2026-11-10"
+      }
+    },
+    {
+      "id": "mi-muskegon",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Muskegon",
+      "countySlug": "muskegon-county",
+      "countyFips": "26121",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.muskegoncountygis.com/arcgis/rest/services/PropertyViewer/MapServer/25",
+          "serviceType": "MapServer",
+          "layerIndex": 25,
+          "layerName": "Parcels - LS",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PIN",
+              "label": "Parcel Number (PIN)",
+              "searchable": true
+            },
+            {
+              "name": "PIN_No_Cnty",
+              "label": "PIN without County Prefix",
+              "searchable": true
+            },
+            {
+              "name": "Owner_Name1",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "Owner_Name2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "Owner_CareOf",
+              "label": "Owner Care Of",
+              "searchable": false
+            },
+            {
+              "name": "Owner_Address",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "Owner_Address_City",
+              "label": "Owner Mailing City",
+              "searchable": true
+            },
+            {
+              "name": "Owner_Address_State",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "Owner_Address_ZipCode",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "Property_Address_Combined",
+              "label": "Site Address",
+              "searchable": true
+            },
+            {
+              "name": "Property_Address_City",
+              "label": "Site City",
+              "searchable": true
+            },
+            {
+              "name": "Property_Class_Description",
+              "label": "Property Class",
+              "searchable": false
+            },
+            {
+              "name": "Tax_Description",
+              "label": "Legal Description",
+              "searchable": true
+            },
+            {
+              "name": "Acreage_per_GIS",
+              "label": "Acreage",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://maps.muskegoncountygis.com/arcgis/rest/services/PropertyViewer/MapServer/25/query?where=UPPER(Owner_Name1)+LIKE+UPPER('%25SMITH%25')&outFields=PIN,Owner_Name1,Property_Address_Combined,Owner_Address&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://gis.muskegoncountygis.com/open_data/documents/MCGIS_Data_Download_Use_Agreement_v2026.pdf",
+          "status": "live",
+          "lastVerified": "2026-11-10",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "no-date", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Muskegon County GIS",
+        "url": "https://co.muskegon.mi.us/727/GIS",
+        "email": null
+      },
+      "notes": "Muskegon County, Michigan (Muskegon, Norton Shores, Muskegon Heights; FIPS 26121). Served by the county's own ArcGIS Server at maps.muskegoncountygis.com, PropertyViewer MapServer layer 25 'Parcels - LS' (layers 23 and 24 draw the same parcels at other scales), which carries the Equalization Department's assessment data. Read as of 2026-11-10: 84,809 parcels; Owner_Name1 non-blank on 84,800, Owner_Address on 84,476, Property_Address_Combined (site) on 84,192; UPPER(Owner_Name1) LIKE '%SMITH%' returns 745, the sample query's predicate. The owner mailing address is Owner_Address with Owner_Address_City, Owner_Address_State and Owner_Address_ZipCode; Owner_CareOf holds a care-of line. Capabilities Map, Query and Data, maxRecordCount 1000 with pagination, native WKID 2253 (Michigan State Plane South, feet), and the server reflects the caller's Origin for CORS. The Parcels_Public and Equalization folders on the same server need a token and are not used. Exemption column, not listed: PRE_Homestead_Pct is the principal-residence exemption percentage. License: the county's GIS Data Download / Use Agreement (v2026, https://gis.muskegoncountygis.com/open_data/documents/MCGIS_Data_Download_Use_Agreement_v2026.pdf), which the county's Open Data and Public Apps pages say governs use of its data and mapping applications, grants a non-exclusive, limited and revocable license to use, reproduce and distribute the Data. UrbanKit accepted it on 2026-11-10, including clause 6, under which the licensee defends and indemnifies the County, and clause 7, under which only the County may alter the Data. Clause 5 requires this disclaimer in the use agreement of any application of the Data, and it is in UrbanKit's Terms of Service, section 4: \"The Licensee agrees that the County and its elected officials, employees, and agents shall not be liable for damages of any kind (including, but not limited to, loss of use, time or data, inconvenience, commercial loss, business interruption, lost profits or savings, or the cost of computer equipment and software) arising from the use of the Data or any application that uses the Data including, but not limited to, direct, indirect, incidental, punitive and consequential, or special damages.\" Clause 8 requires the notice below on every derivative work, and it travels as this record's credit. The license is revocable, and clause 9 says that while some Data is provided at no charge at this time, the County may charge for the Data in the future. Credit: Reproduced with permission granted Muskegon County, Michigan. Some information has been provided subject to a non-exclusive, limited, and revocable license granted by Muskegon County, Michigan.",
+      "credit": "Reproduced with permission granted Muskegon County, Michigan. Some information has been provided subject to a non-exclusive, limited, and revocable license granted by Muskegon County, Michigan.",
+      "addedAt": "2026-11-10"
+    },
+    {
+      "id": "mi-genesee",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Genesee",
+      "countySlug": "genesee-county",
+      "countyFips": "26049",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Genesee County GIS (324 S. Saginaw St., Suite 8A, Flint, MI 48502)",
+        "url": "https://www.geneseecountymi.gov/departments/gis/gis_data_pricing.php",
+        "email": null,
+        "phone": "(810) 257-3163"
+      },
+      "notes": "Genesee County, Michigan (Flint, Burton, Grand Blanc, Fenton; FIPS 26049) sells its parcel data under an enhanced access policy and its own ArcGIS Online parcel service needs a sign-in, as of 2026-11-21. The county GIS department's GIS Data Pricing page lists 'Parcel Data with attributes' at $10,000 for the county, under the Genesee County Enhanced Access Policy. That policy says 'Persons obtaining enhanced access to Genesee County records shall agree not to sell or lease said data to third parties', and the county's GIS Data Request & Release Agreement says 'Requester agrees not to sell, loan or otherwise convey said data to third parties in any digital form.' The county's parcel feature service (services2.arcgis.com/5ckbIY7K9TUKoseK Parcels) answers 'Token Required'. A Genesee County Drain Commission copy on ArcGIS Online (GC_Parcels, Parcels2025County, 189,790 parcels with owner names, last edited 2026-03-04) carries the county's same no-convey license and is not used. Because the county sells the parcel data and bars passing it on, this atlas does not index Genesee County. The county's FetchGIS viewer shows parcels.",
+      "addedAt": "2026-11-21",
+      "coverage": {
+        "reason": "owner-data-sold",
+        "summary": "Genesee County sells its parcel data and bars passing it on to others, so we don't index it. Use the county's FetchGIS viewer, or request it and we'll tell you if that changes.",
+        "countyProduct": {
+          "name": "Genesee County GIS parcel data (GIS Data Pricing, enhanced access)",
+          "url": "https://www.geneseecountymi.gov/departments/gis/gis_data_pricing.php"
+        },
+        "checked": "2026-11-21"
+      }
+    },
+    {
+      "id": "mi-saginaw",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Saginaw",
+      "countySlug": "saginaw-county",
+      "countyFips": "26145",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Saginaw County Equalization Department",
+        "url": "https://saginawcountymi.gov/departments/equalization/",
+        "email": null
+      },
+      "notes": "Saginaw County, Michigan (county seat Saginaw; FIPS 26145) has no public ArcGIS REST parcel layer we can use as of 2026-12-19. The county's map vendor (FETCH) disallows all crawlers in its robots.txt, so its map is not queried and not registered, and the area GIS authority sells its bulk parcel data. Parcel and owner records are available from the county equalization department.",
+      "addedAt": "2026-12-19",
+      "coverage": {
+        "reason": "no-public-service",
+        "summary": "Saginaw County's map vendor disallows all crawlers in its robots.txt, and the area GIS authority sells bulk parcel data, so we don't index it. Contact the county equalization department, or request it and we'll tell you if that changes.",
+        "checked": "2026-12-19"
+      }
+    },
+    {
+      "id": "mi-otsego",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Otsego",
+      "countySlug": "otsego-county",
+      "countyFips": "26137",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Otsego County Equalization Department",
+        "url": "https://www.otsegocountymi.gov/177/Equalization",
+        "email": null,
+        "phone": "(989) 731-7410"
+      },
+      "notes": "Otsego County, Michigan (county seat Gaylord; FIPS 26137) has no public ArcGIS REST parcel layer of its own that we could find as of 2026-12-24. The county offers its parcel map through a vendor's web viewer, FetchGIS, which has no public query service, so we haven't registered an endpoint. Not to be confused with Otsego County, New York, which is a separate record.",
+      "addedAt": "2026-12-24",
+      "coverage": {
+        "reason": "no-public-service",
+        "summary": "We can't offer a lookup here because Otsego County's parcel map runs on a vendor's website, FetchGIS, which we can't connect to. Call the county Equalization Department at (989) 731-7410, or request the county and we'll tell you if we add it.",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "id": "mi-sanilac",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Sanilac",
+      "countySlug": "sanilac-county",
+      "countyFips": "26151",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Sanilac County Equalization Department",
+        "url": "http://www.sanilaccounty.net/PublicPages/Entity.aspx?ID=202",
+        "email": null,
+        "phone": "(810) 648-2955"
+      },
+      "notes": "Sanilac County, Michigan (county seat Sandusky; FIPS 26151) has no public ArcGIS REST parcel layer of its own that we could find as of 2026-12-24. The county offers its parcel map through a vendor's web viewer, FetchGIS, which has no public query service, so we haven't registered an endpoint.",
+      "addedAt": "2026-12-24",
+      "coverage": {
+        "reason": "no-public-service",
+        "summary": "We can't offer a lookup here because Sanilac County's parcel map runs on a vendor's website, FetchGIS, which we can't connect to. Call the county Equalization Department at (810) 648-2955, or request the county and we'll tell you if we add it.",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "id": "mi-van-buren",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Van Buren",
+      "countySlug": "van-buren-county",
+      "countyFips": "26159",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Van Buren County Equalization Department",
+        "url": "https://vanburencountymi.gov/departments/departments-offices/equalization/",
+        "email": null,
+        "phone": "(269) 657-8234"
+      },
+      "notes": "Van Buren County, Michigan (county seat Paw Paw; FIPS 26159). The county's own web map reads a parcel layer with owner names and property addresses, and no terms of use are posted with it. The county's Data Sharing Agreement doesn't allow passing on its GIS data without written permission. We've written to the county for permission, and we won't register an endpoint unless it agrees. Not to be confused with Van Buren County in Arkansas, Iowa or Tennessee.",
+      "addedAt": "2026-12-24",
+      "coverage": {
+        "reason": "licence-restricted",
+        "summary": "Van Buren County doesn't allow its GIS data to be passed on without written permission, so we can't offer a lookup here unless it agrees. We've asked. Call the Equalization Department at (269) 657-8234, or request the county and we'll tell you if that changes.",
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "id": "mi-midland",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Midland",
+      "countySlug": "midland-county",
+      "countyFips": "26111",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services6.arcgis.com/9ALftzD3ElQ7KAgT/arcgis/rest/services/Land_Information/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "TaxParcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ParcelNumber",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "OwnerName",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "PropAddressCombined",
+              "label": "Site Address",
+              "searchable": true
+            },
+            {
+              "name": "PropAddressCity",
+              "label": "Site City",
+              "searchable": false
+            },
+            {
+              "name": "PropAddressZip",
+              "label": "Site ZIP",
+              "searchable": false
+            },
+            {
+              "name": "OwnerStreetAddress",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "OwnerCity",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "OwnerState",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "OwnerZip",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "SummaryTotalAcreage",
+              "label": "Acres",
+              "searchable": false
+            },
+            {
+              "name": "PropertyClassDesc",
+              "label": "Property Class",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services6.arcgis.com/9ALftzD3ElQ7KAgT/arcgis/rest/services/Land_Information/FeatureServer/0/query?where=UPPER(OwnerName)%20LIKE%20UPPER('%25SMITH%25')&outFields=ParcelNumber,OwnerName,PropAddressCombined,OwnerStreetAddress&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://geohub-midlandcounty.hub.arcgis.com/",
+          "status": "live",
+          "lastVerified": "2026-12-24",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-01-20", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Midland County Equalization Department",
+        "url": "https://midlandcountymi.gov/equalization",
+        "email": null
+      },
+      "notes": "Midland County, Michigan (FIPS 26111). Published by the county on ArcGIS Online, in the layer 'TaxParcels'. On 2026-12-24 the layer had 24,702 rows, with the owner (column 'OwnerName') on 24,636 (over 99%), the owner's mailing address on 24,629 (over 99%) and a site address that starts with a house number on 18,710 (76%). The parcel number (column 'ParcelNumber') has the form 999-999-999-999-99, where each 9 stands for a digit. ArcGIS shows that the layer was last edited on 2026-01-20. As a test, an owner search for SMITH matched 249 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Partial coverage: the layer holds Coleman, Sanford and the county's 16 townships (Edenville, Geneva, Greendale, Homer, Hope, Ingersoll, Jasper, Jerome, Larkin, Lee, Lincoln, Midland Township, Mills, Mount Haley, Porter and Warren). It has no parcels in the City of Midland. Terms: the county offers the data free as part of its Open Data Initiative and wants it freely shared, including with the public. Check a result with the Midland County Equalization Department before you rely on it.",
+      "addedAt": "2026-12-24",
+      "partialCoverage": {
+        "covers": [
+          "Coleman",
+          "Sanford",
+          "Edenville",
+          "Geneva",
+          "Greendale",
+          "Homer",
+          "Hope",
+          "Ingersoll",
+          "Jasper",
+          "Jerome",
+          "Larkin",
+          "Lee",
+          "Lincoln",
+          "Midland Township",
+          "Mills",
+          "Mount Haley",
+          "Porter",
+          "Warren"
+        ],
+        "notCovered": [
+          "City of Midland"
+        ],
+        "checked": "2026-12-24"
+      }
+    },
+    {
+      "id": "mi-ottawa",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Ottawa",
+      "countySlug": "ottawa-county",
+      "countyFips": "26139",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.miottawa.org/arcgis/rest/services/HostedServices/ParcelsPublic/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Ottawa County Parcels (Public)",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "FinalPIN",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "FinalPackedPIN",
+              "label": "Parcel Number without hyphens",
+              "searchable": true
+            },
+            {
+              "name": "OwnerName",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "PropertyAddress",
+              "label": "Site Address",
+              "searchable": true
+            },
+            {
+              "name": "PropertyCity",
+              "label": "Site City",
+              "searchable": false
+            },
+            {
+              "name": "PropertyZip",
+              "label": "Site ZIP",
+              "searchable": false
+            },
+            {
+              "name": "MailingAddress",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "MailingCity",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "MailingState",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "MailingZip",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "Acreage",
+              "label": "Acres",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://gis.miottawa.org/arcgis/rest/services/HostedServices/ParcelsPublic/MapServer/0/query?where=UPPER(OwnerName)%20LIKE%20UPPER('%25SMITH%25')&outFields=FinalPIN,OwnerName,PropertyAddress,MailingAddress&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=507876aecff547d9ad902f3ae611eeed",
+          "status": "live",
+          "lastVerified": "2026-12-24",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "no-date", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Ottawa County Geospatial Insights & Solutions",
+        "url": "https://www.miottawa.org/Property/",
+        "email": null,
+        "phone": "(616) 738-4600"
+      },
+      "notes": "Ottawa County, Michigan (FIPS 26139). Published by the county on gis.miottawa.org, in the layer 'Ottawa County Parcels (Public)'. On 2026-12-24 the layer had 115,429 rows, with the owner (column 'OwnerName') on 115,274 (over 99%), the owner's mailing address on 115,112 (over 99%) and a site address that starts with a house number on 106,542 (92%). The parcel number (column 'FinalPIN') has the form 99-99-99-999-999, where each 9 stands for a digit. The layer gives no date, so we can't tell how old its rows are. As a test, an owner search for SMITH matched 719 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the county's open data license allows any use, commercial applications included. It requires a credit, the date of retrieval and a note when the data was altered, filtered or combined with other sources. Users must not imply that the county endorses them. The credit below has the date of our copy, so replace it with yours. Check a result with Ottawa County Geospatial Insights & Solutions before you rely on it. Credit: Data provided by Ottawa County, Michigan (Geospatial Insights & Solutions). Retrieved 2026-12-24. This is a filtered selection of the county's columns, not a live or official County record.",
+      "credit": "Data provided by Ottawa County, Michigan (Geospatial Insights & Solutions). Retrieved 2026-12-24. This is a filtered selection of the county's columns, not a live or official County record.",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "mi-roscommon",
+      "state": "MI",
+      "stateName": "Michigan",
+      "stateSlug": "michigan",
+      "county": "Roscommon",
+      "countySlug": "roscommon-county",
+      "countyFips": "26143",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services3.arcgis.com/rAGekBpQuVeYptc1/arcgis/rest/services/Parcels_2025_layer_TAX_ADDED_shp/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_2025_layer_TAX_ADDED_shp",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PIN",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "OwnerName",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "Property_A",
+              "label": "Property Address",
+              "searchable": true
+            },
+            {
+              "name": "Property_C",
+              "label": "Site City",
+              "searchable": false
+            },
+            {
+              "name": "Property_Z",
+              "label": "Site ZIP",
+              "searchable": false
+            },
+            {
+              "name": "Owner_Addr",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "Owner_City",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "Owner_Stat",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "Owner_Zip",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "F2024_SEV",
+              "label": "State Equalized Value (2024)",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services3.arcgis.com/rAGekBpQuVeYptc1/arcgis/rest/services/Parcels_2025_layer_TAX_ADDED_shp/FeatureServer/0/query?where=UPPER(OwnerName)%20LIKE%20UPPER('%25SMITH%25')&outFields=PIN,OwnerName,Property_A,Owner_Addr&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://experience.arcgis.com/experience/9a8c601f0516457da73622122cece389",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2025-03-21", "basis": "layer-edited", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Roscommon County Equalization Department",
+        "url": null,
+        "email": null,
+        "phone": "(989) 275-8121"
+      },
+      "notes": "Roscommon County, Michigan (FIPS 26143). Published by the county on ArcGIS Online, in the layer 'Parcels_2025_layer_TAX_ADDED_shp'. On 2026-12-26 the layer had 34,433 rows, with the owner (column 'OwnerName') on 34,414 (over 99%), the owner's mailing address (column 'Owner_Addr') on 34,334 (over 99%) and a property address (column 'Property_A') on 33,991 (99%). 24,548 of the addresses start with a house number, and the others don't. Some of them write out the street type, some shorten it and about a third leave it out, so search for the street without its type. The parcel number is in the column 'PIN'. The county's newer layers have no owner names, so this record uses the one from 2025. The layer has no date column. ArcGIS shows that it was last edited on 2025-03-21. That's more than 18 months ago, so treat the data as outdated. As a test, an owner search for SMITH matched 307 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the map is a general guide to property and land information, not a survey, and not for conveying property, guaranteeing title or making official determinations. We found no other restriction on using the data. Check a result with the Roscommon County Equalization Department before you rely on it.",
+      "addedAt": "2026-12-26"
+    }
+  ]
+}

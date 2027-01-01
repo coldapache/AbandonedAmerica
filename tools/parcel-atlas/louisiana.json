@@ -1,0 +1,472 @@
+{
+  "stateSlug": "louisiana",
+  "stateName": "Louisiana",
+  "stateAbbrev": "LA",
+  "lastUpdated": "2026-12-24",
+  "counties": [
+    {
+      "id": "la-east-baton-rouge-parish",
+      "state": "LA",
+      "stateName": "Louisiana",
+      "stateSlug": "louisiana",
+      "county": "East Baton Rouge Parish",
+      "countySlug": "east-baton-rouge-parish",
+      "countyFips": "22033",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.brla.gov/gis/rest/services/Cadastral/Tax_Parcel/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Tax Parcel",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            {
+              "name": "ASSESSMENT_NUM",
+              "label": "Assessment Number (Parcel ID)",
+              "searchable": true
+            },
+            {
+              "name": "PRONO",
+              "label": "Property Number",
+              "searchable": true
+            },
+            {
+              "name": "OWNER",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "OWNER_ADDRESS",
+              "label": "Owner Mailing Address",
+              "searchable": false
+            },
+            {
+              "name": "OWNER_CITY_STATE_ZIP",
+              "label": "Owner City/State/ZIP",
+              "searchable": false
+            },
+            {
+              "name": "PHYSICAL_ADDRESS",
+              "label": "Physical Address",
+              "searchable": true
+            },
+            {
+              "name": "SUBDIVISION",
+              "label": "Subdivision",
+              "searchable": false
+            },
+            {
+              "name": "WARD_SECTION",
+              "label": "Ward/Section",
+              "searchable": false
+            },
+            {
+              "name": "SALE_YEAR",
+              "label": "Sale Year",
+              "searchable": false
+            },
+            {
+              "name": "SUM_FAIR_MARKET_VALUE",
+              "label": "Fair Market Value",
+              "searchable": false
+            },
+            {
+              "name": "SUM_ASSESSED_VALUE",
+              "label": "Assessed Value",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://maps.brla.gov/gis/rest/services/Cadastral/Tax_Parcel/MapServer/0/query?where=UPPER(OWNER)+LIKE+UPPER('%25SMITH%25')&outFields=ASSESSMENT_NUM,OWNER,OWNER_ADDRESS,PHYSICAL_ADDRESS&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://web-ebrgis.opendata.arcgis.com/",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "East Baton Rouge Parish / City of Baton Rouge GIS Program (EBRGIS)",
+        "url": "https://web-ebrgis.opendata.arcgis.com/",
+        "email": null
+      },
+      "notes": "East Baton Rouge Parish (Baton Rouge, pop. 456,000; state capital) Tax Parcel layer. Louisiana uses 'parish' instead of 'county'. East Baton Rouge Parish is the combined city/parish government. 21 fields confirmed: ID, ASSESSMENT_NUM, PRONO, OWNER, OWNER_ADDRESS, OWNER_CITY_STATE_ZIP, PHYSICAL_ADDRESS, SUBDIVISION, WARD_SECTION, LOT, BLOCK, LEGAL_DESCRIPTION, FLOOD_ZONE, SALE_YEAR, STATUS, SUM_HOMESTEAD_EXEMPTION, SUM_LOT_VALUE, SUM_LAND_VALUE, SUM_IMPROVEMENT_VALUE, SUM_FAIR_MARKET_VALUE, SUM_ASSESSED_VALUE. Verified 2026-05-15: SMITH returns Baton Rouge addresses (e.g., '123 EXAMPLE AVE', '456 W EXAMPLE DR'). EBRGIS manages 200+ public datasets.",
+      "ownerFieldNote": null,
+      "capabilityOverrides": null
+    },
+    {
+      "id": "la-orleans-parish",
+      "state": "LA",
+      "stateName": "Louisiana",
+      "stateSlug": "louisiana",
+      "county": "Orleans Parish",
+      "countySlug": "orleans-parish",
+      "relatedZoningCitySlug": "new-orleans",
+      "relatedPropertyCitySlug": "new-orleans",
+      "countyFips": "22071",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gis.nola.gov/arcgis/rest/services/apps/property3/MapServer/15",
+          "serviceType": "MapServer",
+          "layerIndex": 15,
+          "layerName": "Property Information [Parcels]",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PARID",
+              "label": "Parcel ID (PARID, per unit)",
+              "searchable": true
+            },
+            {
+              "name": "PARCELID",
+              "label": "GeoPIN (lot id, shared by condo units)",
+              "searchable": true
+            },
+            {
+              "name": "TAXBILLID",
+              "label": "Tax Bill ID",
+              "searchable": true
+            },
+            {
+              "name": "OWNERNME1",
+              "label": "Owner Name 1",
+              "searchable": false
+            },
+            {
+              "name": "OWNERNME2",
+              "label": "Owner Name 2",
+              "searchable": false
+            },
+            {
+              "name": "SITEADDRESS",
+              "label": "Site Address",
+              "searchable": false
+            },
+            {
+              "name": "BUILDING",
+              "label": "Building Number",
+              "searchable": false
+            },
+            {
+              "name": "UNIT",
+              "label": "Unit",
+              "searchable": false
+            },
+            {
+              "name": "PSTLADDRESS",
+              "label": "Postal (Mailing) Address",
+              "searchable": false
+            },
+            {
+              "name": "PSTLCITY",
+              "label": "Postal City",
+              "searchable": false
+            },
+            {
+              "name": "PSTLSTATE",
+              "label": "Postal State",
+              "searchable": false
+            },
+            {
+              "name": "PSTLZIP5",
+              "label": "Postal ZIP",
+              "searchable": false
+            },
+            {
+              "name": "USECD",
+              "label": "Use Code",
+              "searchable": false
+            },
+            {
+              "name": "LOT",
+              "label": "Lot",
+              "searchable": false
+            },
+            {
+              "name": "SQUARE",
+              "label": "Square",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://gis.nola.gov/arcgis/rest/services/apps/property3/MapServer/15/query?where=PARCELID%3D%2741033176%27&outFields=*&returnGeometry=false&f=json&resultRecordCount=1",
+          "license": "public",
+          "licenseUrl": "https://gis.nola.gov/",
+          "status": "live",
+          "lastVerified": "2026-10-03",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "no-date", "checked": "2026-12-26" },
+          "attributeSearch": "unsupported"
+        }
+      ],
+      "contact": {
+        "department": "City of New Orleans GIS (NOLA GIS)",
+        "url": "https://gis.nola.gov/",
+        "email": null
+      },
+      "notes": "Live 2026-10-03 for lookup by location in clients that complete the TLS chain (see TLS below); no attribute search. Layer 15 refuses any query that names its outFields except an exact PARCELID equality: measured 2026-10-03 on the paid shapes (point + 30 m buffer; 800 m envelope with geometry) and on a scan (OBJECTID>0, resultRecordCount=1), every named column list answers HTTP 200 carrying ArcGIS error 400 \"Failed to execute query.\" in about 0.2 s, while the identical request with outFields=* answers 40 features in 0.28 s and 501 features (957 KB) in 0.65 s. UrbanKit sends outFields=* to this layer (api/_lib/arcgis-quirks.ts, WILDCARD_OUT_FIELDS) and keeps only the role columns. Any predicate that scans the table (1=1, OBJECTID>0, PARCELID IS NOT NULL, an owner LIKE) runs past 40 s even for a single row, so no where-clause search is offered (attributeSearch: unsupported) and owner-name lookup is not available here; the owner columns (OWNERNME1, OWNERNME2) and the mailing address (PSTLADDRESS, PSTLCITY, PSTLSTATE, PSTLZIP5) are returned on every spatial hit (a UrbanKit row keeps PSTLADDRESS, the street line). IDs: PARID is the assessor's per-unit parcel id (e.g. 622-SALEXANDERST) and is listed first so rows key by unit; PARCELID is the GeoPIN, a lot id shared by every condo unit on the lot (a 30 m buffer in the CBD: 40 units, 3 lots, 39 owners), so keying on it would collapse a notice list to one row per lot; TAXBILLID is the tax bill number. Exact PARCELID equality answers in 0.2 s and is the sample query, which is also the predicate the liveness probe falls back to when its first shape (1=1) times out. CORS reflects the request origin. TLS: the server sends an incomplete certificate chain (leaf without its Sectigo intermediate). Clients that fetch the missing intermediate themselves (curl on Windows, Chromium and Safari through the OS store) connect; Node's fetch fails the handshake with UNABLE_TO_VERIFY_LEAF_SIGNATURE (measured 2026-10-04). UrbanKit's billed bulk-enrichment and radius paths run on Vercel's Edge runtime, which cannot be given a certificate authority and whose handling of an incomplete chain is undocumented and not yet measured, so assume they cannot serve this parish until a keyed test on the deployed function shows otherwise; today an Orleans row ends county-unavailable and is refunded, unchanged from before. The liveness probe pins the intermediate, so its ok reflects the layer, not the paid paths. An agent that fetches this URL from Node must trust the Sectigo intermediate or the request fails before any query runs. Tracked in GitHub issue #906. History: marked unreachable 2026-08-29 after 463 consecutive failed probes whose predicate (PARCELID IS NOT NULL) is a table scan; the layer was answering spatial queries the whole time. Ownership data looked dated during the 2026-08 checks; the 2026-10-03 rows carry current-looking owner names."
+    },
+    {
+      "id": "la-acadia-parish",
+      "state": "LA",
+      "stateName": "Louisiana",
+      "stateSlug": "louisiana",
+      "county": "Acadia Parish",
+      "countySlug": "acadia-parish",
+      "countyFips": "22001",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services3.arcgis.com/cWVjJ3EL88oVeYPk/arcgis/rest/services/Tax_Parcel_CAMA_One_to_One_View/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Tax_Parcel_CAMA_One_to_One_View",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "assessment_no_1778606572396",
+              "label": "Parcel Assessment Number",
+              "searchable": true
+            },
+            {
+              "name": "parcel_no_1778606572396",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "OWNERS",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "taxpayer_name",
+              "label": "Taxpayer Name",
+              "searchable": true
+            },
+            {
+              "name": "par_address",
+              "label": "Site Address",
+              "searchable": true
+            },
+            {
+              "name": "MAILING_ADDRESS",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "taxpayer_addr1",
+              "label": "Owner Mailing Address 2",
+              "searchable": false
+            },
+            {
+              "name": "taxpayer_addr2",
+              "label": "Owner Mailing Address 3",
+              "searchable": false
+            },
+            {
+              "name": "ward_no",
+              "label": "Ward",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services3.arcgis.com/cWVjJ3EL88oVeYPk/arcgis/rest/services/Tax_Parcel_CAMA_One_to_One_View/FeatureServer/0/query?where=UPPER(OWNERS)%20LIKE%20UPPER('%25SMITH%25')&outFields=assessment_no_1778606572396,OWNERS,par_address,MAILING_ADDRESS&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://apa-o.maps.arcgis.com/apps/webappviewer/index.html?id=2749b191ca0f41ab83fb0479c25bbe30",
+          "status": "live",
+          "lastVerified": "2026-12-24",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-22", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Acadia Parish Assessor",
+        "url": null,
+        "email": null,
+        "phone": "(337) 788-8871"
+      },
+      "notes": "Acadia Parish, Louisiana (FIPS 22001). Published by the parish assessor on ArcGIS Online, in the layer 'Tax_Parcel_CAMA_One_to_One_View'. On 2026-12-24 the layer had 46,682 rows, with the owner (column 'OWNERS') on 46,655 (over 99%), the owner's mailing address on 46,611 (over 99%) and a site address that starts with a house number on 27,967 (60%). The parcel number (column 'assessment_no_1778606572396') is 10 digits long. 46,682 rows have a parcel number, but only 38,259 of the numbers are different, so one parcel can be on several rows. The newest sale in the layer is dated 2026-12-22. As a test, an owner search for SMITH matched 447 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the publisher disclaims accuracy and liability, and posts no limit on use. Check a result with the Acadia Parish Assessor before you rely on it.",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "la-de-soto-parish",
+      "state": "LA",
+      "stateName": "Louisiana",
+      "stateSlug": "louisiana",
+      "county": "De Soto Parish",
+      "countySlug": "de-soto-parish",
+      "countyFips": "22031",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services6.arcgis.com/pbafaqRkYgys7ElS/arcgis/rest/services/Parcels_AGOL_view/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels_AGOL",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "ParcelNumber",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "PARCEL_ID",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "TAX_PIN",
+              "label": "Tax PIN",
+              "searchable": true
+            },
+            {
+              "name": "Owner_Name",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "Address_Number",
+              "label": "House Number",
+              "searchable": true
+            },
+            {
+              "name": "Street_Name",
+              "label": "Street Name",
+              "searchable": true
+            },
+            {
+              "name": "Owner_Address",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "Owner_CityStateZipCode",
+              "label": "Owner Mailing City, State and ZIP",
+              "searchable": false
+            },
+            {
+              "name": "Assessed_Value",
+              "label": "Assessed Value",
+              "searchable": false
+            },
+            {
+              "name": "Legal_Description",
+              "label": "Legal Description",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services6.arcgis.com/pbafaqRkYgys7ElS/arcgis/rest/services/Parcels_AGOL_view/FeatureServer/0/query?where=UPPER(Owner_Name)%20LIKE%20UPPER('%25SMITH%25')&outFields=ParcelNumber,Owner_Name,Address_Number,Street_Name,Owner_Address&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=053d0f1ac47546abb72479204de874d8",
+          "status": "live",
+          "lastVerified": "2026-12-24",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-10", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "DeSoto Parish Assessor",
+        "url": "https://www.desotoassessor.org/",
+        "email": null,
+        "phone": "(318) 872-3610"
+      },
+      "notes": "De Soto Parish, Louisiana (FIPS 22031). Published by the parish assessor on ArcGIS Online, in the layer 'Parcels_AGOL'. On 2026-12-24 the layer had 42,019 rows, with the owner (column 'Owner_Name') on 40,086 (95%), the owner's mailing address on 40,025 (95%) and a site address with a house number on 18,536 (44%). The house number and the street name are in separate columns ('Address_Number' and 'Street_Name'), so compare both. The parcel number (column 'ParcelNumber') is 10 digits long. 40,086 rows have a parcel number, but only 21,733 of the numbers are different, so one parcel can be on several rows. The newest sale in the layer is dated 2026-12-10. As a test, an owner search for SMITH matched 458 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the data is for general information only, not for legal, engineering or surveying work, and no other limit on use is posted. Check a result with the DeSoto Parish Assessor before you rely on it.",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "la-st-james-parish",
+      "state": "LA",
+      "stateName": "Louisiana",
+      "stateSlug": "louisiana",
+      "county": "St. James Parish",
+      "countySlug": "st-james-parish",
+      "countyFips": "22093",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gisviewer.stjamesla.com/arcgis/rest/services/TaxViewer/MapServer/4",
+          "serviceType": "MapServer",
+          "layerIndex": 4,
+          "layerName": "Tax Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PIN",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "AssessmentNo",
+              "label": "Assessment Number",
+              "searchable": true
+            },
+            {
+              "name": "TAXPAYER",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "Physical_Addr",
+              "label": "Site Address",
+              "searchable": true
+            },
+            {
+              "name": "Owner_Addr1",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "Owner_Addr2",
+              "label": "Owner Mailing Address 2",
+              "searchable": false
+            },
+            {
+              "name": "Owner_City",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "Owner_State",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "Owner_Zip",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "Assessed_Value",
+              "label": "Assessed Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 1000,
+          "sampleQuery": "https://gisviewer.stjamesla.com/arcgis/rest/services/TaxViewer/MapServer/4/query?where=UPPER(TAXPAYER)%20LIKE%20UPPER('%25SMITH%25')&outFields=PIN,TAXPAYER,Physical_Addr,Owner_Addr1&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://stjamesgis.maps.arcgis.com/apps/instant/sidebar/index.html?appid=01374e4601bb44c18157d54eabe4c03c",
+          "status": "live",
+          "lastVerified": "2026-12-24",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-14", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "St. James Parish Assessor",
+        "url": null,
+        "email": null,
+        "phone": "(225) 562-2250"
+      },
+      "notes": "St. James Parish, Louisiana (FIPS 22093). Published by the parish on gisviewer.stjamesla.com, in the layer 'Tax Parcels'. On 2026-12-24 the layer had 10,489 rows, with the owner (column 'TAXPAYER') on 10,366 (99%), the owner's mailing address on 10,283 (98%) and a site address that starts with a house number on 7,575 (72%). The parcel number (column 'PIN') is 10 digits long. The newest sale in the layer is dated 2026-12-14. As a test, an owner search for SMITH matched 70 rows. If you write code against the layer, its server returns at most 1,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the publisher disclaims accuracy, says the map is not a legal document, and posts no limit on use. Check a result with the St. James Parish Assessor before you rely on it.",
+      "addedAt": "2026-12-24"
+    }
+  ]
+}

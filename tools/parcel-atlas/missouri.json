@@ -1,0 +1,777 @@
+{
+  "stateSlug": "missouri",
+  "stateName": "Missouri",
+  "stateAbbrev": "MO",
+  "lastUpdated": "2026-12-29",
+  "counties": [
+    {
+      "id": "mo-jackson",
+      "state": "MO",
+      "stateName": "Missouri",
+      "stateSlug": "missouri",
+      "county": "Jackson",
+      "countySlug": "jackson-county",
+      "countyFips": "29095",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Jackson County GIS Department",
+        "url": "https://jcgis.jacksongov.org/parcelviewer/",
+        "email": null
+      },
+      "notes": "Jackson County, Missouri (Kansas City metro; FIPS 29095). The county does not publish current owner names on its open parcel layers. It sells them: its price sheet lists parcels with owner name of record, mailing address and market value at $0.05 per parcel, as of 2026-11-10. Its public layers carry owner names only for 2017 to 2019, which are not current and are not used. The county's current public layer, ParcelViewer/ParcelsAscendRelate FeatureServer layer 1 on jcgis.jacksongov.org, carries parcel ids only, and the county's Parcel Viewer fetches an owner one parcel at a time from a private page request, not from a query service. An unlisted owner layer exists: Parcel_Information FeatureServer layer 1 in the county's ArcGIS Online organisation carries owner names and mailing addresses (311,130 parcels, owner names on 310,718, read 2026-11-10) but has no license text, so this atlas does not index it. We asked the county on 2026-11-10 whether that layer may be served and will update this record when it answers. Until 2026-10-17 this record pointed at gis.mijackson.org RealEstateParcels, which is Jackson County, Michigan.",
+      "coverage": {
+        "reason": "owner-data-sold",
+        "summary": "Jackson County keeps owner names off the parcel layers it publishes openly and sells them, so we don't index it. We asked the county on 2026-11-10 about its unlisted owner layer. Request it and we'll tell you if that changes.",
+        "checked": "2026-11-10",
+        "countyProduct": {
+          "name": "Jackson County Assessment parcel data with owner names (county price sheet)",
+          "url": "https://www.jacksongov.org/files/sharedassets/public/v/1/departments/assessment/pricing-pdf.pdf"
+        }
+      }
+    },
+    {
+      "id": "mo-st-louis",
+      "state": "MO",
+      "stateName": "Missouri",
+      "stateSlug": "missouri",
+      "county": "St. Louis",
+      "countySlug": "st-louis-county",
+      "countyFips": "29189",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.stlouisco.com/hosting/rest/services/Maps/AGS_Parcels/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": null,
+          "searchFields": [
+            { "name": "LOCATOR", "label": "Parcel Locator Number", "searchable": true },
+            { "name": "PARENT_LOC", "label": "Parent Locator", "searchable": true },
+            { "name": "OWNER_NAME", "label": "Owner Name", "searchable": true },
+            { "name": "OWN_ADD", "label": "Owner Mailing Address", "searchable": true },
+            { "name": "OWN_CITY", "label": "Owner City", "searchable": true },
+            { "name": "OWN_STATE", "label": "Owner State", "searchable": true },
+            { "name": "OWN_ZIP", "label": "Owner ZIP", "searchable": false },
+            { "name": "PROP_ADD", "label": "Property Address", "searchable": true },
+            { "name": "PROP_ZIP", "label": "Property ZIP", "searchable": true },
+            { "name": "PROPCLASS", "label": "Property Class", "searchable": false }
+          ],
+          "sampleQuery": "https://maps.stlouisco.com/hosting/rest/services/Maps/AGS_Parcels/MapServer/0/query?where=UPPER(OWNER_NAME)%20LIKE%20UPPER('%25SMITH%25')&outFields=LOCATOR,OWNER_NAME,PROP_ADD&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://gis.stlouiscountymo.gov/datasets/fd4893ca99244279adb2ffa206e09ec7_0",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "automated",
+          "dataAsOf": { "date": "2026", "basis": "tax-year", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "St. Louis County Geospatial Data Center",
+        "url": "https://gis.stlouiscountymo.gov/",
+        "email": null
+      },
+      "notes": "St. Louis County MO (St. Louis metro west/south, county seat Clayton, not the independent City of St. Louis) provides AGS_Parcels/MapServer/0 with 30+ fields: LOCATOR (parcel ID), PARENT_LOC, TAXYR, OWNER_NAME, PROP_ADRNUM, PROP_ADD, PROP_ZIP, OWN_ADD, OWN_CITY, OWN_STATE, OWN_ZIP, SCHSUB (school subdivision), MUNYCODE (municipality code), TAXCODE, ASSTIMPVAL, TOTASSMT, APPLANDVAL, APPIMPVAL, TOTAPVAL, PROPCLASS, LUC, LANDUSE2, LUCODE, TENURE, BLDGNAME, TWPNAME. Query confirmed live: UPPER(OWNER_NAME) LIKE '%SMITH%' returns real results. St. Louis County MO (FIPS 29189) is a separate entity from the City of St. Louis (FIPS 29510, an independent city not part of any county). The GeoData portal at data-stlcogis.opendata.arcgis.com provides open data downloads and GeoServices API links. The maps.stlouisco.com server is the live REST host. On 5,032 rows OWNER_NAME says ASSESSOR INFORMATION WITHHELD, because the county hides that owner (read 2026-12-26). Our tools hide the addresses on those rows too."
+    },
+    {
+      "id": "mo-st-louis-city",
+      "state": "MO",
+      "stateName": "Missouri",
+      "stateSlug": "missouri",
+      "county": "St. Louis city",
+      "countySlug": "st-louis-city",
+      "countyFips": "29510",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps8.stlouis-mo.gov/arcgis/rest/services/ASSESSOR/Assessor_Public_Parcels/MapServer/11",
+          "serviceType": "MapServer",
+          "layerIndex": 11,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": false,
+          "searchFields": [
+            { "name": "OwnerName", "label": "Owner Name", "searchable": true },
+            { "name": "OwnerName2", "label": "Owner Name 2", "searchable": false },
+            { "name": "ParcelId", "label": "Parcel ID", "searchable": true },
+            { "name": "SITEADDR", "label": "Site Address", "searchable": true },
+            { "name": "OwnerAddr", "label": "Owner Mailing Address", "searchable": true },
+            { "name": "OwnerCity", "label": "Owner Mailing City", "searchable": false },
+            { "name": "OwnerState", "label": "Owner Mailing State", "searchable": false },
+            { "name": "OwnerZIP", "label": "Owner Mailing ZIP", "searchable": false },
+            { "name": "ZIP", "label": "Site ZIP", "searchable": false }
+          ],
+          "sampleQuery": "https://maps8.stlouis-mo.gov/arcgis/rest/services/ASSESSOR/Assessor_Public_Parcels/MapServer/11/query?where=UPPER(OwnerName)%20LIKE%20%27SMITH%25%27&outFields=ParcelId,OwnerName,OwnerAddr,OwnerCity,SITEADDR&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "unknown",
+          "licenseUrl": "https://www.stlouis-mo.gov/data/parcels.cfm",
+          "status": "live",
+          "lastVerified": "2026-10-03",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-04-21", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "City of St. Louis Assessor's Office",
+        "url": "https://www.stlouis-mo.gov/data/parcels.cfm",
+        "email": null
+      },
+      "notes": "City of St. Louis, Missouri (FIPS 29510) is an independent city that belongs to no county, and it is not St. Louis County (29189, a separate record in this file on a different server). The Assessor's public parcels layer is ASSESSOR/Assessor_Public_Parcels/MapServer layer 11 (Parcels) on ArcGIS Server 11.2, listed on the city's data page. Server-side only: the server sends Access-Control-Allow-Origin only to its own origin (www.stlouis-mo.gov); for any other Origin a GET and its preflight return only Vary: Origin and Access-Control-Allow-Private-Network: true, so a browser on another site cannot read it and corsEnabled is false. Query it from a server, the metered API or the MCP, not from page script. The owner is OwnerName (max 40 characters, so long names are truncated at the source) with OwnerName2; the mailing address is OwnerAddr plus OwnerCity (max 13 characters, can read ST LOUIS MO) with OwnerState, OwnerZIP and OwnerCountry; the parcel id is ParcelId (11 digits, LowerParcelId also exists). SITEADDR carries runs of internal spaces (1234   EXAMPLE AV) and trailing padding, so a LIKE on a full street string misses; search on the house number plus a street word, or collapse whitespace on the client. Search with UPPER(OwnerName) LIKE 'SMITH%'; broad searches return exceededTransferLimit true at the 2000-row page. The layer has 194 fields and this record lists a subset. Layer 11 includes condominium master parcels, and the sub-accounts are layer 10 (not examined). No license or terms text is published on the data page. Verified live 2026-10-03: owner SMITH returned rows (first row parcel 22669130000)."
+    },
+    {
+      "id": "mo-greene",
+      "state": "MO",
+      "stateName": "Missouri",
+      "stateSlug": "missouri",
+      "county": "Greene",
+      "countySlug": "greene-county",
+      "countyFips": "29077",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://maps.springfieldmo.gov/arcgis/rest/services/Maps/GisViewerGroups/MapServer/18",
+          "serviceType": "MapServer",
+          "layerIndex": 18,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "PIN", "label": "Parcel Number (PIN)", "searchable": true },
+            { "name": "OWN1", "label": "Owner Name", "searchable": true },
+            { "name": "PropAdr", "label": "Situs Address", "searchable": true },
+            { "name": "L_CITYNAME", "label": "Situs City", "searchable": true },
+            { "name": "L_ZIP1", "label": "Situs ZIP", "searchable": false },
+            { "name": "Own_Addr", "label": "Owner Mailing Address (single line)", "searchable": true },
+            { "name": "LegalCombo", "label": "Legal Description", "searchable": true },
+            { "name": "ACRES", "label": "Legal Acreage", "searchable": false },
+            { "name": "GC_LINK", "label": "Greene County Assessor record link", "searchable": false }
+          ],
+          "sampleQuery": "https://maps.springfieldmo.gov/arcgis/rest/services/Maps/GisViewerGroups/MapServer/18/query?where=UPPER(OWN1)%20LIKE%20UPPER('%25SMITH%25')&outFields=PIN,OWN1,PropAdr,L_CITYNAME,Own_Addr&returnGeometry=false&resultRecordCount=10&f=json",
+          "license": "unknown",
+          "licenseUrl": "https://www.springfieldmo.gov/disclaimer",
+          "status": "live",
+          "lastVerified": "2026-10-10",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "no-date", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "City of Springfield, Missouri GIS (hosts the layer); Greene County Assessor for the owner records",
+        "url": "https://maps.springfieldmo.gov/GISviewer/",
+        "email": null
+      },
+      "notes": "Greene County, Missouri (Springfield; FIPS 29077) was asked for through the free tools. No county-run parcel service was found (gis.greenecountymo.gov, gisweb.greenecountymo.gov and a Greene County ArcGIS Online organisation all returned nothing), so this record uses the copy the CITY of Springfield publishes for its GIS viewer: Maps/GisViewerGroups MapServer layer 18 ('Parcels') on maps.springfieldmo.gov. It is county-wide, not city-only: 123,884 parcels on 2026-10-10, about 61,200 in Springfield, about 45,300 in unincorporated Greene County, and the rest in Republic, Battlefield, Willard, Strafford, Ash Grove, Fair Grove, Rogersville and Walnut Grove (L_CITYNAME). 123,840 rows carry an owner. The owner is OWN1 (one owner line; there is no second owner column); the situs is PropAdr with L_CITYNAME and L_ZIP1 (PropAdr can start with a space where the house number is blank, and L_ZIP1 is often a single space); the owner mailing address is Own_Addr, one string holding street, city, state and ZIP together, so it is not split into city or ZIP here; the parcel id is PIN, twelve digits of text. GC_LINK links each parcel to the Greene County Assessor's record, the county's own source for owner data. The layer also carries legal description lines, acreage, the city's land-use and zoning classes, and a 4326 centroid in X_COORD/Y_COORD. There are no sale or value fields. CORS: the server echoes the request Origin in Access-Control-Allow-Origin. maxRecordCount is 1000 with pagination; the count query takes several seconds. Vintage unknown: the MapServer publishes no editing info, no description and no license or terms text, and the rows carry no date, so how far owners lag the county assessor is not stated; ask City of Springfield GIS. Durability: a city-hosted copy of county data with no published service commitment, which can change without notice. Verified 2026-10-10: a count, resultRecordCount=1 and an owner LIKE query (1,006 rows for %SMITH%). Terms: the MapServer itself publishes none, but the City of Springfield's website disclaimer (https://www.springfieldmo.gov/disclaimer), under Use of Data, requires any person, company or agency using data obtained from the City's open data systems to include its disclaimer on the website, software application or other means of distributing the data, so this record's credit is that statement, verbatim and never shortened. Paid use paused: the Greene County Assessor's disclaimer says the information is \"solely for personal use and cannot be sold\", so paid lookups are paused (county-access floor, 2026-10-21) while we ask for written permission. Credit: This site provides data that has been modified for use from its original source, www.springfieldmo.gov, the official website of the City of Springfield, Missouri. The City of Springfield makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one's own risk.",
+      "credit": "This site provides data that has been modified for use from its original source, www.springfieldmo.gov, the official website of the City of Springfield, Missouri. The City of Springfield makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one's own risk.",
+      "addedAt": "2026-10-10"
+    },
+    {
+      "id": "mo-jasper",
+      "state": "MO",
+      "stateName": "Missouri",
+      "stateSlug": "missouri",
+      "county": "Jasper",
+      "countySlug": "jasper-county",
+      "countyFips": "29097",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://www.joplingis.org/hosting/rest/services/Hosted/JascoParcels52626_view/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "JascoParcels52626",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "pin",
+              "label": "Parcel Number (PIN)",
+              "searchable": true
+            },
+            {
+              "name": "fullpin",
+              "label": "Parcel Number (formatted)",
+              "searchable": true
+            },
+            {
+              "name": "own_name",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "own_addres",
+              "label": "Owner Mailing Address (street;CITY;ST;ZIP)",
+              "searchable": true
+            },
+            {
+              "name": "address",
+              "label": "Site Address",
+              "searchable": true
+            },
+            {
+              "name": "legal_desc",
+              "label": "Legal Description",
+              "searchable": true
+            },
+            {
+              "name": "zoning",
+              "label": "Zoning",
+              "searchable": false
+            },
+            {
+              "name": "mapacres",
+              "label": "Acreage",
+              "searchable": false
+            },
+            {
+              "name": "saledt",
+              "label": "Last Sale Date (DD-MON-YY)",
+              "searchable": false
+            },
+            {
+              "name": "price",
+              "label": "Last Sale Price",
+              "searchable": false
+            }
+          ],
+          "sampleQuery": "https://www.joplingis.org/hosting/rest/services/Hosted/JascoParcels52626_view/FeatureServer/0/query?where=UPPER(own_name)+LIKE+UPPER('%25SMITH%25')&outFields=pin,own_name,address,own_addres&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=5d47528e4f1c42dc806a55e28b7e1c19",
+          "status": "live",
+          "lastVerified": "2026-11-10",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-05", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Jasper County GIS (IT Department); layer published by City of Joplin GIS",
+        "url": "https://www.jaspercountymo.gov/gis",
+        "email": "IT@jaspercountymo.gov"
+      },
+      "notes": "Jasper County, Missouri (Joplin and Carthage; FIPS 29097). Served from an unlisted City of Joplin republish of county data: the City of Joplin GIS hosts the county's May 2026 parcels on its own ArcGIS Enterprise server (joplingis.org, JascoParcels52626_view FeatureServer layer 0). The item is public but not listed in the City's catalogue, and its description says the parcel boundaries and attributes originate from Jasper County and that the City does not create, survey or verify them. The county's own copy on its ArcGIS Online hub stops at 2022 (its sale dates end in 2022), so it is not used. Read as of 2026-11-10: 62,322 parcels; own_name is non-blank on 62,285, own_addres on 62,272 and address on 61,825; 2,004 rows carry a 2026 sale date and 4,736 a 2025 one; UPPER(own_name) LIKE '%SMITH%' returns 663, the sample query's predicate. own_addres is one string in the form street;CITY;ST;ZIP with doubled spaces, and saledt is DD-MON-YY text ('05-AUG-14'). maxRecordCount 1000 with pagination, Query only, and the server reflects the caller's Origin for CORS. Not listed: the free-text notes column, which can hold names. Terms: the item's license text says the data is for informational and general mapping purposes only and that users must verify it with Jasper County; it states no restriction on use or redistribution, and it is carried in full in the credit. Credit: Jasper County, Missouri parcel data, published by the City of Joplin GIS. This dataset is provided for informational and general mapping purposes only. It is not intended for use as a legal survey, title record, deed description, or authoritative determination of property boundaries or ownership. The City of Joplin makes no warranty regarding the accuracy, completeness, currency, or fitness of the data for a particular purpose. Users assume responsibility for independently verifying information with Jasper County or another appropriate authoritative source. The City of Joplin and Jasper County are not responsible for decisions, damages, or losses resulting from use of this dataset.",
+      "credit": "Jasper County, Missouri parcel data, published by the City of Joplin GIS. This dataset is provided for informational and general mapping purposes only. It is not intended for use as a legal survey, title record, deed description, or authoritative determination of property boundaries or ownership. The City of Joplin makes no warranty regarding the accuracy, completeness, currency, or fitness of the data for a particular purpose. Users assume responsibility for independently verifying information with Jasper County or another appropriate authoritative source. The City of Joplin and Jasper County are not responsible for decisions, damages, or losses resulting from use of this dataset.",
+      "addedAt": "2026-11-10"
+    },
+    {
+      "id": "mo-warren",
+      "state": "MO",
+      "stateName": "Missouri",
+      "stateSlug": "missouri",
+      "county": "Warren",
+      "countySlug": "warren-county",
+      "countyFips": "29219",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Warren County Assessor's Office, 101 Mockingbird Lane, Warrenton, MO 63383",
+        "url": "https://warrencoassessor.com/contact/",
+        "email": null,
+        "phone": "(636) 456-8885"
+      },
+      "notes": "No public REST parcel layer was found for Warren County, Missouri (FIPS 29219; county seat Warrenton) as of 2026-11-21. The Assessor's parcel map is an Integrity GIS (SAM) Geocortex site (warrengis.integritygis.com, viewer warren_basic), and the Assessor's 'Web GIS Site' page says 'To use this resource, you must have a subscription.' Its parcel service, services8.integritygis.com MO/Warren_Assessor_Data MapServer, answered 'Token Required' (code 499) to an anonymous request on 2026-11-21, the same gate measured on every Integrity GIS county on 2026-11-15. ArcGIS Online searches for Warren County, Missouri parcels found only a third-party web map whose layers belong to the City of Troy (Lincoln County); the same search shape finds St. Charles County and Wentzville parcel services next door, so the absence is meaningful. The Assessor's office takes questions by phone and a web form; the Missouri State Tax Commission's assessor directory lists an office email. We asked the Assessor on 2026-11-21 for an open service or a parcel export and will update this record when it answers.",
+      "addedAt": "2026-11-21",
+      "coverage": {
+        "reason": "login-required",
+        "summary": "Warren County's parcel map is on a subscription site whose data service needs a sign-in, so we can't look up Warren parcels yet. Search them on the Assessor's real estate search or call the Assessor at (636) 456-8885. Request the county and we'll tell you if that changes.",
+        "checked": "2026-12-14"
+      }
+    },
+    {
+      "id": "mo-bates",
+      "state": "MO",
+      "stateName": "Missouri",
+      "stateSlug": "missouri",
+      "county": "Bates",
+      "countySlug": "bates-county",
+      "countyFips": "29013",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Bates County Assessor's Office, Administration Building, 103 W Dakota St, Rm 4, Butler, MO 64730; (660) 386-7776, option 4",
+        "url": "https://batescounty.net/bates-county-assessors-office/",
+        "email": null,
+        "phone": "(660) 386-7776"
+      },
+      "notes": "No public REST parcel layer was found for Bates County, Missouri (FIPS 29013; county seat Butler) as of 2026-11-21. The county's Maps page sends visitors to the Bates County GIS site, an Integrity GIS (SAM) Geocortex viewer (batesgis.integritygis.com, viewer bates). Its parcel service, services8.integritygis.com MO/Bates_Assessor_Data MapServer, answered 'Token Required' (code 499) to an anonymous request on 2026-11-15 and again on 2026-11-21, the same gate measured on every Integrity GIS county on 2026-11-15. No ArcGIS Online organisation, Hub item or MSDIS layer was found for the county on 2026-11-15. The Assessor's page gives the office's address and phone number and offers no data service or download; plat books are sold at the office. We asked the Assessor on 2026-11-15 for an open service or a parcel export and will update this record when it answers.",
+      "addedAt": "2026-11-21",
+      "coverage": {
+        "reason": "login-required",
+        "summary": "Bates County's parcel map is on a vendor site whose data service needs a sign-in, so we can't look up Bates parcels yet. Call the Assessor at (660) 386-7776. Request the county and we'll tell you if that changes.",
+        "checked": "2026-12-14"
+      }
+    },
+    {
+      "id": "mo-clay",
+      "state": "MO",
+      "stateName": "Missouri",
+      "stateSlug": "missouri",
+      "county": "Clay",
+      "countySlug": "clay-county",
+      "countyFips": "29047",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://gisweb.claycountymo.gov/s/rest/services/Clay_County_Parcel_Service/MapServer/0",
+          "serviceType": "MapServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            { "name": "parcel_id", "label": "Parcel ID", "searchable": true },
+            { "name": "prop_id", "label": "Property ID", "searchable": false },
+            { "name": "current_owner", "label": "Owner Name", "searchable": true },
+            { "name": "co_owner", "label": "Co-Owner", "searchable": true },
+            { "name": "situs_display", "label": "Property Address", "searchable": true },
+            { "name": "owner_addr_1", "label": "Owner Mailing Address", "searchable": true },
+            { "name": "owner_addr_2", "label": "Owner Mailing Address 2", "searchable": false },
+            { "name": "owner_city", "label": "Owner Mailing City", "searchable": false },
+            { "name": "owner_state", "label": "Owner Mailing State", "searchable": false },
+            { "name": "owner_zip", "label": "Owner Mailing ZIP", "searchable": false },
+            { "name": "legal_desc", "label": "Legal Description", "searchable": false },
+            { "name": "acres_calc", "label": "Acres (calculated)", "searchable": false },
+            { "name": "tax_code", "label": "Tax Code", "searchable": false }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://gisweb.claycountymo.gov/s/rest/services/Clay_County_Parcel_Service/MapServer/0/query?where=UPPER(current_owner)%20LIKE%20UPPER('%25SMITH%25')&outFields=parcel_id,current_owner,situs_display,owner_addr_1,owner_city&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "public",
+          "licenseUrl": "https://www.claycountymo.gov/428/Maps-GIS",
+          "status": "live",
+          "lastVerified": "2026-11-28",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": null, "basis": "no-date", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Clay County Maps & GIS Division, 234 W Shrader St, Ste D, Liberty, MO 64068",
+        "url": "https://www.claycountymo.gov/428/Maps-GIS",
+        "email": "gis@claycountymo.gov",
+        "phone": "(816) 407-3370"
+      },
+      "notes": "Clay County, Missouri (FIPS 29047; county seat Liberty; north Kansas City). NOT Clay County, Minnesota (map.claycountymn.gov), which search results mix in. Served by the county GIS server's Clay_County_Parcel_Service map service, layer 0 'Parcels' (portal item 89e16fa0340c41d9a0416fdca5c8769d, owner gisadmin, public; 'Show Clay County, MO GIS Parcels Data with Parcel ID, Owner, Situs, Mailing Address, and Taxing District information'), the service behind the county's Experience Builder map. Not an Integrity GIS county: Integrity's Geocortex sites index has no Clay entry, and this service answers without a token. Verified 2026-11-28: 99,130 parcels; current_owner non-blank on 99,037 (99.9%) and null on 93; co_owner on 29,653; owner_addr_1 non-blank on 98,917, with owner_city, owner_state and owner_zip; situs_display non-blank on 99,036. situs_display is a two-line string, street then CR LF then a second line that is usually only 'MO' (it ends in 'MO' and a space on 93,082 of the 99,036 parcels that have one, 94%, with no city and no zip; only 95 hold ', MO' after a city), and a lookup returns it as the county publishes it, line break included; the separate situs_city field is filled on only 90 rows. UPPER(current_owner) LIKE '%SMITH%' returns 906, the sample query's predicate; UPPER(situs_display) LIKE '%MAIN%' 879; an exact parcel_id query (05617000701100) returns 1; a point inside that parcel (39.38686, -94.57824) returns it. parcel_id is a 14-digit string. 5 owner values contain UNKNOWN. Also carries legal description, township, section and range, and the 24-digit tax code with its school, city, fire, road, hospital, water, ambulance, college, library, drainage, transportation and community district codes. No assessed values in this layer. maxRecordCount 2000 with pagination; native spatial reference Missouri State Plane West feet (wkid 102698), so a point query passes inSR=4326. CORS: the server returned Access-Control-Allow-Origin https://urbankitstudio.com to that Origin. Terms: the county's GIS disclaimer says all GIS maps and data are provided as is, without warranties, as a public service, and are not an official record; it states no restriction on use or redistribution. A written agreement and a fee apply only to GIS data file requests, which this service does not use. Informational only, not a survey: verify with the Clay County Assessor. Credit: Clay County, Missouri GIS.",
+      "credit": "Clay County, Missouri GIS",
+      "addedAt": "2026-11-28"
+    },
+    {
+      "id": "mo-montgomery",
+      "state": "MO",
+      "stateName": "Missouri",
+      "stateSlug": "missouri",
+      "county": "Montgomery",
+      "countySlug": "montgomery-county",
+      "countyFips": "29139",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Montgomery County Assessor, Montgomery City, MO",
+        "url": "https://montgomery.missouriassessors.com/",
+        "email": null,
+        "phone": "(573) 564-2445"
+      },
+      "notes": "No public REST parcel layer was found for Montgomery County, Missouri (FIPS 29139; county seat Montgomery City) as of 2026-12-13. The county website's Departments page lists the Assessor at (573) 564-2445 and links the Assessor's portal (montgomery.missouriassessors.com), which answered an automated request with a Cloudflare challenge page (HTTP 403) and was not read. The county's 'Parcel Mapping' page offers one downloadable file (PARCEL-MAPPING-1.zip, 7.9 MB, posted August 2025) and no map service or query. Integrity GIS (the vendor behind Bates and Warren counties' token-gated services) was checked because the host pattern fits, and it does not establish a service for this county: services8.integritygis.com answered 'Token Required' (code 499) to an anonymous request for MO/Montgomery_Assessor_Data, and gave the same answer for MO/Nonexistent_Zzqx_Data, a name that cannot exist, so the answer says nothing about Montgomery. montgomerygis.integritygis.com resolves and answers 404 at its root, as batesgis.integritygis.com does, but no county page links this host and we found no page that ties it to Montgomery County, Missouri and not to another Montgomery County. Searched 2026-12-13: ArcGIS Online by county name for Montgomery County, Missouri parcels (no result), and the web for a statewide Missouri parcel layer (only data vendors, no state layer). Control: the same ArcGIS Online search shape for St. Charles County, Missouri returns Wentzville's parcel service, so the absence is meaningful. Not Montgomery County in Alabama, Kansas, Maryland, Tennessee, Texas or Virginia. For parcel and owner records, call the Assessor.",
+      "addedAt": "2026-12-13",
+      "coverage": {
+        "reason": "no-public-service",
+        "summary": "Montgomery County publishes its parcel maps as a downloadable file on the county website and through an assessor portal, with no public parcel service we can look up, so we don't index it. Call the Assessor at (573) 564-2445. Request it and we'll tell you if that changes.",
+        "checked": "2026-12-13"
+      }
+    },
+    {
+      "id": "mo-franklin",
+      "state": "MO",
+      "stateName": "Missouri",
+      "stateSlug": "missouri",
+      "county": "Franklin",
+      "countySlug": "franklin-county",
+      "countyFips": "29071",
+      "hasPublicRest": false,
+      "endpoints": [],
+      "contact": {
+        "department": "Franklin County Planning and Zoning (GIS), 400 E Locust St, Room 006B, Union, MO 63084",
+        "url": "https://www.franklinmo.gov/201/Planning-Zoning-Department",
+        "email": null,
+        "phone": "(636) 583-6369"
+      },
+      "notes": "Franklin County, Missouri (FIPS 29071; county seat Union). Why no endpoint: on 2026-12-02 the county's Planning and Zoning GIS office answered our request with its paid digital-data process. Its page (https://www.franklinmo.gov/201/Planning-Zoning-Department) says: 'Contact the Planning and Zoning Department with the details of your request. We will forward the request to the County Commission. If approved, a cooperative agreement will be sent that will need to be signed. Once the agreement is signed and returned, a Commission Order will be executed allowing us to send the data. Once the Commission Order is approved, payment will need to be made to the Planning and Zoning Department, and then the data will be sent.' The county's GIS price list (https://www.franklinmo.gov/DocumentCenter/View/480, 2026) prices the parcel shapefile, which carries the parcel and tax id, ownership, mailing address, situs, document number, legal description, taxing and zoning districts and acreage, at $0.10 an item (about 72,400 items, $2,000 for all of them) and a full geodatabase at $5,000. We have signed no agreement and hold no Commission Order. A public map layer exists and we do not use it: the county's 'County GIS Maps' public web experience (item f5a41946e42c4f6a9a8ea2f3568b6678, owner account Guest_FCMO) reads the ArcGIS Online feature service Franklin_County_Data (services7.arcgis.com/HM4C7tGF5KT34U6h), whose layer 37 'Parcels' held 72,434 parcels on 2026-12-13 with Owner1 on 72,425, the owner mailing lines (OwAdd1) on 72,408 and Situs on 72,423, answering anonymous queries with CORS open. The service and its items carry no licence, terms or credit text, and the county's own page sells the same data under an agreement, so we read its open map layer as the county's viewer, not as permission to serve the data ourselves. Not added until the county says so.",
+      "addedAt": "2026-12-13",
+      "coverage": {
+        "reason": "owner-data-sold",
+        "summary": "Franklin County sells its parcel data, owners and mailing addresses included, at $0.10 an item under a cooperative agreement and a Commission Order, and has not agreed to let us serve its map layer, so we don't index it. Request it and we'll tell you if that changes.",
+        "checked": "2026-12-13",
+        "countyProduct": {
+          "name": "Franklin County GIS parcel data with ownership and mailing address (county price list, $0.10 an item)",
+          "url": "https://www.franklinmo.gov/DocumentCenter/View/480"
+        }
+      }
+    },
+    {
+      "id": "mo-taney",
+      "state": "MO",
+      "stateName": "Missouri",
+      "stateSlug": "missouri",
+      "county": "Taney",
+      "countySlug": "taney-county",
+      "countyFips": "29213",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services2.arcgis.com/kNS2ppBA4rwAQQZy/arcgis/rest/services/Taney_County_NG911_Tax_Parcels/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Taney_County_NG911_Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "uniformparcel_key",
+              "label": "Parcel ID",
+              "searchable": true
+            },
+            {
+              "name": "PropertyNumber",
+              "label": "Property Number (the same id, padded with spaces)",
+              "searchable": false
+            },
+            {
+              "name": "OwnerName",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "SitusAddress",
+              "label": "Situs Address",
+              "searchable": true
+            },
+            {
+              "name": "MAddress1",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "MAddress2",
+              "label": "Owner Mailing Address 2",
+              "searchable": false
+            },
+            {
+              "name": "MCity",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "MState",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "MZip5",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "legal_desc",
+              "label": "Legal Description",
+              "searchable": false
+            },
+            {
+              "name": "subdivision",
+              "label": "Subdivision",
+              "searchable": false
+            },
+            {
+              "name": "AssessedTotal",
+              "label": "Total Assessed Value",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services2.arcgis.com/kNS2ppBA4rwAQQZy/arcgis/rest/services/Taney_County_NG911_Tax_Parcels/FeatureServer/0/query?where=UPPER(OwnerName)%20LIKE%20UPPER('%25SMITH%25')&outFields=uniformparcel_key,OwnerName,SitusAddress,MAddress1,MCity&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "open-data",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=7002789c164a4046b642d31f144f607f",
+          "status": "live",
+          "lastVerified": "2026-12-24",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-12-22", "basis": "newest-sale", "checked": "2026-12-26" }
+        }
+      ],
+      "contact": {
+        "department": "Taney County Assessor",
+        "url": null,
+        "email": null,
+        "phone": "(417) 546-7241"
+      },
+      "notes": "Taney County, Missouri (FIPS 29213). Served by 'Taney_County_NG911_Tax_Parcels' on ArcGIS Online, which the Missouri Spatial Data Information Service (MSDIS) hosts for the county's GIS office for public mapping, data access and download. Last edited 2026-12-03. Read 2026-12-24: 49,862 rows, with the parcel id and OwnerName on 49,857 and MAddress1 on 48,900 (98%). SitusAddress is filled on 41,140 (83%), but it starts with a house number on only 29,873 (60%); the others hold a road name alone, so an address lookup cannot match them. PropertyNumber is the same id as uniformparcel_key with spaces after it, so search on uniformparcel_key. An owner search for SMITH matches 423 rows. The server returns at most 2,000 rows a request, supports pagination and allows browser requests from any site. Terms: a no-warranty disclaimer that says the data is for general reference and is not a legal survey or proof of ownership. It sets no limit on use.",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "mo-newton",
+      "state": "MO",
+      "stateName": "Missouri",
+      "stateSlug": "missouri",
+      "county": "Newton",
+      "countySlug": "newton-county",
+      "countyFips": "29145",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://www.joplingis.org/hosting/rest/services/Hosted/Newton09212026_view/FeatureServer/0",
+          "serviceType": "FeatureServer",
+          "layerIndex": 0,
+          "layerName": "Parcels",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "parcel_no",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "pid",
+              "label": "Parcel ID (digits only)",
+              "searchable": true
+            },
+            {
+              "name": "name",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "sit_stnm",
+              "label": "Property Address",
+              "searchable": true
+            },
+            {
+              "name": "address1",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "city",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "state",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "zip",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 1000,
+          "sampleQuery": "https://www.joplingis.org/hosting/rest/services/Hosted/Newton09212026_view/FeatureServer/0/query?where=UPPER(name)%20LIKE%20UPPER('%25SMITH%25')%20AND%20CAST(noweb%20AS%20VARCHAR(255))%20NOT%20LIKE%20'%251%25'%20AND%20noweb%20IN%20(0)&outFields=parcel_no,name,sit_stnm,address1,noweb&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.joplingis.org/portal/home/item.html?id=6963ff630dc74f209a3d956e68a4b236",
+          "status": "live",
+          "lastVerified": "2026-12-26",
+          "verifiedBy": "manual",
+          "dataAsOf": { "date": "2026-08", "basis": "newest-sale", "checked": "2026-12-26" },
+          "confidentialFlag": {
+            "field": "noweb",
+            "values": [
+              "1"
+            ],
+            "safeValues": [
+              0
+            ]
+          }
+        }
+      ],
+      "contact": {
+        "department": "City of Joplin",
+        "url": "https://www.joplinmo.gov/map-room",
+        "email": null,
+        "phone": "(417) 624-0820"
+      },
+      "notes": "Newton County, Missouri (FIPS 29145). Published by the City of Joplin, which lies partly in the county, on www.joplingis.org, in the layer 'Parcels'. On 2026-12-26 the layer had 32,452 rows, with the owner (column 'name') on 32,408 (over 99%), the owner's mailing address (column 'address1') on 31,988 (99%) and a property address (column 'sit_stnm') on 18,694 (58%). 18,594 of the addresses start with a house number, and the others don't. Some street types are written out, some are shortened and some are missing, so search for the street without its type. The parcel number is in the column 'parcel_no'. On 90 rows the column 'noweb' is 1. We read that as a mark for owners who shouldn't be shown online. On these rows our tools hide the owner, the mailing address and the property address. Do the same if you query the layer yourself. The newest sales in the layer are from August 2026. As a test, an owner search for SMITH matched 267 rows. If you write code against the layer, its server returns at most 1,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: the city gives the data for reference only and says it isn't a legal survey or proof of ownership. We found no other restriction on using the data. Check a result with the Newton County Assessor before you rely on it.",
+      "addedAt": "2026-12-26"
+    },
+    {
+      "id": "mo-saline",
+      "state": "MO",
+      "stateName": "Missouri",
+      "stateSlug": "missouri",
+      "county": "Saline",
+      "countySlug": "saline-county",
+      "countyFips": "29195",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services5.arcgis.com/UBmWJoPi1Hv4I6Qk/arcgis/rest/services/Saline_Parcel_Poly/FeatureServer/27",
+          "serviceType": "FeatureServer",
+          "layerIndex": 27,
+          "layerName": "Parcel",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PARCEL_ID",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "NAME1",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "NAME2",
+              "label": "Owner Name 2",
+              "searchable": true
+            },
+            {
+              "name": "SITUSADDRE",
+              "label": "Property Address",
+              "searchable": true
+            },
+            {
+              "name": "SITUS_CITY",
+              "label": "Property City",
+              "searchable": false
+            },
+            {
+              "name": "SITE_ZIP",
+              "label": "Property ZIP",
+              "searchable": false
+            },
+            {
+              "name": "MAILTO_ADD",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "MAILTO_CIT",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "MAILTO_STA",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "MAILTO_ZIP",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            },
+            {
+              "name": "DEEDDATE1",
+              "label": "Deed Date",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 2000,
+          "sampleQuery": "https://services5.arcgis.com/UBmWJoPi1Hv4I6Qk/arcgis/rest/services/Saline_Parcel_Poly/FeatureServer/27/query?where=UPPER(NAME1)%20LIKE%20UPPER('%25SMITH%25')&outFields=PARCEL_ID,NAME1,SITUSADDRE,MAILTO_ADD&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=92b5aeeaef914c32a8f6d135004e5e22",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2023-08",
+            "basis": "newest-sale",
+            "checked": "2026-12-27"
+          }
+        }
+      ],
+      "contact": {
+        "department": "Saline County Assessor",
+        "url": "https://www.salinecountymo.gov/assessor",
+        "email": null,
+        "phone": "(660) 886-3111"
+      },
+      "notes": "Saline County, Missouri (FIPS 29195). Published by the county's 911 office on ArcGIS Online, in the layer 'Parcel'. On 2026-12-27 the layer had 15,969 rows, with the owner (column 'NAME1') on 15,967 (over 99%), the owner's mailing address (column 'MAILTO_ADD') on 15,626 (98%) and a property address (column 'SITUSADDRE') on 9,836 (62%). 9,589 of the addresses start with a house number, and the others don't. On another 31 rows the address column only says 'No Address'. The parcel number is in the column 'PARCEL_ID'. The newest deeds in the layer are from August 2023. That's more than three years ago, so treat the owners as outdated. As a test, an owner search for SMITH matched 192 rows. If you write code against the layer, its server returns at most 2,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer or on its ArcGIS page. Check a result with the Saline County Assessor before you rely on it.",
+      "addedAt": "2026-12-29"
+    },
+    {
+      "id": "mo-stone",
+      "state": "MO",
+      "stateName": "Missouri",
+      "stateSlug": "missouri",
+      "county": "Stone",
+      "countySlug": "stone-county",
+      "countyFips": "29209",
+      "hasPublicRest": true,
+      "endpoints": [
+        {
+          "url": "https://services2.arcgis.com/yxqWib8HJGkXh9Vt/arcgis/rest/services/RealEstate/FeatureServer/3",
+          "serviceType": "FeatureServer",
+          "layerIndex": 3,
+          "layerName": "parcel2015",
+          "supportsQuery": true,
+          "corsEnabled": true,
+          "searchFields": [
+            {
+              "name": "PARCEL_NUM",
+              "label": "Parcel Number",
+              "searchable": true
+            },
+            {
+              "name": "Name",
+              "label": "Owner Name",
+              "searchable": true
+            },
+            {
+              "name": "SitusAddre",
+              "label": "Property Address",
+              "searchable": true
+            },
+            {
+              "name": "SitusCity",
+              "label": "Property City",
+              "searchable": false
+            },
+            {
+              "name": "SitusZip",
+              "label": "Property ZIP",
+              "searchable": false
+            },
+            {
+              "name": "Address",
+              "label": "Owner Mailing Address",
+              "searchable": true
+            },
+            {
+              "name": "City",
+              "label": "Owner Mailing City",
+              "searchable": false
+            },
+            {
+              "name": "State",
+              "label": "Owner Mailing State",
+              "searchable": false
+            },
+            {
+              "name": "Zip",
+              "label": "Owner Mailing ZIP",
+              "searchable": false
+            }
+          ],
+          "maxRecordCount": 1000,
+          "sampleQuery": "https://services2.arcgis.com/yxqWib8HJGkXh9Vt/arcgis/rest/services/RealEstate/FeatureServer/3/query?where=UPPER(Name)%20LIKE%20UPPER('%25SMITH%25')&outFields=PARCEL_NUM,Name,SitusAddre,Address&returnGeometry=false&f=json&resultRecordCount=10",
+          "license": "unknown",
+          "licenseUrl": "https://www.arcgis.com/home/item.html?id=b01a7eebc1b84fc0a012e25169a141a3",
+          "status": "live",
+          "lastVerified": "2026-12-27",
+          "verifiedBy": "manual",
+          "dataAsOf": {
+            "date": "2015",
+            "basis": "release",
+            "checked": "2026-12-27"
+          }
+        }
+      ],
+      "contact": {
+        "department": "Stone County Assessor",
+        "url": "https://www.stonecountymo.gov/",
+        "email": null,
+        "phone": "(417) 357-6141"
+      },
+      "notes": "Stone County, Missouri (FIPS 29209). Published by the county's 911 office on ArcGIS Online, in the layer 'parcel2015'. On 2026-12-27 the layer had 35,257 rows, with the owner (column 'Name') on 34,825 (99%), the owner's mailing address (column 'Address') on 34,259 (97%) and a property address (column 'SitusAddre') on 2,025 (6%). 1,933 of the addresses start with a house number, and the others don't. Some street types are written out and others are shortened, so search for the street without its type. The parcel number is in the column 'PARCEL_NUM'. 35,065 rows have a parcel number, but only 34,341 of the numbers are different, so one parcel can be on several rows. The layer's name gives the year 2015. It is about eleven years old, so expect many owners to have changed since. As a test, an owner search for SMITH matched 329 rows. If you write code against the layer, its server returns at most 1,000 rows a request and supports pagination. It accepts requests from web pages on other sites, so a browser can call it directly. Terms: none are posted on the layer or on its ArcGIS page. Check a result with the Stone County Assessor before you rely on it.",
+      "addedAt": "2026-12-29"
+    }
+  ]
+}
