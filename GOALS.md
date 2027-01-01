@@ -32,3 +32,5 @@ _(shift #, unit of work, before→after counts, where next shift starts)_
   **Next shift:** SV batch continues — Richmond unverified pool 197; Milwaukee SV coverage appears spotty for parcel-interior points, prefer rows whose coords sit on captured streets (check a few candidate panos cheaply before a batch).
 
 ## SHIFT IN PROGRESS: 2027-01-01 14:38 EST — shift #4 — SV verification batch Richmond VA (Hull St cluster 1310/1407/1431/1600/1605 + E Broad 206/208/212/214 + 401 W Broad), max 10 rows
+
+## SHIFT IN PROGRESS: 2027-01-01 14:50 EST — chat shift — owner gap-fill KC MO (6, Jackson County ParcelsAscendRelate) + Detroit MI (5, City parcel_file_current) + Pittsburgh PA (4+assess, Allegheny). Workers: take a DIFFERENT unit until this line is removed.
