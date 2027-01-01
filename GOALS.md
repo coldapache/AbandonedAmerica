@@ -4,7 +4,7 @@ Mission: identify abandoned / decayed / chronically-vacant / non-contributing pr
 
 ## Current baseline (gap-audit @ 2027-01-01)
 - verified: 89 / 2794
-- missing owner: 556 · assessment: 375 · source: 77
+- missing owner: 331 · assessment: 374 · source: 77
 - coord collisions (≥2 addresses ~10m): 65
 - assessment format violations: 0 · address dups: 0
 
@@ -23,4 +23,5 @@ _(shift #, unit of work, before→after counts, where next shift starts)_
 - **Shift #1 (2027-01-01 12:32)** — Milwaukee WI owner backfill via county parcel API. New tool `tools/milwaukee-owners.py` (Milwaukee County Property Information FeatureServer on ArcGIS Online, `services2.arcgis.com/s1wgJQKbKJihhhaT/.../Milwaukee_County_Parcels_Property_Information_view/FeatureServer/58`; matched by HOUSENR + normalized street via ADDRESS LIKE). 140/140 owner-empty rows filled from official records (owners kept as county stores them, incl. truncated 30-char names). Sources already present, so only `owner` changed. Missing owner: 556 → 416. Verified count unchanged (89). First commit also tracks GOALS.md + refreshed gap-report.json.
   **Next shift:** either (b) SV verification batch — Richmond VA (198 unverified) or Paterson NJ (190, but note SV coverage gaps → aerial fallback caveat) — or (c) next owner gap-fill: Trenton NJ (89 missing owner; check Mercer County assessment search) or Cleveland OH (23; Cuyahoga County GIS). Milwaukee rows are now a good cluster-hunt seed set later (41st/Teutonia corridor, Mill Rd corridor).
 
-- **Shift #2 (2027-01-01 13:15)** — IN PROGRESS: Trenton NJ owner/assessment gap-fill (89 rows missing owner, 4 missing assessment) via Mercer County records.
+- **Shift #2 (2027-01-01 13:20–14:10)** — Trenton NJ owner gap-fill via Mercer County MOD-IV. New tool `tools/trenton-owners.py` (Trenton City MapServer layer 4 on ags.civilsolutions.biz — layer 26 county-wide has owners redacted per Daniel's Law; layer 4 carries `M4_Owner`/`M4_NetTaxVal`). 82/89 matched by Parcel_HNUM+Parcel_HADD (abbrev street types — MOD-IV uses 'HAMPTON AVE' not 'AVENUE'); 12/14 Fountain Ave are one combined county parcel (CITY OF TRENTON) filled manually. 15 stale CSV assessments refreshed to current county NetTaxVal (Trenton revaluated). 5 rows notes-flagged `no parcel match in Mercer MOD-IV` (incl. 2-10 Asbury Pl range addr, Middle Rose St street absent). Also fixed `tools/validate-csv.py` crash (`warn` defaultdict called as function — it had been silently dying on first zip warning). Missing owner: 415 → **331**. PR #928 squash-merged. (Note: a mid-shift CSV corruption from passing dicts to csv.writer was caught by field-level diff audit and recovered from HEAD — always audit field diffs before commit.)
+  **Next shift:** Cleveland OH owner gap-fill (23 missing; Cuyahoga County GIS) or SV verification batch Richmond VA (198 unverified; interpolated coords now distinguishable per chat-1) / Paterson NJ (190, aerial-fallback caveat). Trenton's 5 flagged rows + 15 assessment refreshes are SV-batch candidates.
