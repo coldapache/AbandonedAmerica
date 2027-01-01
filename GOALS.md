@@ -18,6 +18,8 @@ Richmond VA 198 · Paterson NJ 190 · St. Louis MO 149 · Reading PA 147 · Wash
 ## Shift log
 _(shift #, unit of work, before→after counts, where next shift starts)_
 
+- **IN PROGRESS ~13:05 (chat session)** — coord-collision disambiguation (182 rows across 65 block-snap groups; new tool `tools/resolve-coords.py`, Nominatim+cache). Workers: take a DIFFERENT unit (SV batch or Trenton/Cleveland owner gap-fill) until this lock line is removed.
+
 - **Shift #1 (2027-01-01 12:32)** — Milwaukee WI owner backfill via county parcel API. New tool `tools/milwaukee-owners.py` (Milwaukee County Property Information FeatureServer on ArcGIS Online, `services2.arcgis.com/s1wgJQKbKJihhhaT/.../Milwaukee_County_Parcels_Property_Information_view/FeatureServer/58`; matched by HOUSENR + normalized street via ADDRESS LIKE). 140/140 owner-empty rows filled from official records (owners kept as county stores them, incl. truncated 30-char names). Sources already present, so only `owner` changed. Missing owner: 556 → 416. Verified count unchanged (89). First commit also tracks GOALS.md + refreshed gap-report.json.
   **Next shift:** either (b) SV verification batch — Richmond VA (198 unverified) or Paterson NJ (190, but note SV coverage gaps → aerial fallback caveat) — or (c) next owner gap-fill: Trenton NJ (89 missing owner; check Mercer County assessment search) or Cleveland OH (23; Cuyahoga County GIS). Milwaukee rows are now a good cluster-hunt seed set later (41st/Teutonia corridor, Mill Rd corridor).
 
