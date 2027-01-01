@@ -58,7 +58,9 @@ def main():
     moved = 0; failed = []
     for i in collision_idx:
         r = rows[i]
-        q = f"{r['address']}, {r['city']}, {r['state']} {r['zip']}"
+        addr = r['address'].strip()
+        cs = f"{r['city']}, {r['state']} {r['zip']}".strip()
+        q = addr if cs.split(',')[0].lower() in addr.lower() else f"{addr}, {cs}"
         g = geocode(q)
         time.sleep(1.05)
         if not g:

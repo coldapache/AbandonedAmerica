@@ -1,0 +1,59 @@
+MOVE 2 E Broad St, Richmond, VA 23219: (37.545691,-77.441787) -> (37.545843,-77.4416002) [yes]
+MOVE 208 E Broad St, Richmond, VA 23219: (37.544591,-77.439936) -> (37.5446177,-77.4395043) [yes]
+MOVE 214 E Broad St, Richmond, VA 23219: (37.544562,-77.439887) -> (37.5445569,-77.4394058) [clothes]
+MOVE 216 E Broad St, Richmond, VA 23219: (37.544552,-77.439871) -> (37.5445196,-77.4393429) [yes]
+MOVE 301 N 1st St, Richmond, VA 23219: (37.54516,-77.440896) -> (37.5453116,-77.4405928) [yes]
+MOVE 102 E Broad St, Richmond, VA 23219: (37.545151,-77.44088) -> (37.5451654,-77.4406389) [yes]
+MOVE 112 E Broad St, Richmond, VA 23219: (37.545103,-77.440801) -> (37.5450069,-77.4405138) [house]
+MOVE 108 E Broad St, Richmond, VA 23219: (37.545122,-77.440832) -> (37.5451413,-77.4405555) [yes]
+MOVE 110 E Broad St, Richmond, VA 23219: (37.545113,-77.440816) -> (37.5451495,-77.4404556) [yes]
+MOVE 114 E Broad St, Richmond, VA 23219: (37.545094,-77.440785) -> (37.5449754,-77.4404518) [house]
+MOVE 116 E Broad St, Richmond, VA 23219: (37.545085,-77.440769) -> (37.544937,-77.4403866) [house]
+MOVE 118 E Broad St, Richmond, VA 23219: (37.545075,-77.440753) -> (37.5448441,-77.4409195) [house]
+MOVE 120 E Broad St, Richmond, VA 23219: (37.545066,-77.440737) -> (37.5449185,-77.4401911) [yes]
+MOVE 122 E Broad St, Richmond, VA 23219: (37.545056,-77.440721) -> (37.5448138,-77.4401853) [house]
+MOVE 401 W Broad St, Richmond, VA 23220: (37.547674,-77.44558) -> (37.5475451,-77.4458505) [house]
+MOVE 409 W Broad St, Richmond, VA 23220: (37.547709,-77.44564) -> (37.5479513,-77.4455094) [house]
+MOVE 327 N Gay St, Baltimore, MD 21202: (39.293794,-76.607261) -> (39.2936784,-76.6070611) [yes]
+MOVE 335 N Gay St, Baltimore, MD 21202: (39.293982,-76.607002) -> (39.2940085,-76.6067728) [yes]
+MOVE 337 N Gay St, Baltimore, MD 21202: (39.293997,-76.606982) -> (39.2939777,-76.6066166) [yes]
+MOVE 351 N Gay St, Baltimore, MD 21202: (39.294104,-76.60684) -> (39.2943565,-76.6063993) [house]
+MOVE 353 N Gay St, Baltimore, MD 21202: (39.294119,-76.606819) -> (39.2942967,-76.6062309) [yes]
+MOVE 323 N High St, Baltimore, MD 21202: (39.293856,-76.606864) -> (39.2938044,-76.6066757) [yes]
+MOVE 313 N Howard St, Baltimore, MD 21201: (39.293071,-76.619643) -> (39.2933717,-76.6193607) [yes]
+MOVE 315 N Howard St, Baltimore, MD 21201: (39.293091,-76.619644) -> (39.2934427,-76.6192594) [yes]
+MOVE 317 N Howard St, Baltimore, MD 21201: (39.29311,-76.619645) -> (39.2934871,-76.6194894) [house]
+MOVE 321 N Howard St, Baltimore, MD 21201: (39.293149,-76.619648) -> (39.2935878,-76.6194246) [yes]
+MOVE 410 N Howard St, Baltimore, MD 21201: (39.294107,-76.619854) -> (39.294312,-76.6200979) [yes]
+MOVE 412 N Howard St, Baltimore, MD 21201: (39.294124,-76.619855) -> (39.2943734,-76.6201069) [yes]
+MOVE 1814 Vine St, Kansas City, MO 64108: (39.090993,-94.563443) -> (39.0906247,-94.5635839) [yes]
+MOVE 1816 Vine St, Kansas City, MO 64108: (39.090967,-94.563445) -> (39.0905573,-94.563562) [yes]
+MOVE 2521 N Woodstock Road, Los Angeles, CA 90046: (34.117826,-118.370253) -> (34.1169973,-118.3707156) [residential]
+MOVE 14 Hampton Ave, Trenton, NJ 08609: (40.223508,-74.744912) -> (40.2235298,-74.7447451) [house]
+MOVE 16 Hampton Ave, Trenton, NJ 08609: (40.223461,-74.744875) -> (40.223494,-74.7447179) [house]
+MOVE 61 Sweets Ave, Trenton, NJ 08618: (40.22873,-74.76536) -> (40.2288406,-74.7656122) [house]
+MOVE 63 Sweets Ave, Trenton, NJ 08618: (40.228747,-74.765392) -> (40.2289091,-74.7657507) [semidetached_house]
+MOVE 6 Sanford St, Trenton, NJ 08618: (40.228794,-74.763338) -> (40.2287007,-74.7630987) [yes]
+MOVE 8 Sanford St, Trenton, NJ 08618: (40.228774,-74.763301) -> (40.228679,-74.7630574) [yes]
+MOVE 10 Sanford St, Trenton, NJ 08618: (40.228754,-74.763265) -> (40.2286573,-74.763016) [yes]
+MOVE 12 Sanford St, Trenton, NJ 08618: (40.228733,-74.763228) -> (40.2286355,-74.7629748) [yes]
+MOVE 14 Sanford St, Trenton, NJ 08618: (40.228713,-74.763192) -> (40.2286138,-74.7629334) [yes]
+MOVE 43 Sanford St, Trenton, NJ 08618: (40.228324,-74.762749) -> (40.2280032,-74.7623387) [yes]
+MOVE 44 Christoph Ave, Trenton, NJ 08618: (40.234233,-74.778479) -> (40.2342726,-74.7783163) [yes]
+MOVE 112 Chambers St, Trenton, NJ 08609: (40.221676,-74.746342) -> (40.2216473,-74.7461527) [house]
+MOVE 114 Chambers St, Trenton, NJ 08609: (40.221655,-74.746326) -> (40.2215988,-74.7461368) [house]
+MOVE 117-121 Hamilton Ave, Paterson, NJ 07501: (40.920346,-74.166859) -> (40.9202687,-74.166348) [residential]
+MOVE 115-117 Hamilton Ave, Paterson, NJ 07501: (40.920348,-74.166907) -> (40.9202687,-74.166348) [residential]
+MOVE 5810 Georgia Ave NW, Washington, DC 20011: (38.960581,-77.028289) -> (38.9598214,-77.0282278) [house]
+MOVE 5812 Georgia Ave NW, Washington, DC 20011: (38.960622,-77.028283) -> (38.9598458,-77.0282287) [house]
+
+collision rows: 150 | moved: 48 | unresolved: 9
+  UNRESOLVED: 2505 N Woodstock Road, Los Angeles, CA 90046
+  UNRESOLVED: 2513 N Woodstock Road, Los Angeles, CA 90046
+  UNRESOLVED: 2509 N Woodstock Road, Los Angeles, CA 90046
+  UNRESOLVED: Pt. 46 E Main St, Paterson, NJ 07522
+  UNRESOLVED: 1 T 46-48 E Main St, Paterson, NJ 07522
+  UNRESOLVED: 5810 1/2 Georgia Ave NW, Washington, DC 20011
+  UNRESOLVED: 5812 1/2 Georgia Ave NW, Washington, DC 20011
+  UNRESOLVED: 9457 Skaggston School Rd, Knoxville, TN 37806
+  UNRESOLVED: 9457 Skaggston School Road, Mascot, TN 37806
