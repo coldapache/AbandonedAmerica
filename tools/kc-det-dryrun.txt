@@ -1,0 +1,12 @@
+MISS: 2703 Gratiot Ave, Detroit, MI 48207
+MISS: 2661 Gratiot Ave, Detroit, MI 48207
+MISS: 2598 E Forest Ave, Detroit, MI 48207
+MISS: 1914 E Forest Ave, Detroit, MI 48207
+MISS: 1501 E Warren Ave, Detroit, MI 48207
+MISS: 1912 E 18th St, Kansas City, MO 64127
+MISS: 1199 Indiana Ave, Kansas City, MO 64127
+MISS: 3004 E 49th St, Kansas City, MO 64130
+MISS: 3543 Prospect Ave, Kansas City, MO 64128
+MISS: 1815 E Truman Rd, Kansas City, MO 64127
+MISS: 2418 Lexington Ave, Kansas City, MO 64124
+filled=0 miss=11 apply=False

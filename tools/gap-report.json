@@ -1,6 +1,6 @@
 {
  "total": 2793,
- "verified": 90,
+ "verified": 91,
  "missing_owner": 308,
  "missing_assessment": 370,
  "missing_source": 77,
@@ -11,11 +11,11 @@
   {
    "city": "Richmond, VA",
    "total": 198,
-   "verified": 1,
+   "verified": 2,
    "missing_owner": 1,
    "missing_assessment": 0,
    "missing_source": 1,
-   "unverified": 197
+   "unverified": 196
   },
   {
    "city": "Paterson, NJ",
