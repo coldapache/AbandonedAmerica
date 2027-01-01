@@ -138,10 +138,11 @@ Generated/updated daily by the abandoned-america-daily-hunt cron."""
 
 **Process (per row):**
 1. Open record's Google Maps link (pano/Street View where available)
-2. Confirm the imagery shows the described structure at the described address
-3. Visual abandonment evidence: boarded/broken windows, overgrowth, sealed openings, decay, no occupancy signals
-4. Confirm coordinates land on the parcel (aerial cross-check)
-5. `human_confirmed = HUMAN CONFIRMED` only on full match; otherwise fix link/coords or flag notes `SUSPECT: <reason>`
+2. **Panned-scan to the true structure** — stored coords/addresses are usually slightly off; pan outward in Street View and satellite, check adjacent parcels, and find the actual building before judging
+3. Confirm the imagery shows the described structure at the described address
+4. Visual abandonment evidence: boarded/broken windows, overgrowth, sealed openings, decay, no occupancy signals
+5. Correct the coordinates to the true parcel (aerial cross-check); note `coords-corrected` in notes
+6. `human_confirmed = HUMAN CONFIRMED` only on full match; otherwise fix link/coords or flag notes `SUSPECT: <reason>`
 
 Batched by city via the goal-city issues. **Done when:** verified count = total minus documented exceptions."""
     jobs.append((title, body, ["goal-subset"]))
