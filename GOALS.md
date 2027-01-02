@@ -296,3 +296,11 @@ Knox County TN Tyler iEIS (propertyinfo.knoxcountytn.gov) harvest of all 87 Knox
 - Live join vs DHCD Vacant Building Notices, 11168 active. OLD HOST egisdata.baltimorecity.gov DEAD — live host baltegis.baltimorecity.gov/mapping/rest/services/Housing/DHCD_Open_Baltimore_Datasets/FeatureServer/1.
 - 73/127 stamped (notice # + issue date); 4 removed (VBN cited in notes absent from live feed incl base-form check; audit copy scratch/removed_baltimore_20270102.csv); 50 protected (mostly empty-source rows).
 - DB: 3386 rows.
+
+## BACKING SWEEP 3 — Baltimore/Nashville/Louisville/Lexington (2027-01-02 18:2x EST)
+- Baltimore: 73 stamped / 4 removed / 50 protected vs DHCD Vacant Building Notices (11,168 active; live host baltegis.baltimorecity.gov — egisdata host DEAD).
+- Nashville: 26 stamped vs LIVE Property_Standards cases OPEN w/ number+problem; ZERO removals (complaint closure ≠ official delisting).
+- Louisville: 26 stamped vs Land Bank held-lot inventory; ZERO removals (sale-ready subset, not exhaustive designation).
+- Lexington: 17/125 stamped (2 VacantParcel2024 official designation + canonical-address parcel recheck, 15 in current rolling feed); 108 annotated kept; ZERO removals.
+- Knoxville: searched City of Knoxville org + ArcGIS — only DevelopmentProjects (construction) and a STUDENT org ("Vacant interim 1", class-project layers). NO official Knoxville registry found via open GIS; fragilefading/better-buildings rows stay T4.
+- Ledger: 3386 | T1 137 | T2 2077 | T3 125 | T4 1047.
