@@ -257,3 +257,5 @@ Official registry: DC Vacant & Blighted Building Addresses (opendata.dc.gov ITSP
 Ledger now: 3565 rows | T1 137 | T2 728 | T3 555 | T4 2145. Next: Chicago (cd7g-d3rs city-maintained abandoned-buildings dataset).
 ## CITY BACKING SHIFT — Chicago (2027-01-02 15:4x EST)
 Citation verification (not delist-purge): every DB row cites kc9i-wq85 (city Vacant & Abandoned Buildings violations). All 147/147 confirmed via docket+address match (dataset has batch dockets spanning multiple addresses -> match ANY). Stamped verification dates. Zero removals. DB 3565.
+## CITY BACKING SHIFT — Cleveland (2027-01-02 16:0x EST)
+Live registry: Active Condemnations FeatureServer (data.clevelandohio.gov, 2676 feats / 2215 parcels, full pagination). Joined by parcel (dash-format normalized) + address. Subagent had 136/146 backed; I re-verified via full registry: 136 confirmed, 9 delisted (parcel absent) -> removed with audit copy, 1 protected (Rockefeller Building 614 W Superior, news-backed). DB 3556.
