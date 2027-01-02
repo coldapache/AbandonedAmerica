@@ -278,3 +278,11 @@ Knox County TN Tyler iEIS (propertyinfo.knoxcountytn.gov) harvest of all 87 Knox
 - Ledger post-refresh: T1 137 | T2 1097 | T3 552 | T4 1657 (rows 3443). Ledger --next top: Knoxville 78 need (verification, not enrichment), Detroit 76, Louisville 69, Trenton 67 (33 good).
 - NEXT: Knoxville SV/imagery verification batch (T4); Milwaukee batch 17 pool ~1,236; owed: 3343 N 8th demo-records check, 2401/2403 N 9th dwelling SV.
 - INCIDENT (2027-01-02, closeout): repo-hygiene.py --apply clobbered origin/main back to c1eee6f — 'git branch -r --merged' token-split yielded literal '->' as a remote branch name; pushed delete with that refspec. Recovered via reflog (2673110 chain incl. 1ddb53d NOLA/KC verification), pushed FF, fixed parser (PR #988). No data lost; snapshots + loss-guard confirm 3,443 rows intact. LESSON: never trust repo-hygiene --apply output naming an empty/garbage branch; read its PLAN first.
+
+## CITY BACKING SHIFT — Philadelphia (2027-01-02 17:2x EST)
+- Live join vs OPA properties roll (phl.carto.com opa_properties_public, 583k parcels) + L&I violations table (2.05M).
+- 66/126 stamped: 40 OPA exterior_condition 5-7 (official unfit), 26 OPEN L&I vacant-class violations (9-3905 vacant structure, PM15-901.1 vacant properties) — dates in notes.
+- 41 removed: OPA condition now 1-4 (renovated/cured since harvest) with only peripheral open violations (weeds/handrails — nuance rule); audit copy scratch/removed_phl_20270102.csv.
+- 19 protected (news-backed Germantown/YWCA etc., user GMaps submissions).
+- DB: 3402 rows. Ledger: T1 137 | T2 ~1392 | T3 552 | T4 ~1321.
+- PITFALL: violationcodetitle LIKE %vacant% filter must be UPPER(); status values are Open/Closed exact-case. Peripheral open violations do NOT prove vacancy.
