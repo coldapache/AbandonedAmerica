@@ -23,7 +23,10 @@ BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DB = os.path.join(BASE, 'Abandoned America - Abandoned or Unused Properties.csv')
 OUT = os.path.join(BASE, 'scratch', 'verify_ledger.json')
 PAT_HUMAN = re.compile(r'HUMAN\s*CONFIRMED', re.I)
-PAT_REG = re.compile(r'(?:registry-open|registry) verified (\d{4}-\d{2}-\d{2})')
+PAT_REG = re.compile(r'(?:registry-open|registry) verified (\d{4}-\d{2}-\d{2})'
+                     r'|case verified live (\d{4}-\d{2}-\d{2})'
+                     r'|(?:Registry|Registry verification) verification (\d{4}-\d{2}-\d{2})'
+                     r'|Registry verification (\d{4}-\d{2}-\d{2})', re.I)
 PAT_FIELD = re.compile(r'GROUND-TRUTHED|imagery|city records check|registry-open|assessor \d{4} roll|assessment roll|vac-bldg-yr \d{4}|PLUTO|news', re.I)
 
 def key(r): return f"{r.get('address','')}|{r.get('city','')}|{r.get('state','')}"
@@ -34,7 +37,8 @@ def classify(r, today):
     m = PAT_REG.search(r.get('notes') or '')
     if m:
         try:
-            age = (today - datetime.date.fromisoformat(m.group(1))).days
+            datestr = next(g for g in m.groups() if g)
+            age = (today - datetime.date.fromisoformat(datestr)).days
             if age <= 7: return 'T2_REGISTRY'
         except ValueError: pass
     if PAT_FIELD.search(r.get('notes') or ''): return 'T3_FIELD'
