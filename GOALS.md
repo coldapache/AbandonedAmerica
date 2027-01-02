@@ -249,3 +249,9 @@ Live City of Richmond Vacant Buildings registry (ArcGIS FeatureServer) joined vi
 Certified Blighted Properties cumulative registry (265 entries, cert dates 2009-2026, fetched from readingpa.gov). 121/147 backed -> dated T2 stamps. 26 rows absent from cumulative list (delisted by city = resolved) removed; zero HUMAN CONFIRMED affected; audit scratch/removed_reading_20270102.csv. DB 3,633 -> 3,607.
 ## BRANCH HYGIENE 2027-01-02 14:00 EST
 shift29-lock remote branch was stale (shift #29 merged PR #985 but died before releasing lock; pointed at ancestor of main, nothing to lose) -> deleted. Remote now only refs/heads/main. Shift #30 fired and running.
+## CITY BACKING SHIFT — Washington DC (2027-01-02 15:2x EST)
+Official registry: DC Vacant & Blighted Building Addresses (opendata.dc.gov ITSPE layer, LIVE: entries created/edited through 2026-11-02). Same DCGIS service all 149 DB rows were originally sourced from.
+- 103/149 stamped "DC Vacant & Blighted registry verified 2027-01-02 (SSL, entry date)".
+- 42 delisted from the live registry -> removed (audit copy scratch/removed_dc_20270102.csv). Loss-guard allow=42 with reason.
+- 4 protected (news/other-evidence).
+Ledger now: 3565 rows | T1 137 | T2 728 | T3 555 | T4 2145. Next: Chicago (cd7g-d3rs city-maintained abandoned-buildings dataset).
