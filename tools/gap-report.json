@@ -1,16 +1,149 @@
 {
- "total": 2993,
- "verified": 91,
- "missing_owner": 280,
- "missing_assessment": 318,
- "missing_source": 77,
- "assessment_format_violations": 0,
+ "total": 3837,
+ "verified": 124,
+ "missing_owner": 423,
+ "missing_assessment": 517,
+ "missing_source": 108,
+ "assessment_format_violations": 3,
  "address_dups": [],
  "coord_collisions": [
   {
    "coord": [
+    40.9309,
+    -74.17
+   ],
+   "distinct_addresses": 3
+  },
+  {
+   "coord": [
+    40.0436,
+    -75.158
+   ],
+   "distinct_addresses": 3
+  },
+  {
+   "coord": [
+    40.2301,
+    -74.7662
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
+    40.2213,
+    -74.7478
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
+    40.9273,
+    -74.1669
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
+    38.6562,
+    -90.2024
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
+    38.6702,
+    -90.2704
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
+    38.6606,
+    -90.2294
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
     43.1207,
     -87.9578
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
+    40.2284,
+    -74.7692
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
+    40.9312,
+    -74.1698
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
+    40.9311,
+    -74.1697
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
+    40.9316,
+    -74.1733
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
+    40.9314,
+    -74.1736
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
+    40.9239,
+    -74.1937
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
+    38.6632,
+    -90.2323
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
+    43.1775,
+    -77.6317
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
+    39.2822,
+    -76.652
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
+    39.991,
+    -75.1247
+   ],
+   "distinct_addresses": 2
+  },
+  {
+   "coord": [
+    40.0435,
+    -75.158
    ],
    "distinct_addresses": 2
   }
@@ -18,38 +151,47 @@
  "city_queue": [
   {
    "city": "Milwaukee, WI",
-   "total": 336,
-   "verified": 0,
+   "total": 351,
+   "verified": 2,
    "missing_owner": 0,
    "missing_assessment": 2,
    "missing_source": 0,
-   "unverified": 336
-  },
-  {
-   "city": "Richmond, VA",
-   "total": 198,
-   "verified": 2,
-   "missing_owner": 1,
-   "missing_assessment": 0,
-   "missing_source": 1,
-   "unverified": 196
+   "unverified": 349
   },
   {
    "city": "Paterson, NJ",
-   "total": 190,
+   "total": 233,
    "verified": 0,
    "missing_owner": 0,
-   "missing_assessment": 5,
+   "missing_assessment": 8,
    "missing_source": 0,
-   "unverified": 190
+   "unverified": 233
   },
   {
    "city": "Saint Louis, MO",
-   "total": 149,
+   "total": 207,
    "verified": 0,
    "missing_owner": 1,
    "missing_assessment": 1,
    "missing_source": 5,
+   "unverified": 207
+  },
+  {
+   "city": "Richmond, VA",
+   "total": 198,
+   "verified": 15,
+   "missing_owner": 1,
+   "missing_assessment": 0,
+   "missing_source": 1,
+   "unverified": 183
+  },
+  {
+   "city": "Washington, DC",
+   "total": 149,
+   "verified": 0,
+   "missing_owner": 3,
+   "missing_assessment": 3,
+   "missing_source": 0,
    "unverified": 149
   },
   {
@@ -62,22 +204,31 @@
    "unverified": 147
   },
   {
-   "city": "Washington, DC",
-   "total": 143,
+   "city": "Cleveland, OH",
+   "total": 146,
    "verified": 0,
-   "missing_owner": 3,
-   "missing_assessment": 3,
+   "missing_owner": 1,
+   "missing_assessment": 0,
    "missing_source": 0,
-   "unverified": 143
+   "unverified": 146
+  },
+  {
+   "city": "Chicago, IL",
+   "total": 147,
+   "verified": 7,
+   "missing_owner": 0,
+   "missing_assessment": 7,
+   "missing_source": 0,
+   "unverified": 140
   },
   {
    "city": "Kansas City, MO",
    "total": 139,
-   "verified": 0,
+   "verified": 2,
    "missing_owner": 6,
    "missing_assessment": 6,
    "missing_source": 0,
-   "unverified": 139
+   "unverified": 137
   },
   {
    "city": "Detroit, MI",
@@ -89,6 +240,15 @@
    "unverified": 134
   },
   {
+   "city": "Buffalo, NY",
+   "total": 128,
+   "verified": 0,
+   "missing_owner": 5,
+   "missing_assessment": 6,
+   "missing_source": 0,
+   "unverified": 128
+  },
+  {
    "city": "New Orleans, LA",
    "total": 128,
    "verified": 3,
@@ -98,13 +258,22 @@
    "unverified": 125
   },
   {
-   "city": "Baltimore, MD",
+   "city": "Lexington, KY",
    "total": 125,
+   "verified": 0,
+   "missing_owner": 125,
+   "missing_assessment": 125,
+   "missing_source": 0,
+   "unverified": 125
+  },
+  {
+   "city": "Baltimore, MD",
+   "total": 127,
    "verified": 3,
    "missing_owner": 0,
    "missing_assessment": 0,
    "missing_source": 4,
-   "unverified": 122
+   "unverified": 124
   },
   {
    "city": "Indianapolis, IN",
@@ -116,6 +285,24 @@
    "unverified": 122
   },
   {
+   "city": "Philadelphia, PA",
+   "total": 126,
+   "verified": 10,
+   "missing_owner": 1,
+   "missing_assessment": 1,
+   "missing_source": 1,
+   "unverified": 116
+  },
+  {
+   "city": "Rochester, NY",
+   "total": 115,
+   "verified": 0,
+   "missing_owner": 0,
+   "missing_assessment": 1,
+   "missing_source": 0,
+   "unverified": 115
+  },
+  {
    "city": "Pittsburgh, PA",
    "total": 144,
    "verified": 31,
@@ -125,67 +312,76 @@
    "unverified": 113
   },
   {
-   "city": "Cleveland, OH",
-   "total": 112,
-   "verified": 0,
-   "missing_owner": 0,
-   "missing_assessment": 0,
-   "missing_source": 0,
-   "unverified": 112
-  },
-  {
-   "city": "Philadelphia, PA",
-   "total": 103,
-   "verified": 10,
-   "missing_owner": 1,
-   "missing_assessment": 1,
-   "missing_source": 1,
-   "unverified": 93
-  },
-  {
    "city": "Trenton, NJ",
-   "total": 89,
+   "total": 100,
    "verified": 0,
-   "missing_owner": 2,
-   "missing_assessment": 2,
+   "missing_owner": 13,
+   "missing_assessment": 4,
    "missing_source": 0,
-   "unverified": 89
+   "unverified": 100
   },
   {
    "city": "Knoxville, TN",
    "total": 87,
-   "verified": 2,
+   "verified": 3,
    "missing_owner": 54,
    "missing_assessment": 87,
    "missing_source": 0,
-   "unverified": 85
+   "unverified": 84
   },
   {
-   "city": "Chicago, IL",
-   "total": 59,
-   "verified": 5,
+   "city": "Louisville, KY",
+   "total": 70,
+   "verified": 0,
    "missing_owner": 0,
-   "missing_assessment": 4,
+   "missing_assessment": 31,
+   "missing_source": 0,
+   "unverified": 70
+  },
+  {
+   "city": "Nashville, TN",
+   "total": 56,
+   "verified": 0,
+   "missing_owner": 0,
+   "missing_assessment": 7,
+   "missing_source": 0,
+   "unverified": 56
+  },
+  {
+   "city": "Akron, OH",
+   "total": 56,
+   "verified": 2,
+   "missing_owner": 0,
+   "missing_assessment": 2,
    "missing_source": 0,
    "unverified": 54
   },
   {
-   "city": "Nashville, TN",
-   "total": 52,
+   "city": "New York, NY",
+   "total": 44,
    "verified": 0,
-   "missing_owner": 0,
-   "missing_assessment": 3,
+   "missing_owner": 4,
+   "missing_assessment": 4,
    "missing_source": 0,
-   "unverified": 52
+   "unverified": 44
+  },
+  {
+   "city": "Hampton, VA",
+   "total": 43,
+   "verified": 2,
+   "missing_owner": 3,
+   "missing_assessment": 3,
+   "missing_source": 31,
+   "unverified": 41
   },
   {
    "city": "Los Angeles, CA",
    "total": 41,
-   "verified": 0,
+   "verified": 1,
    "missing_owner": 40,
    "missing_assessment": 8,
    "missing_source": 0,
-   "unverified": 41
+   "unverified": 40
   },
   {
    "city": "Seattle, WA",
@@ -197,20 +393,11 @@
    "unverified": 40
   },
   {
-   "city": "Louisville, KY",
-   "total": 36,
-   "verified": 0,
-   "missing_owner": 0,
-   "missing_assessment": 14,
-   "missing_source": 0,
-   "unverified": 36
-  },
-  {
-   "city": "New York, NY",
+   "city": "Toledo, OH",
    "total": 25,
    "verified": 0,
-   "missing_owner": 4,
-   "missing_assessment": 4,
+   "missing_owner": 0,
+   "missing_assessment": 0,
    "missing_source": 0,
    "unverified": 25
   },
@@ -242,13 +429,13 @@
    "unverified": 25
   },
   {
-   "city": "Toledo, OH",
-   "total": 24,
+   "city": "Clarksville, TN",
+   "total": 25,
    "verified": 0,
    "missing_owner": 0,
-   "missing_assessment": 0,
+   "missing_assessment": 10,
    "missing_source": 0,
-   "unverified": 24
+   "unverified": 25
   },
   {
    "city": "Sumter, SC",
@@ -262,29 +449,20 @@
   {
    "city": "Gary, IN",
    "total": 19,
-   "verified": 0,
+   "verified": 1,
    "missing_owner": 1,
    "missing_assessment": 4,
    "missing_source": 9,
-   "unverified": 19
-  },
-  {
-   "city": "Charlotte, NC",
-   "total": 19,
-   "verified": 1,
-   "missing_owner": 4,
-   "missing_assessment": 2,
-   "missing_source": 0,
    "unverified": 18
   },
   {
    "city": "Norfolk, VA",
    "total": 17,
-   "verified": 0,
+   "verified": 1,
    "missing_owner": 1,
    "missing_assessment": 1,
    "missing_source": 1,
-   "unverified": 17
+   "unverified": 16
   },
   {
    "city": "Birmingham, AL",
@@ -296,13 +474,13 @@
    "unverified": 15
   },
   {
-   "city": "Petersburg, VA",
-   "total": 12,
+   "city": "Covington, KY",
+   "total": 15,
    "verified": 0,
-   "missing_owner": 10,
-   "missing_assessment": 10,
-   "missing_source": 8,
-   "unverified": 12
+   "missing_owner": 0,
+   "missing_assessment": 15,
+   "missing_source": 0,
+   "unverified": 15
   },
   {
    "city": "Youngstown, OH",
@@ -311,6 +489,24 @@
    "missing_owner": 0,
    "missing_assessment": 2,
    "missing_source": 2,
+   "unverified": 10
+  },
+  {
+   "city": "Charlotte, NC",
+   "total": 11,
+   "verified": 1,
+   "missing_owner": 2,
+   "missing_assessment": 2,
+   "missing_source": 0,
+   "unverified": 10
+  },
+  {
+   "city": "Owensboro, KY",
+   "total": 10,
+   "verified": 0,
+   "missing_owner": 0,
+   "missing_assessment": 10,
+   "missing_source": 0,
    "unverified": 10
   },
   {
@@ -332,20 +528,20 @@
    "unverified": 8
   },
   {
+   "city": "Petersburg, VA",
+   "total": 12,
+   "verified": 6,
+   "missing_owner": 10,
+   "missing_assessment": 10,
+   "missing_source": 8,
+   "unverified": 6
+  },
+  {
    "city": "Jacksonville, FL",
    "total": 5,
    "verified": 0,
    "missing_owner": 0,
    "missing_assessment": 3,
-   "missing_source": 0,
-   "unverified": 5
-  },
-  {
-   "city": "Portsmouth, VA",
-   "total": 5,
-   "verified": 0,
-   "missing_owner": 3,
-   "missing_assessment": 1,
    "missing_source": 0,
    "unverified": 5
   },
@@ -364,6 +560,15 @@
    "verified": 0,
    "missing_owner": 0,
    "missing_assessment": 4,
+   "missing_source": 0,
+   "unverified": 4
+  },
+  {
+   "city": "Portsmouth, VA",
+   "total": 5,
+   "verified": 1,
+   "missing_owner": 3,
+   "missing_assessment": 1,
    "missing_source": 0,
    "unverified": 4
   },
@@ -575,15 +780,6 @@
    "unverified": 2
   },
   {
-   "city": "Oklahoma City, OK",
-   "total": 2,
-   "verified": 0,
-   "missing_owner": 2,
-   "missing_assessment": 2,
-   "missing_source": 0,
-   "unverified": 2
-  },
-  {
    "city": "Donora, PA",
    "total": 2,
    "verified": 0,
@@ -733,15 +929,6 @@
    "verified": 0,
    "missing_owner": 0,
    "missing_assessment": 1,
-   "missing_source": 0,
-   "unverified": 1
-  },
-  {
-   "city": "Akron, OH",
-   "total": 3,
-   "verified": 2,
-   "missing_owner": 0,
-   "missing_assessment": 2,
    "missing_source": 0,
    "unverified": 1
   },
@@ -1012,6 +1199,15 @@
    "verified": 0,
    "missing_owner": 0,
    "missing_assessment": 1,
+   "missing_source": 0,
+   "unverified": 1
+  },
+  {
+   "city": "Oklahoma City, OK",
+   "total": 2,
+   "verified": 1,
+   "missing_owner": 2,
+   "missing_assessment": 2,
    "missing_source": 0,
    "unverified": 1
   },
