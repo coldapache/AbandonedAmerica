@@ -259,3 +259,9 @@ Ledger now: 3565 rows | T1 137 | T2 728 | T3 555 | T4 2145. Next: Chicago (cd7g-
 Citation verification (not delist-purge): every DB row cites kc9i-wq85 (city Vacant & Abandoned Buildings violations). All 147/147 confirmed via docket+address match (dataset has batch dockets spanning multiple addresses -> match ANY). Stamped verification dates. Zero removals. DB 3565.
 ## CITY BACKING SHIFT — Cleveland (2027-01-02 16:0x EST)
 Live registry: Active Condemnations FeatureServer (data.clevelandohio.gov, 2676 feats / 2215 parcels, full pagination). Joined by parcel (dash-format normalized) + address. Subagent had 136/146 backed; I re-verified via full registry: 136 confirmed, 9 delisted (parcel absent) -> removed with audit copy, 1 protected (Rockefeller Building 614 W Superior, news-backed). DB 3556.
+## CITY BACKING SHIFT — Detroit (2027-01-02 16:3x EST)
+Live registry: Vacant Property Registrations FeatureServer (data.detroitmi.gov bseed, 1562 records = current annual window, issued 2026-01-05 -> 2026-12-23 — annual filing program).
+- 43/100 bseed-sourced rows still have ACTIVE 2026 registration -> stamped with record/owner/parcel/neighborhood.
+- 57 lapsed (absent from current registry; spot-checked: zero same-number registrations) + no other evidence -> removed, audit copy removed_detroit_20270102.csv.
+- 34 non-bseed Detroit rows (news/blog/no-source) untouched this pass.
+DB 3499. Note: lapsed annual registration is weaker delisting evidence than condemnation removal — audit copy retains full row for re-add if field evidence emerges.
