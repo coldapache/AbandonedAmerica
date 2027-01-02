@@ -52,7 +52,7 @@ def main():
     # 2. Remote branches fully merged into main -> delete
     merged_rb = [b.replace("origin/", "") for b in
                  sh("git", "branch", "-r", "--merged", "origin/main").stdout.split()
-                 if b not in ("origin/main", "origin/HEAD")]
+                 if b.startswith("origin/") and b not in ("origin/main", "origin/HEAD")]
     for b in merged_rb:
         if b in live_heads: continue
         actions.append(("delete merged remote branch", b))
