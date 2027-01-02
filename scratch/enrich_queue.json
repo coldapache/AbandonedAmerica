@@ -1,0 +1,1955 @@
+{
+ "generated": "2027-01-02",
+ "total_rows": 3837,
+ "cities": [
+  {
+   "city": "Lexington",
+   "state": "KY",
+   "score": 1000,
+   "rows": 125,
+   "gaps": {
+    "no_owner": 125,
+    "no_assessment": 125,
+    "no_source": 0,
+    "no_evidence": 125,
+    "no_coords": 0
+   },
+   "worst": [
+    "921 Whitney Ave",
+    "917 Byars Ave",
+    "912 Dayton Ave",
+    "891 Maywick Dr",
+    "840 Malabu Dr",
+    "807 Whitney Ave",
+    "782 Sherwood Dr",
+    "766 Robin Rd",
+    "754 Breathitt Ave",
+    "750 E New Circle Rd",
+    "727 Della Dr",
+    "685 S Limestone",
+    "654 Springhurst Dr",
+    "6434 Athens Boonesboro Rd",
+    "640 Carver Rd"
+   ]
+  },
+  {
+   "city": "Knoxville",
+   "state": "TN",
+   "score": 591,
+   "rows": 87,
+   "gaps": {
+    "no_owner": 54,
+    "no_assessment": 87,
+    "no_source": 0,
+    "no_evidence": 84,
+    "no_coords": 0
+   },
+   "worst": [
+    "University Commons Way",
+    "Brickyard Road",
+    "Autumn Springs Dr",
+    "9937 Kingston Pike",
+    "901 Knoxville College Dr",
+    "815 N Broadway",
+    "814 W Hill Ave",
+    "706 Walnut St",
+    "6th St Northeast",
+    "615 W Hill Ave",
+    "6115 Asheville Hwy",
+    "5807 Elkwood Dr",
+    "5709 Western Ave",
+    "5700 Sunrise Dr",
+    "524 Victory St"
+   ]
+  },
+  {
+   "city": "Paterson",
+   "state": "NJ",
+   "score": 470,
+   "rows": 233,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 8,
+    "no_source": 0,
+    "no_evidence": 223,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Saint Louis",
+   "state": "MO",
+   "score": 416,
+   "rows": 207,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 1,
+    "no_source": 5,
+    "no_evidence": 200,
+    "no_coords": 0
+   },
+   "worst": [
+    "4256 Natural Bridge Ave, Saint Louis, MO 63115"
+   ]
+  },
+  {
+   "city": "Richmond",
+   "state": "VA",
+   "score": 365,
+   "rows": 198,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 0,
+    "no_source": 1,
+    "no_evidence": 180,
+    "no_coords": 0
+   },
+   "worst": [
+    "301 N 1st St, Richmond, VA 23219"
+   ]
+  },
+  {
+   "city": "Detroit",
+   "state": "MI",
+   "score": 321,
+   "rows": 134,
+   "gaps": {
+    "no_owner": 5,
+    "no_assessment": 8,
+    "no_source": 8,
+    "no_evidence": 133,
+    "no_coords": 0
+   },
+   "worst": [
+    "2703 Gratiot Ave, Detroit, MI 48207",
+    "2598 E Forest Ave, Detroit, MI 48207",
+    "1914 E Forest Ave, Detroit, MI 48207",
+    "2661 Gratiot Ave, Detroit, MI 48207",
+    "1501 E Warren Ave, Detroit, MI 48207"
+   ]
+  },
+  {
+   "city": "Chicago",
+   "state": "IL",
+   "score": 315,
+   "rows": 147,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 7,
+    "no_source": 0,
+    "no_evidence": 147,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Reading",
+   "state": "PA",
+   "score": 311,
+   "rows": 147,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 7,
+    "no_source": 0,
+    "no_evidence": 145,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Washington",
+   "state": "DC",
+   "score": 300,
+   "rows": 149,
+   "gaps": {
+    "no_owner": 3,
+    "no_assessment": 3,
+    "no_source": 0,
+    "no_evidence": 141,
+    "no_coords": 0
+   },
+   "worst": [
+    "78 Randolph Pl NW, Washington, DC 20001",
+    "315 Rear W St NE, Washington, DC 20002",
+    "1236 New Jersey Ave NW, Washington, DC 20001"
+   ]
+  },
+  {
+   "city": "Kansas City",
+   "state": "MO",
+   "score": 298,
+   "rows": 139,
+   "gaps": {
+    "no_owner": 6,
+    "no_assessment": 6,
+    "no_source": 0,
+    "no_evidence": 131,
+    "no_coords": 0
+   },
+   "worst": [
+    "3543 Prospect Ave, Kansas City, MO 64128",
+    "3004 E 49th St, Kansas City, MO 64130",
+    "2418 Lexington Ave, Kansas City, MO 64124",
+    "1912 E 18th St, Kansas City, MO 64127",
+    "1815 E Truman Rd, Kansas City, MO 64127",
+    "1199 Indiana Ave, Kansas City, MO 64127"
+   ]
+  },
+  {
+   "city": "Cleveland",
+   "state": "OH",
+   "score": 295,
+   "rows": 146,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 146,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Pittsburgh",
+   "state": "PA",
+   "score": 291,
+   "rows": 144,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 144,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Buffalo",
+   "state": "NY",
+   "score": 289,
+   "rows": 128,
+   "gaps": {
+    "no_owner": 5,
+    "no_assessment": 6,
+    "no_source": 0,
+    "no_evidence": 128,
+    "no_coords": 0
+   },
+   "worst": [
+    "950 Grider St, Buffalo, NY 14215",
+    "30 18th St, Buffalo, NY 14213",
+    "176 Lasalle Ave, Buffalo, NY 14214",
+    "12 Cayuga St, Buffalo, NY 14211",
+    "105 18th St, Buffalo, NY 14213"
+   ]
+  },
+  {
+   "city": "New Orleans",
+   "state": "LA",
+   "score": 280,
+   "rows": 128,
+   "gaps": {
+    "no_owner": 4,
+    "no_assessment": 4,
+    "no_source": 0,
+    "no_evidence": 128,
+    "no_coords": 0
+   },
+   "worst": [
+    "729 Atlantic Ave, New Orleans, LA 70114",
+    "5169 Western St, New Orleans, LA 70122",
+    "1516 Lizardi St, New Orleans, LA 70117",
+    "10139 Dreux Ave, New Orleans, LA 70127"
+   ]
+  },
+  {
+   "city": "Indianapolis",
+   "state": "IN",
+   "score": 259,
+   "rows": 125,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 3,
+    "no_source": 0,
+    "no_evidence": 125,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Philadelphia",
+   "state": "PA",
+   "score": 258,
+   "rows": 126,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 1,
+    "no_source": 1,
+    "no_evidence": 125,
+    "no_coords": 0
+   },
+   "worst": [
+    "2299 Ruffner St, Philadelphia, PA 19140"
+   ]
+  },
+  {
+   "city": "Louisville",
+   "state": "KY",
+   "score": 233,
+   "rows": 70,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 31,
+    "no_source": 0,
+    "no_evidence": 70,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Rochester",
+   "state": "NY",
+   "score": 233,
+   "rows": 115,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 115,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Los Angeles",
+   "state": "CA",
+   "score": 210,
+   "rows": 41,
+   "gaps": {
+    "no_owner": 40,
+    "no_assessment": 8,
+    "no_source": 0,
+    "no_evidence": 33,
+    "no_coords": 0
+   },
+   "worst": [
+    "946 S Dewey Ave, Los Angeles, CA 90006",
+    "912 S Santa Fe Ave, Los Angeles, CA 90021",
+    "750 E Lanzit Ave, Los Angeles, CA 90059",
+    "3422 S Motor Ave, Los Angeles, CA 90034",
+    "2513 N Woodstock Road, Los Angeles, CA 90046",
+    "2509 N Woodstock Road, Los Angeles, CA 90046",
+    "2505 N Woodstock Road, Los Angeles, CA 90046",
+    "2047 W Jefferson Blvd, Los Angeles, CA 90018"
+   ]
+  },
+  {
+   "city": "Seattle",
+   "state": "WA",
+   "score": 202,
+   "rows": 40,
+   "gaps": {
+    "no_owner": 40,
+    "no_assessment": 2,
+    "no_source": 0,
+    "no_evidence": 38,
+    "no_coords": 0
+   },
+   "worst": [
+    "9542 Interlake Ave N, Seattle, WA 98103",
+    "3201 Beacon Ave S, Seattle, WA 98144"
+   ]
+  },
+  {
+   "city": "Sacramento",
+   "state": "CA",
+   "score": 200,
+   "rows": 25,
+   "gaps": {
+    "no_owner": 25,
+    "no_assessment": 25,
+    "no_source": 0,
+    "no_evidence": 25,
+    "no_coords": 0
+   },
+   "worst": [
+    "7873 Ann Arbor Way, Sacramento, CA 95832",
+    "7810 Deer Meadow Dr, Sacramento, CA 95823",
+    "6601 Bruceville Rd, Sacramento, CA 95823",
+    "6371 Fruitridge Rd, Sacramento, CA 95820",
+    "5601 33rd Ave, Sacramento, CA 95824",
+    "5591 64th St, Sacramento, CA 95820",
+    "4611 Marion Ct, Sacramento, CA 95822",
+    "4221 Norwood Ave, Sacramento, CA 95838",
+    "3837 Branch St, Sacramento, CA 95838",
+    "3810 Truxel Rd, Sacramento, CA 95834",
+    "3725 47th St, Sacramento, CA 95820",
+    "3678 N Freeway Blvd, Sacramento, CA 95834",
+    "3511 Del Paso Blvd, Sacramento, CA 95838",
+    "3367 Western Ave, Sacramento, CA 95838",
+    "3241 Del Paso Blvd, Sacramento, CA 95815"
+   ]
+  },
+  {
+   "city": "Trenton",
+   "state": "NJ",
+   "score": 185,
+   "rows": 100,
+   "gaps": {
+    "no_owner": 13,
+    "no_assessment": 4,
+    "no_source": 0,
+    "no_evidence": 67,
+    "no_coords": 0
+   },
+   "worst": [
+    "54 Prospect Ave, Trenton, NJ 08620",
+    "18 & 20 Meade St, Trenton, NJ 08638",
+    "147 Fountain Ave, Trenton, NJ 08618",
+    "2-10 Asbury Pl, Trenton, NJ 08611"
+   ]
+  },
+  {
+   "city": "Baltimore",
+   "state": "MD",
+   "score": 172,
+   "rows": 127,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 4,
+    "no_evidence": 82,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Hampton",
+   "state": "VA",
+   "score": 166,
+   "rows": 43,
+   "gaps": {
+    "no_owner": 3,
+    "no_assessment": 3,
+    "no_source": 31,
+    "no_evidence": 43,
+    "no_coords": 0
+   },
+   "worst": [
+    "1222 W Queen St, Hampton, VA 23669",
+    "1220 W Queen St, Hampton, VA 23669",
+    "1218 W Queen St, Hampton, VA 23669"
+   ]
+  },
+  {
+   "city": "Nashville",
+   "state": "TN",
+   "score": 133,
+   "rows": 56,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 7,
+    "no_source": 0,
+    "no_evidence": 56,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Akron",
+   "state": "OH",
+   "score": 118,
+   "rows": 56,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 2,
+    "no_source": 0,
+    "no_evidence": 56,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "New York",
+   "state": "NY",
+   "score": 112,
+   "rows": 44,
+   "gaps": {
+    "no_owner": 4,
+    "no_assessment": 4,
+    "no_source": 0,
+    "no_evidence": 44,
+    "no_coords": 0
+   },
+   "worst": [
+    "819 St Ann'S Ave Str 2, New York, NY 10451",
+    "37 Trinity Pl, New York, NY 10006",
+    "31 Bridge St, New York, NY 10004",
+    "303 South End Ave, New York, NY 10280"
+   ]
+  },
+  {
+   "city": "Dallas",
+   "state": "TX",
+   "score": 110,
+   "rows": 25,
+   "gaps": {
+    "no_owner": 19,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 25,
+    "no_coords": 0
+   },
+   "worst": [
+    "17808 Dallas Pkwy, Dallas, TX 75287"
+   ]
+  },
+  {
+   "city": "Petersburg",
+   "state": "VA",
+   "score": 92,
+   "rows": 12,
+   "gaps": {
+    "no_owner": 10,
+    "no_assessment": 10,
+    "no_source": 8,
+    "no_evidence": 8,
+    "no_coords": 0
+   },
+   "worst": [
+    "18 N Sycamore St, Petersburg, VA 23803",
+    "117 N Sycamore St, Petersburg, VA 23803",
+    "113 N Sycamore St, Petersburg, VA 23803",
+    "110 N Sycamore St, Petersburg, VA 23803",
+    "37 W Washington St, Petersburg, VA 23803",
+    "35 W Washington St, Petersburg, VA 23803",
+    "33 W Washington St, Petersburg, VA 23803",
+    "31 W Washington St, Petersburg, VA 23803",
+    "27 S Sycamore St, Petersburg, VA 23803",
+    "112 N Sycamore St, Petersburg, VA 23803"
+   ]
+  },
+  {
+   "city": "Clarksville",
+   "state": "TN",
+   "score": 80,
+   "rows": 25,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 10,
+    "no_source": 0,
+    "no_evidence": 25,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Covington",
+   "state": "KY",
+   "score": 75,
+   "rows": 15,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 15,
+    "no_source": 0,
+    "no_evidence": 15,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Boston",
+   "state": "MA",
+   "score": 74,
+   "rows": 25,
+   "gaps": {
+    "no_owner": 4,
+    "no_assessment": 4,
+    "no_source": 0,
+    "no_evidence": 25,
+    "no_coords": 0
+   },
+   "worst": [
+    "683 Columbia Rd, Boston, MA 02125",
+    "635 Beacon St, Boston, MA 02215",
+    "5 Monsignor John J. O'Donnell Sq, Boston, MA 02122",
+    "24 Factory St, Boston, MA 02136"
+   ]
+  },
+  {
+   "city": "Gary",
+   "state": "IN",
+   "score": 71,
+   "rows": 19,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 4,
+    "no_source": 9,
+    "no_evidence": 19,
+    "no_coords": 0
+   },
+   "worst": [
+    "109 W 21st Ave, Gary, IN 46407",
+    "716 E 7th Ave, Gary, IN 46402"
+   ]
+  },
+  {
+   "city": "Welch",
+   "state": "WV",
+   "score": 70,
+   "rows": 7,
+   "gaps": {
+    "no_owner": 7,
+    "no_assessment": 7,
+    "no_source": 7,
+    "no_evidence": 7,
+    "no_coords": 0
+   },
+   "worst": [
+    "83 WV-16, Welch, WV 24801",
+    "75 McDowell St, Welch, WV 24801",
+    "71 WV-16, Welch, WV 24801",
+    "60 WV-16, Welch, WV 24801",
+    "56 McDowell St, Welch, WV 24801",
+    "50 Virginia Ave, Welch, WV 24801",
+    "140 WV-16, Welch, WV 24801"
+   ]
+  },
+  {
+   "city": "Bluefield",
+   "state": "WV",
+   "score": 54,
+   "rows": 6,
+   "gaps": {
+    "no_owner": 6,
+    "no_assessment": 6,
+    "no_source": 5,
+    "no_evidence": 4,
+    "no_coords": 0
+   },
+   "worst": [
+    "702 Raleigh St, Bluefield, WV 24701",
+    "624 Raleigh St, Bluefield, WV 24701",
+    "560 Raleigh St, Bluefield, WV 24701",
+    "116 Bland St, Bluefield, WV 24701",
+    "210 Federal St, Bluefield, WV 24701",
+    "200 Federal St, Bluefield, WV 24701"
+   ]
+  },
+  {
+   "city": "Toledo",
+   "state": "OH",
+   "score": 50,
+   "rows": 25,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 25,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Owensboro",
+   "state": "KY",
+   "score": 50,
+   "rows": 10,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 10,
+    "no_source": 0,
+    "no_evidence": 10,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Sumter",
+   "state": "SC",
+   "score": 46,
+   "rows": 23,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 23,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Bridgeport",
+   "state": "CT",
+   "score": 44,
+   "rows": 8,
+   "gaps": {
+    "no_owner": 2,
+    "no_assessment": 2,
+    "no_source": 8,
+    "no_evidence": 8,
+    "no_coords": 0
+   },
+   "worst": [
+    "491 Myrtle Ave, Bridgeport, CT 06604",
+    "176 Clarence St, Bridgeport, CT 06608"
+   ]
+  },
+  {
+   "city": "Norfolk",
+   "state": "VA",
+   "score": 42,
+   "rows": 17,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 1,
+    "no_source": 1,
+    "no_evidence": 17,
+    "no_coords": 0
+   },
+   "worst": [
+    "132-134 W 27th St, Norfolk, VA 23507"
+   ]
+  },
+  {
+   "city": "Memphis",
+   "state": "TN",
+   "score": 42,
+   "rows": 11,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 5,
+    "no_source": 1,
+    "no_evidence": 11,
+    "no_coords": 0
+   },
+   "worst": [
+    "1052 Florida St, Memphis, TN 38106"
+   ]
+  },
+  {
+   "city": "Birmingham",
+   "state": "AL",
+   "score": 39,
+   "rows": 18,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 18,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Milwaukee",
+   "state": "WI",
+   "score": 38,
+   "rows": 351,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 2,
+    "no_source": 0,
+    "no_evidence": 16,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Atlanta",
+   "state": "GA",
+   "score": 36,
+   "rows": 8,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 6,
+    "no_source": 1,
+    "no_evidence": 8,
+    "no_coords": 0
+   },
+   "worst": [
+    "2841 Greenbriar Pkwy SW, Atlanta, GA 30331"
+   ]
+  },
+  {
+   "city": "Charlotte",
+   "state": "NC",
+   "score": 34,
+   "rows": 11,
+   "gaps": {
+    "no_owner": 2,
+    "no_assessment": 2,
+    "no_source": 0,
+    "no_evidence": 11,
+    "no_coords": 0
+   },
+   "worst": [
+    "2840 Colony Rd, Charlotte, NC 28211"
+   ]
+  },
+  {
+   "city": "Youngstown",
+   "state": "OH",
+   "score": 30,
+   "rows": 10,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 2,
+    "no_source": 2,
+    "no_evidence": 10,
+    "no_coords": 0
+   },
+   "worst": [
+    "27 W Federal St, Youngstown, OH 44503",
+    "20 Federal Place, Youngstown, OH 44503"
+   ]
+  },
+  {
+   "city": "Newport News",
+   "state": "VA",
+   "score": 24,
+   "rows": 8,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 4,
+    "no_evidence": 8,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Durham",
+   "state": "NC",
+   "score": 23,
+   "rows": 4,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 2,
+    "no_source": 3,
+    "no_evidence": 4,
+    "no_coords": 0
+   },
+   "worst": [
+    "311 E Main St, Durham, NC 27701",
+    "306 S Gregson St, Durham, NC 27701",
+    "1058 W Club Blvd, Durham, NC 27701"
+   ]
+  },
+  {
+   "city": "Portsmouth",
+   "state": "VA",
+   "score": 22,
+   "rows": 5,
+   "gaps": {
+    "no_owner": 3,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 5,
+    "no_coords": 0
+   },
+   "worst": [
+    "1001 Frederick Blvd, Portsmouth, VA 23707"
+   ]
+  },
+  {
+   "city": "Cairo",
+   "state": "IL",
+   "score": 20,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 2,
+    "no_assessment": 2,
+    "no_source": 2,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": [
+    "700 Commercial Ave, Cairo, IL 62914",
+    "622 Commercial Ave, Cairo, IL 62914"
+   ]
+  },
+  {
+   "city": "Pine Bluff",
+   "state": "AR",
+   "score": 20,
+   "rows": 4,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 4,
+    "no_source": 0,
+    "no_evidence": 4,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Jacksonville",
+   "state": "FL",
+   "score": 19,
+   "rows": 5,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 3,
+    "no_source": 0,
+    "no_evidence": 5,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Flint",
+   "state": "MI",
+   "score": 18,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 2,
+    "no_assessment": 2,
+    "no_source": 1,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": [
+    "653 S Saginaw St, Flint, MI 48502",
+    "1425 N Saginaw St, Flint, MI 48502"
+   ]
+  },
+  {
+   "city": "Dayton",
+   "state": "OH",
+   "score": 18,
+   "rows": 3,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 3,
+    "no_source": 0,
+    "no_evidence": 3,
+    "no_coords": 0
+   },
+   "worst": [
+    "800 W Third St, Dayton, OH 45402"
+   ]
+  },
+  {
+   "city": "Wilmington",
+   "state": "NC",
+   "score": 18,
+   "rows": 3,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 3,
+    "no_source": 0,
+    "no_evidence": 3,
+    "no_coords": 0
+   },
+   "worst": [
+    "205 Princess St, Wilmington, NC 28401"
+   ]
+  },
+  {
+   "city": "Jackson",
+   "state": "MS",
+   "score": 16,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 2,
+    "no_assessment": 2,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": [
+    "3645 Hwy 80 W, Jackson, MS 39209",
+    "2600 Belvedere Dr, Jackson, MS 39204"
+   ]
+  },
+  {
+   "city": "Fayetteville",
+   "state": "NC",
+   "score": 16,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 2,
+    "no_assessment": 2,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": [
+    "405 Hay St, Fayetteville, NC 28301",
+    "101 Gillespie St, Fayetteville, NC 28301"
+   ]
+  },
+  {
+   "city": "Montgomery",
+   "state": "AL",
+   "score": 16,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 2,
+    "no_assessment": 2,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": [
+    "634 E Patton Ave, Montgomery, AL 36111",
+    "2901 E South Blvd, Montgomery, AL 36116"
+   ]
+  },
+  {
+   "city": "Shreveport",
+   "state": "LA",
+   "score": 16,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 2,
+    "no_assessment": 2,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": [
+    "525 Milam St, Shreveport, LA 71101",
+    "509 Marshall St, Shreveport, LA 71101"
+   ]
+  },
+  {
+   "city": "Oklahoma City",
+   "state": "OK",
+   "score": 16,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 2,
+    "no_assessment": 2,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": [
+    "1112 NW 23rd St, Oklahoma City, OK 73106",
+    "101 E Sheridan Ave, Oklahoma City, OK 73104"
+   ]
+  },
+  {
+   "city": "Shenandoah",
+   "state": "PA",
+   "score": 16,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 2,
+    "no_assessment": 2,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": [
+    "134 N Main St, Shenandoah, PA 17976",
+    "115 W Cherry St, Shenandoah, PA 17976"
+   ]
+  },
+  {
+   "city": "Winston-Salem",
+   "state": "NC",
+   "score": 15,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 2,
+    "no_source": 1,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": [
+    "1 W Fourth St, Winston-Salem, NC 27101",
+    "2101 Peters Creek Pkwy, Winston-Salem, NC 27127"
+   ]
+  },
+  {
+   "city": "Wheeling",
+   "state": "WV",
+   "score": 13,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 2,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": [
+    "1200 Market St, Wheeling, WV 26003"
+   ]
+  },
+  {
+   "city": "Camden",
+   "state": "NJ",
+   "score": 13,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 2,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": [
+    "616 S Broadway, Camden, NJ 08103"
+   ]
+  },
+  {
+   "city": "Shamokin",
+   "state": "PA",
+   "score": 13,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 2,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": [
+    "211 E Sunbury St, Shamokin, PA 17872"
+   ]
+  },
+  {
+   "city": "Elizabeth City",
+   "state": "NC",
+   "score": 10,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": [
+    "1417 W Ehringhaus St, Elizabeth City, NC 27909"
+   ]
+  },
+  {
+   "city": "Jellico",
+   "state": "TN",
+   "score": 10,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 1,
+    "no_source": 1,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": [
+    "282 N Main St, Jellico, TN 37762"
+   ]
+  },
+  {
+   "city": "East Saint Louis",
+   "state": "IL",
+   "score": 10,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 2,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Houston",
+   "state": "TX",
+   "score": 10,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 2,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Tulsa",
+   "state": "OK",
+   "score": 10,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 2,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Statesville",
+   "state": "NC",
+   "score": 10,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 1,
+    "no_source": 1,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": [
+    "1685 E Broad St, Statesville, NC 28625"
+   ]
+  },
+  {
+   "city": "Mobile",
+   "state": "AL",
+   "score": 10,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 2,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Donora",
+   "state": "PA",
+   "score": 10,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": [
+    "618 McKean Ave, Donora, PA 15033"
+   ]
+  },
+  {
+   "city": "Burlington",
+   "state": "NC",
+   "score": 8,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": [
+    "204 N Graham Hopedale Rd, Burlington, NC 27217"
+   ]
+  },
+  {
+   "city": "Springfield",
+   "state": "MA",
+   "score": 8,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": [
+    "1414 State St, Springfield, MA 01109"
+   ]
+  },
+  {
+   "city": "Holyoke",
+   "state": "MA",
+   "score": 8,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": [
+    "195 Appleton St, Holyoke, MA 01040"
+   ]
+  },
+  {
+   "city": "Albuquerque",
+   "state": "NM",
+   "score": 8,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": [
+    "414 Central Ave SW, Albuquerque, NM 87102"
+   ]
+  },
+  {
+   "city": "Milford",
+   "state": "CT",
+   "score": 8,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": [
+    "262 Old Gate Ln, Milford, CT 06460"
+   ]
+  },
+  {
+   "city": "Little Rock",
+   "state": "AR",
+   "score": 8,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": [
+    "103 E 7th St, Little Rock, AR 72201"
+   ]
+  },
+  {
+   "city": "Harrisburg",
+   "state": "PA",
+   "score": 8,
+   "rows": 4,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 4,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Mascot",
+   "state": "TN",
+   "score": 8,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": [
+    "9457 Skaggston School Road"
+   ]
+  },
+  {
+   "city": "Clairton",
+   "state": "PA",
+   "score": 7,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 1,
+    "no_assessment": 0,
+    "no_source": 1,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": [
+    "307 Large Ave, Clairton, PA 15025"
+   ]
+  },
+  {
+   "city": "Decatur",
+   "state": "GA",
+   "score": 7,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 1,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": [
+    "2801 Candler Rd, Decatur, GA 30034"
+   ]
+  },
+  {
+   "city": "Tucson",
+   "state": "AZ",
+   "score": 7,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Raleigh",
+   "state": "NC",
+   "score": 6,
+   "rows": 3,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 3,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Brownsville",
+   "state": "PA",
+   "score": 6,
+   "rows": 3,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 3,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Alexandria",
+   "state": "VA",
+   "score": 5,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "St. Paul",
+   "state": "MN",
+   "score": 5,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Chambersburg",
+   "state": "PA",
+   "score": 5,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Fort Worth",
+   "state": "TX",
+   "score": 5,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Duluth",
+   "state": "GA",
+   "score": 5,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Bessemer",
+   "state": "AL",
+   "score": 5,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Providence",
+   "state": "RI",
+   "score": 5,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Boise",
+   "state": "ID",
+   "score": 5,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Casper",
+   "state": "WY",
+   "score": 5,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Canova",
+   "state": "SD",
+   "score": 5,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Greensboro",
+   "state": "NC",
+   "score": 5,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Doraville",
+   "state": "GA",
+   "score": 5,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "San Antonio",
+   "state": "TX",
+   "score": 5,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Flagstaff",
+   "state": "AZ",
+   "score": 5,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Casa Grande",
+   "state": "AZ",
+   "score": 5,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 1,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "New Haven",
+   "state": "CT",
+   "score": 4,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 1,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Hartford",
+   "state": "CT",
+   "score": 4,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Portland",
+   "state": "OR",
+   "score": 4,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Phoenix",
+   "state": "AZ",
+   "score": 4,
+   "rows": 2,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 2,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Charleston",
+   "state": "WV",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Hawthorne",
+   "state": "CA",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Albany",
+   "state": "NY",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Newark",
+   "state": "NJ",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Denver",
+   "state": "CO",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Des Moines",
+   "state": "IA",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Burlington",
+   "state": "VT",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Concord",
+   "state": "NH",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Wichita",
+   "state": "KS",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Las Vegas",
+   "state": "NV",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Ogden",
+   "state": "UT",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Portland",
+   "state": "ME",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Butte",
+   "state": "MT",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Wilmington",
+   "state": "DE",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Minot",
+   "state": "ND",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Tumwater",
+   "state": "WA",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Hastings",
+   "state": "NE",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  },
+  {
+   "city": "Paradise Valley",
+   "state": "AZ",
+   "score": 2,
+   "rows": 1,
+   "gaps": {
+    "no_owner": 0,
+    "no_assessment": 0,
+    "no_source": 0,
+    "no_evidence": 1,
+    "no_coords": 0
+   },
+   "worst": []
+  }
+ ]
+}
