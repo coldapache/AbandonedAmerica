@@ -22,7 +22,7 @@ S3 = 'https://econdata.s3-us-west-2.amazonaws.com/Reports/Core/RDC_Inventory_Cor
 
 def load(kind):
     p = os.path.join(CACHE, f'rdc_{kind.lower()}.csv')
-    if not os.path.exists(p) or os.path.getmtime(p) < os.time() - 30*86400:
+    if not os.path.exists(p) or os.path.getmtime(p) < time.time() - 30*86400:
         urllib.request.urlretrieve(S3.format(kind), p)
     rows = list(csv.DictReader(open(p)))
     latest = max(r['month_date_yyyymm'] for r in rows)
@@ -36,14 +36,10 @@ def main():
     apply = '--apply' in sys.argv
     zips, month = load('Zip')
     zmap = {r['postal_code']: r for r in zips if r['month_date_yyyymm'] == month}
-    # county file is keyed by county name + state; build (state, county) -> row
-    ctys, _ = load('County')
-    cmap = {(r['state'], r['county_name'].lower()): r
-            for r in ctys if r['month_date_yyyymm'] == max(x['month_date_yyyymm'] for x in ctys)}
-    # state-level fallback
+    # state-level fallback (keyed by 2-letter state_id)
     stats, _ = load('State')
     smonth = max(r['month_date_yyyymm'] for r in stats)
-    smap = {r['state']: r for r in stats if r['month_date_yyyymm'] == smonth}
+    smap = {r['state_id']: r for r in stats if r['month_date_yyyymm'] == smonth}
 
     with open(DB, encoding='utf-8-sig', newline='') as fh:
         rows = list(csv.DictReader(fh))
