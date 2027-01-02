@@ -1,0 +1,291 @@
+{
+ "4030001000": {
+  "registry": {
+   "addr": "525 N 45TH ST",
+   "lu": "8810",
+   "vi": "152300",
+   "zip": "53208",
+   "opened": "2002-06-30 00:00:00"
+  },
+  "owner": "BD1 GROUP LLC",
+  "l58_addr": "525 N 45TH ST",
+  "pip": true,
+  "lat": 43.03698621721289,
+  "lon": -87.9691482089961,
+  "acct": "202394",
+  "demo_permit": false,
+  "assess_year": 2026,
+  "assess": 152300
+ },
+ "4331217000": {
+  "registry": {
+   "addr": "1530 W WASHINGTON ST",
+   "lu": "8810",
+   "vi": "146300",
+   "zip": "53204",
+   "opened": "2015-01-01 00:00:00"
+  },
+  "owner": "THE SYLVIA MARIE ZEBROWSKI",
+  "l58_addr": "1530 W WASHINGTON ST",
+  "pip": true,
+  "lat": 43.020426681384855,
+  "lon": -87.93153870677935,
+  "acct": "209429",
+  "demo_permit": false,
+  "assess_year": 2026,
+  "assess": 146300
+ },
+ "3630372100": {
+  "registry": {
+   "addr": "1315 W MC KINLEY AV",
+   "lu": "8810",
+   "vi": "88600",
+   "zip": "53205",
+   "opened": "2015-06-25 00:00:00"
+  },
+  "owner": "CME DEVELOPMENT LLC",
+  "l58_addr": "1315 W MC KINLEY AVE",
+  "pip": true,
+  "lat": 43.046960224385415,
+  "lon": -87.92924024692962,
+  "acct": "193685",
+  "demo_permit": false,
+  "assess_year": 2026,
+  "assess": 88600
+ },
+ "3100160100": {
+  "registry": {
+   "addr": "3038 N 23RD ST",
+   "lu": "8810",
+   "vi": "54500",
+   "zip": "53206",
+   "opened": "2016-10-26 00:00:00"
+  },
+  "owner": "ASIA GOMEZ",
+  "l58_addr": "3038 N 23RD ST",
+  "pip": true,
+  "lat": 43.07413980211582,
+  "lon": -87.94075390953388,
+  "acct": "168763",
+  "demo_permit": false,
+  "assess_year": 2026,
+  "assess": 54500
+ },
+ "3123225000": {
+  "registry": {
+   "addr": "2754 N 12TH ST",
+   "lu": "8820",
+   "vi": "31700",
+   "zip": "53206",
+   "opened": "2018-07-28 00:00:00"
+  },
+  "owner": "CITY OF MILWAUKEE",
+  "l58_addr": "2754 N 12TH ST",
+  "pip": true,
+  "lat": 43.068883732590045,
+  "lon": -87.92651912150158,
+  "acct": "171295",
+  "demo_permit": false,
+  "assess_year": 2026,
+  "assess": 31700
+ },
+ "1920616000": {
+  "registry": {
+   "addr": "5559 N 36TH ST",
+   "lu": "8810",
+   "vi": "134400",
+   "zip": "53209",
+   "opened": "2018-09-18 00:00:00"
+  },
+  "owner": "VILLARD VENTURES LLC",
+  "l58_addr": "5559 N 36TH ST",
+  "pip": true,
+  "lat": 43.11872500637564,
+  "lon": -87.9578589090155,
+  "acct": "121481",
+  "demo_permit": false,
+  "assess_year": 2026,
+  "assess": 134400
+ },
+ "2851004110": {
+  "registry": {
+   "addr": "2351 W HOPKINS ST",
+   "lu": "8899",
+   "vi": "89300",
+   "zip": "53206",
+   "opened": "2018-09-20 00:00:00"
+  },
+  "owner": "2351 HOPKINS LLC",
+  "l58_addr": "2351 W HOPKINS ST",
+  "pip": true,
+  "lat": 43.078989327949884,
+  "lon": -87.94188740276716,
+  "acct": "156563",
+  "demo_permit": false,
+  "assess_year": 2026,
+  "assess": 89300
+ },
+ "3490010000": {
+  "registry": {
+   "addr": "3201/3203 W NORTH AV",
+   "lu": "8899",
+   "vi": "117500",
+   "zip": "53208",
+   "opened": "2018-09-20 00:00:00"
+  },
+  "owner": "ILO CORPORATION",
+  "l58_addr": "3201 W NORTH AVE",
+  "pip": true,
+  "lat": 43.06042161041267,
+  "lon": -87.95412162807266,
+  "acct": "185503",
+  "demo_permit": false,
+  "assess_year": 2026,
+  "assess": 117500
+ },
+ "3512802000": {
+  "registry": {
+   "addr": "1400/1406 W FOND DU LAC AV",
+   "lu": "8899",
+   "vi": "162300",
+   "zip": "53205",
+   "opened": "2018-09-21 00:00:00"
+  },
+  "owner": "AHMED S ABDURRAWAF",
+  "l58_addr": "1400 W FOND DU LAC AVE",
+  "pip": true,
+  "lat": 43.054982238248535,
+  "lon": -87.9306404528706,
+  "acct": "187258",
+  "demo_permit": false,
+  "assess_year": 2026,
+  "assess": 162300
+ },
+ "2710431100": {
+  "registry": {
+   "addr": "1727/1737 W ATKINSON AV",
+   "lu": "8899",
+   "vi": "333800",
+   "zip": "53206",
+   "opened": "2018-09-24 00:00:00"
+  },
+  "owner": "CITY OF MILWAUKEE",
+  "l58_addr": "1727 W ATKINSON AVE",
+  "pip": true,
+  "lat": 43.08768768019161,
+  "lon": -87.93270909892905,
+  "acct": "149083",
+  "demo_permit": false,
+  "assess_year": 2026,
+  "assess": 333800,
+  "coord_note": "area centroid outside non-convex parcel; interior vertex-midpoint used"
+ },
+ "3100350100": {
+  "registry": {
+   "addr": "2958/2960 N 21ST ST",
+   "lu": "8820",
+   "vi": "36200",
+   "zip": "53206",
+   "opened": "2018-09-25 00:00:00"
+  },
+  "owner": "JOANN JONES",
+  "l58_addr": "2958 N 21ST ST",
+  "pip": true,
+  "lat": 43.07279139851276,
+  "lon": -87.93829139893553,
+  "acct": "264976",
+  "demo_permit": false,
+  "assess_year": 2026,
+  "assess": 36200
+ },
+ "2822203000": {
+  "registry": {
+   "addr": "411 W KEEFE AV",
+   "lu": "8820",
+   "vi": "126200",
+   "zip": "53212",
+   "opened": "2018-10-03 00:00:00"
+  },
+  "owner": "BORDA ENTERPRISES LLC",
+  "l58_addr": "411 W KEEFE AVE",
+  "pip": true,
+  "lat": 43.0818905204333,
+  "lon": -87.91552602694821,
+  "acct": "154451",
+  "demo_permit": false,
+  "assess_year": 2026,
+  "assess": 126200
+ },
+ "2830438110": {
+  "registry": {
+   "addr": "3269/3283 N 11TH ST",
+   "lu": "8820",
+   "vi": "119000",
+   "zip": "53206",
+   "opened": "2018-10-03 00:00:00"
+  },
+  "owner": "CITY OF MILWAUKEE",
+  "l58_addr": "3269 N 11TH ST",
+  "pip": true,
+  "lat": 43.07827691628289,
+  "lon": -87.92527260480284,
+  "acct": "260783",
+  "demo_permit": false,
+  "assess_year": 2026,
+  "assess": 119000
+ },
+ "3470813000": {
+  "registry": {
+   "addr": "2141/2143 N SHERMAN BL",
+   "lu": "8820",
+   "vi": "173900",
+   "zip": "53208",
+   "opened": "2018-10-08 00:00:00"
+  },
+  "owner": "RIPARIAN VPC WISCONSIN SFR P",
+  "l58_addr": "2141 N SHERMAN BLVD",
+  "pip": true,
+  "lat": 43.05818869448134,
+  "lon": -87.96795622801707,
+  "acct": "184488",
+  "demo_permit": false,
+  "assess_year": 2026,
+  "assess": 173900
+ },
+ "3251435000": {
+  "registry": {
+   "addr": "2552/2554 W FOND DU LAC AV",
+   "lu": "8899",
+   "vi": "71500",
+   "zip": "53206",
+   "opened": "2018-10-10 00:00:00"
+  },
+  "owner": "CITY OF MILWAUKEE",
+  "l58_addr": "2552 W FOND DU LAC AVE",
+  "pip": true,
+  "lat": 43.06654442593434,
+  "lon": -87.94584872916104,
+  "acct": "179628",
+  "demo_permit": false,
+  "assess_year": 2026,
+  "assess": 71500
+ },
+ "2081109000": {
+  "registry": {
+   "addr": "4222 W LUSCHER AV",
+   "lu": "8810",
+   "vi": "98000",
+   "zip": "53209",
+   "opened": "2018-10-11 00:00:00"
+  },
+  "owner": "JOHN R NELSON",
+  "l58_addr": "4222 W LUSCHER AVE",
+  "pip": true,
+  "lat": 43.10581966437314,
+  "lon": -87.96580276022668,
+  "acct": "124611",
+  "demo_permit": false,
+  "assess_year": 2026,
+  "assess": 98000
+ }
+}
