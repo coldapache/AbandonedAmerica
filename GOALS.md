@@ -291,3 +291,8 @@ Knox County TN Tyler iEIS (propertyinfo.knoxcountytn.gov) harvest of all 87 Knox
 - Live join vs city Condemned/Dead-End registry (WPRDC dump 0a963f26, 3594 active records, 2397 address keys).
 - 96/144 stamped (record number + parcel + created date in notes); 12 removed (absent from active registry — audit copy scratch/removed_pittsburgh_20270102.csv); 36 protected (news/URA/human/imagery).
 - DB: 3390 rows.
+
+## CITY BACKING SHIFT — Baltimore (2027-01-02 18:0x EST)
+- Live join vs DHCD Vacant Building Notices, 11168 active. OLD HOST egisdata.baltimorecity.gov DEAD — live host baltegis.baltimorecity.gov/mapping/rest/services/Housing/DHCD_Open_Baltimore_Datasets/FeatureServer/1.
+- 73/127 stamped (notice # + issue date); 4 removed (VBN cited in notes absent from live feed incl base-form check; audit copy scratch/removed_baltimore_20270102.csv); 50 protected (mostly empty-source rows).
+- DB: 3386 rows.
