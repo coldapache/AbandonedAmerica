@@ -133,3 +133,5 @@ _(shift #, unit of work, before→after counts, where next shift starts)_
 - 23 batch-5/6 imagery-vs-records conflict rows are suspect false conflicts — filed issue #958 to re-screen with corrected overlays + strip conflict wording from notes.
 - 16 rows added (DB 2891 -> 2907): owner/zip layer 58, assessment 2026 CAMA g_previous, zero demo permits all 16, coords = layer-58 polygon centroids, all RESIDENTIAL/VACANT. PR #957 squash-merged; validate-csv clean; ordinal audit clean.
 - Next cursor: (1) issue #958 re-screen (corrected b5/b6 overlays, notes-only PR), then (2) batch 8 (~1,197 unseen registry parcels). Richmond VA (53 unverified) queued behind.
+
+## shift in progress: 2027-01-02 02:10 EST — shift #18: issue #958 re-screen — corrected-overlay z21 re-imagery of the 23 Milwaukee conflict rows (notes-only)
