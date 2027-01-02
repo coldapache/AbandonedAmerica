@@ -122,6 +122,7 @@ _(shift #, unit of work, before→after counts, where next shift starts)_
 
 ## Chat shift — EVIDENCE AUDIT: prove-or-remove (2027-01-02, user mandate)
 
+USER RULE (cluster-first, verbatim spirit 2027-01-02): condensing and fully verifying ALL properties in a given cluster or city is PREFERRED to exploring another city or location. Never open a new city while the active cluster has unverified/unbacked/gap rows. Queued cities (Richmond VA 196 unverified, Arkansas daily-hunt) wait until Milwaukee is fully condensed: every row registry-verified-dated, owners/assessments filled, SV-owed conflict rows ground-truthed.
 USER RULE (verbatim spirit): every row must be provably abandoned/vacant or come off the list. Evidence standard, any ONE of: (a) LIVE official vacancy designation — parcel currently listed in city/state vacancy registry, verified within 7 days; (b) documented visual dereliction (Street View or dated ortho showing boarded/open-lot/outbuildings-only); (c) recent reputable news of vacancy/demolition. No evidence → REMOVE the row (deletions allowed per user 2027-01-02; keep audit copy + PR note).
 
 FINDINGS (chat audit 2027-01-02):
