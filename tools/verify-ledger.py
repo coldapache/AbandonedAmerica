@@ -24,11 +24,10 @@ DB = os.path.join(BASE, 'Abandoned America - Abandoned or Unused Properties.csv'
 OUT = os.path.join(BASE, 'scratch', 'verify_ledger.json')
 PAT_HUMAN = re.compile(r'HUMAN\s*CONFIRMED', re.I)
 PAT_REG = re.compile(r'(?:registry-open|registry) verified (\d{4}-\d{2}-\d{2})'
-                     r'|verified live (\d{4}-\d{2}-\d{2})'
+                     r'|verified(?: live)? (\d{4}-\d{2}-\d{2})'
                      r'|(?:Registry|Registry verification) verification (\d{4}-\d{2}-\d{2})'
-                     r'|Registry verification (\d{4}-\d{2}-\d{2})'
                      r'|violation live (\d{4}-\d{2}-\d{2})'
-                     r'|registry ACTIVE (\d{4}-\d{2}-\d{2})', re.I)
+                     r'|ACTIVE (\d{4}-\d{2}-\d{2})', re.I)
 PAT_FIELD = re.compile(r'GROUND-TRUTHED|imagery|city records check|registry-open|assessor \d{4} roll|assessment roll|vac-bldg-yr \d{4}|PLUTO|news', re.I)
 
 def key(r): return f"{r.get('address','')}|{r.get('city','')}|{r.get('state','')}"
