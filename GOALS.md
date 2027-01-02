@@ -154,3 +154,5 @@ _(shift #, unit of work, before→after counts, where next shift starts)_
 - Confirmed-conflict queue now: 2623 N Grant, 1518 S 3rd (both coords healthy, reads stand) + the 2 new = 4 rows owing SV/field check.
 - PITFALL: data.milwaukee.gov CKAN slug alias `resource_id=accelavacantbuilding` died (404) after the daily rebuild — resource ID is now UUID 46dca88b-fec0-48f1-bda6-7296249ea61f; resolve via package_search (package_show 409s) each shift before registry pulls.
 - NEXT cursor: Milwaukee registry batch 10 (~1165 unseen LU-88xx) via shift-#19 pipeline (corrected centroid + PIP gate already in enrich9); SV ground-truth on the 4 confirmed-conflict rows; Richmond VA (196 unverified) queued behind.
+
+## shift in progress: 2027-01-02 05:55 EST — shift #22: Milwaukee DNS registry batch 10 (next 16 unseen LU-88xx via shift-#19/#20 pipeline, corrected centroids + PIP gate)
