@@ -245,3 +245,5 @@ City RAP registry re-join against the LIVE list (patersonnj.gov DocumentCenter V
 DeepSeek whole-DB screen of 770 nuisance-flavored rows: 762 BUILDING (kept), 1 UNCLEAR (kept), 7 LOT_ONLY removed (5 Nashville, 2 Charlotte; all weeds/vacant-lot/junk, zero HUMAN CONFIRMED). Audit copy scratch/removed_lotonly_20270102.csv. DB 3,649 -> 3,642.
 ## RICHMOND AUDIT 2027-01-02 (chat shift, DeepSeek subagent) — 185/198 backed, PR pending direct commit
 Live City of Richmond Vacant Buildings registry (ArcGIS FeatureServer) joined via subagent: 185 backed -> dated registry stamps (T2); 9 unbacked/no-evidence removed (audit scratch/removed_richmond_20270102.csv); 2 HUMAN + 2 other-evidence kept. Ledger PAT_REG widened to count any dated registry stamp. DB 3,642 -> 3,633.
+## READING AUDIT 2027-01-02 (chat shift) — 121 backed, 26 delisted removed
+Certified Blighted Properties cumulative registry (265 entries, cert dates 2009-2026, fetched from readingpa.gov). 121/147 backed -> dated T2 stamps. 26 rows absent from cumulative list (delisted by city = resolved) removed; zero HUMAN CONFIRMED affected; audit scratch/removed_reading_20270102.csv. DB 3,633 -> 3,607.
