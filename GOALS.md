@@ -235,3 +235,9 @@ SHIFT #29 IN PROGRESS: 2027-01-02 12:15 EST — planned unit: Milwaukee DNS regi
 - DEEPSEEK: no-source screen DONE — actual no-source backlog was 108 (not 551): all screened; 16 follow=YES w/ searchable official handles, 53 hints captured (scratch/no_source_screen.json).
 - IN FLIGHT: background subagent researching Richmond VA vacant-buildings registry backing for all 198 Richmond rows (research-only JSON, no CSV edits). Worker watchdog continues chain; next shift: Milwaukee batch 17 or ledger --next.
 - NEXT: apply Richmond backing JSON when it lands (registry-open verified stamp on backed rows, T2). Then Paterson NJ (223 T4 — Passaic County OPA open data) and Cleveland OH (146 T4).
+## PATERSON AUDIT 2027-01-02 (chat shift) — 204 delisted rows removed, PR #986
+City RAP registry re-join against the LIVE list (patersonnj.gov DocumentCenter View/427, 300 Open entries, RAP00012-RAP02631).
+- 19 rows still Open -> stamped `Paterson RAP list verified 2027-01-02`.
+- 10 rows other-evidence kept for SV.
+- 204 rows delisted by city (zero HUMAN CONFIRMED among them) -> removed per prove-or-remove; audit copy scratch/removed_paterson_20270102.csv. Mayor office: 92% vacancy reduction over 7y.
+- tools/enrich-paterson.py committed (rerunnable). DB 3,853 -> 3,649. Ledger: T1 137 | T2 333 | T3 570 | T4 2,609.
