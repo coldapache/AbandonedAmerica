@@ -241,3 +241,5 @@ City RAP registry re-join against the LIVE list (patersonnj.gov DocumentCenter V
 - 10 rows other-evidence kept for SV.
 - 204 rows delisted by city (zero HUMAN CONFIRMED among them) -> removed per prove-or-remove; audit copy scratch/removed_paterson_20270102.csv. Mayor office: 92% vacancy reduction over 7y.
 - tools/enrich-paterson.py committed (rerunnable). DB 3,853 -> 3,649. Ledger: T1 137 | T2 333 | T3 570 | T4 2,609.
+## LOT-ONLY PURGE 2027-01-02 (chat shift) — 7 rows, PR #987
+DeepSeek whole-DB screen of 770 nuisance-flavored rows: 762 BUILDING (kept), 1 UNCLEAR (kept), 7 LOT_ONLY removed (5 Nashville, 2 Charlotte; all weeds/vacant-lot/junk, zero HUMAN CONFIRMED). Audit copy scratch/removed_lotonly_20270102.csv. DB 3,649 -> 3,642.
