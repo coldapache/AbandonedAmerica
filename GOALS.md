@@ -102,3 +102,5 @@ _(shift #, unit of work, before→after counts, where next shift starts)_
 - **Added 6 rows** (CSV 2805→2811): 4933 N 46th (AARON T GOINS $34,300), 4860 N 44th (ENTERPRISING IDEAS INC $57,600), 5625 N 40th (SAFEHOUSE REALTY LLC $103,700), 5930 N 78th (JUST REAL ESTATE LLC $134,600), 5310 N 56th (MICHAEL LAUX $162,300), 5324 N 56th (TE I LLC $132,200). Notes carry parcel id + permit cross-check; 4933/4860 flagged for imagery recheck (centroid-suspect).
 - **NEXT cursor — BIG lead:** citywide `accelavacantbuilding` registry (~900 entries, refreshed daily) vs CSV ~150 Milwaukee rows. Shift-7 TAXKEY pipeline (registry → county FeatureServer layer 58 → owner/assess/centroid) bulk-harvests OUTSIDE 53209/53218 corridor. Registry CSV cached at scratch/vacant.csv.
 - PITFALL: committed CSV uses **LF** endings; `csv.writer` defaults to CRLF → whole-file 5600-line diff. Write newline="" utf-8-sig, then bytes.replace(b"\r\n", b"\n"). ALWAYS `git diff --stat` before committing — must show only intended lines.
+
+## Shift in progress (2027-01-01 19:30 EST) — worker shift #10: Milwaukee citywide accelavacantbuilding registry harvest (TAXKEY pipeline beyond 53209/53218).
