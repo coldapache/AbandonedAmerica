@@ -172,3 +172,4 @@ _(shift #, unit of work, before→after counts, where next shift starts)_
 - **Screening upgraded to 2026 county ortho** (Google SV still down — shift #23 endpoint): county ortho_2026 ImageServer crops at 0.5 ft/px + layer-58 parcel polygon overlay + centroid crosshair, 2x2 vision montages. **16/16 standing structures inside boundaries, zero conflicts** (third consecutive zero-conflict batch). Several centroids on yards/parking pads with structure offset direction noted per row.
 - PITFALL: PIL Image.new takes a size TUPLE — `(w,h),(color)` not `(w,h,color)`.
 - NEXT cursor: (1) Milwaukee registry batch 12 (~1,134 unseen) via same 2026-ortho pipeline; (2) ~110 earlier Milwaukee rows re-verify vs 2026 ortho (standing-vs-cleared flips, notes-only); Richmond VA (196 unverified) queued behind.
+## shift in progress: #25 (2027-01-02 08:30 EST) — Milwaukee DNS registry batch 12 (~1,134 unseen LU-88xx) via 2026-ortho pipeline
