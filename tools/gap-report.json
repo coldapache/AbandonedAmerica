@@ -1,8 +1,8 @@
 {
- "total": 2805,
+ "total": 2843,
  "verified": 91,
- "missing_owner": 283,
- "missing_assessment": 317,
+ "missing_owner": 280,
+ "missing_assessment": 315,
  "missing_source": 77,
  "assessment_format_violations": 0,
  "address_dups": [],
@@ -26,6 +26,15 @@
    "unverified": 196
   },
   {
+   "city": "Milwaukee, WI",
+   "total": 192,
+   "verified": 0,
+   "missing_owner": 0,
+   "missing_assessment": 2,
+   "missing_source": 0,
+   "unverified": 192
+  },
+  {
    "city": "Paterson, NJ",
    "total": 190,
    "verified": 0,
@@ -33,15 +42,6 @@
    "missing_assessment": 5,
    "missing_source": 0,
    "unverified": 190
-  },
-  {
-   "city": "Milwaukee, WI",
-   "total": 154,
-   "verified": 0,
-   "missing_owner": 0,
-   "missing_assessment": 2,
-   "missing_source": 0,
-   "unverified": 154
   },
   {
    "city": "Saint Louis, MO",
@@ -146,8 +146,8 @@
    "city": "Trenton, NJ",
    "total": 89,
    "verified": 0,
-   "missing_owner": 5,
-   "missing_assessment": 4,
+   "missing_owner": 2,
+   "missing_assessment": 2,
    "missing_source": 0,
    "unverified": 89
   },
