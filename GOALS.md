@@ -225,3 +225,13 @@ SHIFT #28 COMPLETE: 2027-01-02 ~11:30 EST — Milwaukee DNS registry batch 15: +
 - DeepSeek subagent (Ollama Cloud) for bulk classification/screening of scraped results.
 
 SHIFT #29 IN PROGRESS: 2027-01-02 12:15 EST — planned unit: Milwaukee DNS registry batch 16 (next 16 unseen LU-88xx, pool ~1,252) via 2026-ortho pipeline; then enrichment pass (enrich-queue top city). Also rescuing untracked tools/est-value.py from chat working tree.
+
+## NIGHT BLOCK 2027-01-02 13:00-13:10 EST (chat shift) — VERIFICATION LEDGER LIVE
+- SHIFT #29 landed: Milwaukee DNS registry batch 16, +16 VACANT rows (DB 3,837 -> 3,853), PR #985 (GitHub number reuse — the earlier 'no-source audit issue' shares the number; actual no-source backlog now counted below).
+- HUMAN TAG PROTOCOL (user directive): `tools/verify-ledger.py` is the authoritative what's-good-vs-what-needs tracker. Tiers: T1_HUMAN (never re-review / never delete silently), T2_REGISTRY (dated <=7d), T3_FIELD (imagery/ground-truth/records/official-roll stamps), T4_NEEDS (real backlog). Every shift: START `--check-tags` (13 uncommitted HUMAN CONFIRMED tags rescued into origin/main this block before they could be clobbered), work from `--next` (T4 cluster-first), END by regenerating ledger + quoting tier counts in report. Codified in skill + this file.
+- Ledger now (post regex fix so official assessor-roll notes count as T3): see commit d5434f7^..HEAD regen output; T1 137 / T2 333 / T3 ~150 / T4 rest.
+- NY ENRICHMENT: tools/enrich-ny-rolls.py — NYS statewide assessment roll (data.ny.gov Socrata, keyless, 2025) stamped 231 Buffalo/Rochester/Albany rows (owner/assessment/SBL/FMV notes).
+- STL ENRICHMENT: tools/enrich-stl.py — official City of STL assessor Parcels-CSV-1997-Current.zip (static.stlouis-mo.gov, keyless, 127k parcels 2025). 196/207 matched; 155 rows carry official assessor VACBLDGYR (building vacancy year) = record-grade vacancy evidence. Commit d5434f7.
+- DEEPSEEK: no-source screen DONE — actual no-source backlog was 108 (not 551): all screened; 16 follow=YES w/ searchable official handles, 53 hints captured (scratch/no_source_screen.json).
+- IN FLIGHT: background subagent researching Richmond VA vacant-buildings registry backing for all 198 Richmond rows (research-only JSON, no CSV edits). Worker watchdog continues chain; next shift: Milwaukee batch 17 or ledger --next.
+- NEXT: apply Richmond backing JSON when it lands (registry-open verified stamp on backed rows, T2). Then Paterson NJ (223 T4 — Passaic County OPA open data) and Cleveland OH (146 T4).
