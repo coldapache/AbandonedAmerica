@@ -224,7 +224,6 @@ SHIFT #28 COMPLETE: 2027-01-02 ~11:30 EST — Milwaukee DNS registry batch 15: +
 - Known source blockers to retry smartly, not blindly: Lexington = fayettepva.com uses qPublic (login-gated) + maps.lexingtonky.gov/server REST is token-gated + data-lfucg.hub.arcgis.com search UI doesn't init in harness → try KY Dept for Revenue annual assessment roll files, county delinquent-tax lists, or the qPublic AJAX layer. Knoxville = TN TPAD WAF (try county virtual governor's office parcel CSV dumps). St Louis = try St. Louis County MO Assessor + city assessors office REST. Paterson/Reading/DC = county assessor portals are open (Passaic, Berks, DC OTOR).
 - DeepSeek subagent (Ollama Cloud) for bulk classification/screening of scraped results.
 
-SHIFT #29 IN PROGRESS: 2027-01-02 12:15 EST — planned unit: Milwaukee DNS registry batch 16 (next 16 unseen LU-88xx, pool ~1,252) via 2026-ortho pipeline; then enrichment pass (enrich-queue top city). Also rescuing untracked tools/est-value.py from chat working tree.
 
 ## NIGHT BLOCK 2027-01-02 13:00-13:10 EST (chat shift) — VERIFICATION LEDGER LIVE
 - SHIFT #29 landed: Milwaukee DNS registry batch 16, +16 VACANT rows (DB 3,837 -> 3,853), PR #985 (GitHub number reuse — the earlier 'no-source audit issue' shares the number; actual no-source backlog now counted below).
@@ -269,3 +268,12 @@ DB 3499. Note: lapsed annual registration is weaker delisting evidence than cond
 - NOLA: Blight Case Registry (data.nola.gov d4d6-yab5, 9928 cases) — 108/128 backed, stamped with case/PIN; 20 unbacked -> 4 protected (wiki/blog), 16 removed.
 - KC: Dangerous Buildings List ax3m-jhxx (375 active) + Demolished list u8q5-qug6 (1912) — 97/139 active-case backed+stamped, 2 found DEMOLISHED by city -> removed, 40 unbacked -> 3 protected (GMaps field submissions), 37 removed.
 Total stamped 204, protected 7, removed 56 (audit copy removed_nola_kc_20270102.csv). DB 3443.
+## KNOXVILLE TN ENRICHMENT SHIFT-UNIT 2027-01-02 (~13:00-17:00 EST)
+Knox County TN Tyler iEIS (propertyinfo.knoxcountytn.gov) harvest of all 87 Knoxville rows via same-session fetch() POST (disclaimer btAgree gate, __VIEWSTATE per POST, localStorage checkpoint to survive browser tab resets).
+- +40 owners (official roll, uppercase), +64 Tax-Year-2026 assessed values stamped w/ dated provenance notes, 69 owner-lookup tags.
+- 17 rows noted 'no parcel match in Knox County Tyler iEIS (2027-01-02)' (true misses: 5709 Western Ave, 1415 McCalla Ave, 1802/1810 Highland Ave, 9937 Kingston Pike, 12728 Hickory Creek Rd...).
+- 2 special: 122 Stadium Way = condo units under master parcel 095HB00202 (INDUSTRIAL DEVELOPMENT BOARD), unit ownership ambiguous for row; 6115 Asheville Hwy list-hit DONUTS KNOXVILLE LLC PARID 071 00101, owner unconfirmed.
+- PITFALLS codified for reuse: PARID format may contain spaces ('071 00101'); valuesall history cells separated by tab+newline (collapse all whitespace before regex); fetch-based harvest loops die with tab resets ~40s — localStorage resume pattern is the fix.
+- Fills landed on main via concurrent NOLA/KC shift's working-tree rescue (git add -A merge-integrity pattern) — verified 69/69 owners, 64 assessments, 17 miss notes present in origin/main. Carried over Detroit + NOLA/KC verify_ledger.json refreshes as separate commits.
+- Ledger post-refresh: T1 137 | T2 1097 | T3 552 | T4 1657 (rows 3443). Ledger --next top: Knoxville 78 need (verification, not enrichment), Detroit 76, Louisville 69, Trenton 67 (33 good).
+- NEXT: Knoxville SV/imagery verification batch (T4); Milwaukee batch 17 pool ~1,236; owed: 3343 N 8th demo-records check, 2401/2403 N 9th dwelling SV.
