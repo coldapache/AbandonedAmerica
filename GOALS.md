@@ -265,3 +265,7 @@ Live registry: Vacant Property Registrations FeatureServer (data.detroitmi.gov b
 - 57 lapsed (absent from current registry; spot-checked: zero same-number registrations) + no other evidence -> removed, audit copy removed_detroit_20270102.csv.
 - 34 non-bseed Detroit rows (news/blog/no-source) untouched this pass.
 DB 3499. Note: lapsed annual registration is weaker delisting evidence than condemnation removal — audit copy retains full row for re-add if field evidence emerges.
+## CITY BACKING SHIFT — New Orleans + Kansas City (2027-01-02 16:5x EST)
+- NOLA: Blight Case Registry (data.nola.gov d4d6-yab5, 9928 cases) — 108/128 backed, stamped with case/PIN; 20 unbacked -> 4 protected (wiki/blog), 16 removed.
+- KC: Dangerous Buildings List ax3m-jhxx (375 active) + Demolished list u8q5-qug6 (1912) — 97/139 active-case backed+stamped, 2 found DEMOLISHED by city -> removed, 40 unbacked -> 3 protected (GMaps field submissions), 37 removed.
+Total stamped 204, protected 7, removed 56 (audit copy removed_nola_kc_20270102.csv). DB 3443.
