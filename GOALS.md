@@ -247,3 +247,5 @@ DeepSeek whole-DB screen of 770 nuisance-flavored rows: 762 BUILDING (kept), 1 U
 Live City of Richmond Vacant Buildings registry (ArcGIS FeatureServer) joined via subagent: 185 backed -> dated registry stamps (T2); 9 unbacked/no-evidence removed (audit scratch/removed_richmond_20270102.csv); 2 HUMAN + 2 other-evidence kept. Ledger PAT_REG widened to count any dated registry stamp. DB 3,642 -> 3,633.
 ## READING AUDIT 2027-01-02 (chat shift) — 121 backed, 26 delisted removed
 Certified Blighted Properties cumulative registry (265 entries, cert dates 2009-2026, fetched from readingpa.gov). 121/147 backed -> dated T2 stamps. 26 rows absent from cumulative list (delisted by city = resolved) removed; zero HUMAN CONFIRMED affected; audit scratch/removed_reading_20270102.csv. DB 3,633 -> 3,607.
+## BRANCH HYGIENE 2027-01-02 14:00 EST
+shift29-lock remote branch was stale (shift #29 merged PR #985 but died before releasing lock; pointed at ancestor of main, nothing to lose) -> deleted. Remote now only refs/heads/main. Shift #30 fired and running.
