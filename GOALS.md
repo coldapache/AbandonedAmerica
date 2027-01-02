@@ -286,3 +286,8 @@ Knox County TN Tyler iEIS (propertyinfo.knoxcountytn.gov) harvest of all 87 Knox
 - 19 protected (news-backed Germantown/YWCA etc., user GMaps submissions).
 - DB: 3402 rows. Ledger: T1 137 | T2 ~1392 | T3 552 | T4 ~1321.
 - PITFALL: violationcodetitle LIKE %vacant% filter must be UPPER(); status values are Open/Closed exact-case. Peripheral open violations do NOT prove vacancy.
+
+## CITY BACKING SHIFT — Pittsburgh (2027-01-02 17:4x EST)
+- Live join vs city Condemned/Dead-End registry (WPRDC dump 0a963f26, 3594 active records, 2397 address keys).
+- 96/144 stamped (record number + parcel + created date in notes); 12 removed (absent from active registry — audit copy scratch/removed_pittsburgh_20270102.csv); 36 protected (news/URA/human/imagery).
+- DB: 3390 rows.
