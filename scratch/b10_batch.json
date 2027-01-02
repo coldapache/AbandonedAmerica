@@ -1,0 +1,178 @@
+[
+ {
+  "DATEOPENED": "2002-06-30 00:00:00",
+  "ADDRFULLLINE": "525 N 45TH ST",
+  "LANDUSE": "8810",
+  "PARCELNBR": "4030001000",
+  "VALUEIMPROVED": "152300",
+  "AldermanicDistrict": "10",
+  "ZipCode": "53208",
+  "CensusTract": "12500",
+  "Neighborhood": "2180"
+ },
+ {
+  "DATEOPENED": "2015-01-01 00:00:00",
+  "ADDRFULLLINE": "1530 W WASHINGTON ST",
+  "LANDUSE": "8810",
+  "PARCELNBR": "4331217000",
+  "VALUEIMPROVED": "146300",
+  "AldermanicDistrict": "12",
+  "ZipCode": "53204",
+  "CensusTract": "15700",
+  "Neighborhood": "4040"
+ },
+ {
+  "DATEOPENED": "2015-06-25 00:00:00",
+  "ADDRFULLLINE": "1315 W MC KINLEY AV",
+  "LANDUSE": "8810",
+  "PARCELNBR": "3630372100",
+  "VALUEIMPROVED": "88600",
+  "AldermanicDistrict": "4",
+  "ZipCode": "53205",
+  "CensusTract": "186200",
+  "Neighborhood": "3040"
+ },
+ {
+  "DATEOPENED": "2016-10-26 00:00:00",
+  "ADDRFULLLINE": "3038 N 23RD ST",
+  "LANDUSE": "8810",
+  "PARCELNBR": "3100160100",
+  "VALUEIMPROVED": "54500",
+  "AldermanicDistrict": "7",
+  "ZipCode": "53206",
+  "CensusTract": "6400",
+  "Neighborhood": "2950"
+ },
+ {
+  "DATEOPENED": "2018-07-28 00:00:00",
+  "ADDRFULLLINE": "2754 N 12TH ST",
+  "LANDUSE": "8820",
+  "PARCELNBR": "3123225000",
+  "VALUEIMPROVED": "31700",
+  "AldermanicDistrict": "15",
+  "ZipCode": "53206",
+  "CensusTract": "8400",
+  "Neighborhood": "2870"
+ },
+ {
+  "DATEOPENED": "2018-09-18 00:00:00",
+  "ADDRFULLLINE": "5559 N 36TH ST",
+  "LANDUSE": "8810",
+  "PARCELNBR": "1920616000",
+  "VALUEIMPROVED": "134400",
+  "AldermanicDistrict": "1",
+  "ZipCode": "53209",
+  "CensusTract": "2100",
+  "Neighborhood": "1160"
+ },
+ {
+  "DATEOPENED": "2018-09-20 00:00:00",
+  "ADDRFULLLINE": "2351 W HOPKINS ST",
+  "LANDUSE": "8899",
+  "PARCELNBR": "2851004110",
+  "VALUEIMPROVED": "89300",
+  "AldermanicDistrict": "7",
+  "ZipCode": "53206",
+  "CensusTract": "6500",
+  "Neighborhood": "6240"
+ },
+ {
+  "DATEOPENED": "2018-09-20 00:00:00",
+  "ADDRFULLLINE": "3201/3203 W NORTH AV",
+  "LANDUSE": "8899",
+  "PARCELNBR": "3490010000",
+  "VALUEIMPROVED": "117500",
+  "AldermanicDistrict": "15",
+  "ZipCode": "53208",
+  "CensusTract": "9800",
+  "Neighborhood": "6242"
+ },
+ {
+  "DATEOPENED": "2018-09-21 00:00:00",
+  "ADDRFULLLINE": "1400/1406 W FOND DU LAC AV",
+  "LANDUSE": "8899",
+  "PARCELNBR": "3512802000",
+  "VALUEIMPROVED": "162300",
+  "AldermanicDistrict": "15",
+  "ZipCode": "53205",
+  "CensusTract": "185900",
+  "Neighborhood": "6256"
+ },
+ {
+  "DATEOPENED": "2018-09-24 00:00:00",
+  "ADDRFULLLINE": "1727/1737 W ATKINSON AV",
+  "LANDUSE": "8899",
+  "PARCELNBR": "2710431100",
+  "VALUEIMPROVED": "333800",
+  "AldermanicDistrict": "6",
+  "ZipCode": "53206",
+  "CensusTract": "4600",
+  "Neighborhood": "6240"
+ },
+ {
+  "DATEOPENED": "2018-09-25 00:00:00",
+  "ADDRFULLLINE": "2958/2960 N 21ST ST",
+  "LANDUSE": "8820",
+  "PARCELNBR": "3100350100",
+  "VALUEIMPROVED": "36200",
+  "AldermanicDistrict": "6",
+  "ZipCode": "53206",
+  "CensusTract": "6400",
+  "Neighborhood": "2950"
+ },
+ {
+  "DATEOPENED": "2018-10-03 00:00:00",
+  "ADDRFULLLINE": "411 W KEEFE AV",
+  "LANDUSE": "8820",
+  "PARCELNBR": "2822203000",
+  "VALUEIMPROVED": "126200",
+  "AldermanicDistrict": "6",
+  "ZipCode": "53212",
+  "CensusTract": "6900",
+  "Neighborhood": "2900"
+ },
+ {
+  "DATEOPENED": "2018-10-03 00:00:00",
+  "ADDRFULLLINE": "3269/3283 N 11TH ST",
+  "LANDUSE": "8820",
+  "PARCELNBR": "2830438110",
+  "VALUEIMPROVED": "119000",
+  "AldermanicDistrict": "6",
+  "ZipCode": "53206",
+  "CensusTract": "6800",
+  "Neighborhood": "2850"
+ },
+ {
+  "DATEOPENED": "2018-10-08 00:00:00",
+  "ADDRFULLLINE": "2141/2143 N SHERMAN BL",
+  "LANDUSE": "8820",
+  "PARCELNBR": "3470813000",
+  "VALUEIMPROVED": "173900",
+  "AldermanicDistrict": "15",
+  "ZipCode": "53208",
+  "CensusTract": "9100",
+  "Neighborhood": "2500"
+ },
+ {
+  "DATEOPENED": "2018-10-10 00:00:00",
+  "ADDRFULLLINE": "2552/2554 W FOND DU LAC AV",
+  "LANDUSE": "8899",
+  "PARCELNBR": "3251435000",
+  "VALUEIMPROVED": "71500",
+  "AldermanicDistrict": "15",
+  "ZipCode": "53206",
+  "CensusTract": "8800",
+  "Neighborhood": "6256"
+ },
+ {
+  "DATEOPENED": "2018-10-11 00:00:00",
+  "ADDRFULLLINE": "4222 W LUSCHER AV",
+  "LANDUSE": "8810",
+  "PARCELNBR": "2081109000",
+  "VALUEIMPROVED": "98000",
+  "AldermanicDistrict": "1",
+  "ZipCode": "53209",
+  "CensusTract": "2500",
+  "Neighborhood": "1440"
+ }
+]
