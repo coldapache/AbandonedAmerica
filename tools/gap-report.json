@@ -1,5 +1,5 @@
 {
- "total": 2961,
+ "total": 2993,
  "verified": 91,
  "missing_owner": 280,
  "missing_assessment": 318,
@@ -18,12 +18,12 @@
  "city_queue": [
   {
    "city": "Milwaukee, WI",
-   "total": 304,
+   "total": 336,
    "verified": 0,
    "missing_owner": 0,
    "missing_assessment": 2,
    "missing_source": 0,
-   "unverified": 304
+   "unverified": 336
   },
   {
    "city": "Richmond, VA",
