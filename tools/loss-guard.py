@@ -49,7 +49,8 @@ def main():
     cand_norm = {norm(r['address']) for r in cand}
     ref_rows = {norm(r['address']): r for r in ref}
     deleted = [r for k, r in ref_rows.items() if k not in cand_norm]
-    verified = [r for r in deleted if (r.get('human_confirmed') or '').strip()]
+    verified = [r for r in deleted if (r.get('human_confirmed') or '').strip()
+                or 'HUMAN CONFIRMED' in ((r.get('notes') or '') + (r.get('status') or '')).upper()]
 
     env_allow = os.environ.get('ALLOW_DELETIONS')
     allowed = a.allow if a.allow is not None else (int(env_allow) if env_allow else None)
