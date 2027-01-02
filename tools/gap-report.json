@@ -1,8 +1,8 @@
 {
- "total": 2859,
+ "total": 2913,
  "verified": 91,
  "missing_owner": 280,
- "missing_assessment": 315,
+ "missing_assessment": 318,
  "missing_source": 77,
  "assessment_format_violations": 0,
  "address_dups": [],
@@ -18,12 +18,12 @@
  "city_queue": [
   {
    "city": "Milwaukee, WI",
-   "total": 208,
+   "total": 256,
    "verified": 0,
    "missing_owner": 0,
    "missing_assessment": 2,
    "missing_source": 0,
-   "unverified": 208
+   "unverified": 256
   },
   {
    "city": "Richmond, VA",
@@ -530,6 +530,15 @@
    "unverified": 2
   },
   {
+   "city": "Phoenix, AZ",
+   "total": 2,
+   "verified": 0,
+   "missing_owner": 0,
+   "missing_assessment": 0,
+   "missing_source": 0,
+   "unverified": 2
+  },
+  {
    "city": "Fayetteville, NC",
    "total": 2,
    "verified": 0,
@@ -598,6 +607,15 @@
    "verified": 0,
    "missing_owner": 1,
    "missing_assessment": 2,
+   "missing_source": 0,
+   "unverified": 2
+  },
+  {
+   "city": "Tucson, AZ",
+   "total": 2,
+   "verified": 0,
+   "missing_owner": 0,
+   "missing_assessment": 1,
    "missing_source": 0,
    "unverified": 2
   },
@@ -787,15 +805,6 @@
    "verified": 0,
    "missing_owner": 1,
    "missing_assessment": 1,
-   "missing_source": 0,
-   "unverified": 1
-  },
-  {
-   "city": "Phoenix, AZ",
-   "total": 1,
-   "verified": 0,
-   "missing_owner": 0,
-   "missing_assessment": 0,
    "missing_source": 0,
    "unverified": 1
   },
@@ -1012,6 +1021,33 @@
    "verified": 0,
    "missing_owner": 1,
    "missing_assessment": 1,
+   "missing_source": 0,
+   "unverified": 1
+  },
+  {
+   "city": "Flagstaff, AZ",
+   "total": 1,
+   "verified": 0,
+   "missing_owner": 0,
+   "missing_assessment": 1,
+   "missing_source": 0,
+   "unverified": 1
+  },
+  {
+   "city": "Casa Grande, AZ",
+   "total": 1,
+   "verified": 0,
+   "missing_owner": 0,
+   "missing_assessment": 1,
+   "missing_source": 0,
+   "unverified": 1
+  },
+  {
+   "city": "Paradise Valley, AZ",
+   "total": 1,
+   "verified": 0,
+   "missing_owner": 0,
+   "missing_assessment": 0,
    "missing_source": 0,
    "unverified": 1
   },

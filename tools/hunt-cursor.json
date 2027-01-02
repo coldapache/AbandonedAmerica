@@ -1,5 +1,5 @@
 {
- "cursor": 0,
+ "cursor": 2,
  "backlog": [
   {
    "state": "AK",
@@ -106,5 +106,12 @@
    "count": 1
   }
  ],
- "done": []
+ "done": [
+  {
+   "state": "AZ",
+   "date": "2027-01-02",
+   "added": 6,
+   "notes": "Phoenix Travelodge, Flagstaff Rt66 hotel shell, PhoenixMart Casa Grande, Ritz Paradise Valley, Hotel Arizona Tucson, Friedman Block Tucson. AK at cursor skipped: out of contiguous-US lat/lon schema range (tracker #924)."
+  }
+ ]
 }
