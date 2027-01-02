@@ -255,3 +255,5 @@ Official registry: DC Vacant & Blighted Building Addresses (opendata.dc.gov ITSP
 - 42 delisted from the live registry -> removed (audit copy scratch/removed_dc_20270102.csv). Loss-guard allow=42 with reason.
 - 4 protected (news/other-evidence).
 Ledger now: 3565 rows | T1 137 | T2 728 | T3 555 | T4 2145. Next: Chicago (cd7g-d3rs city-maintained abandoned-buildings dataset).
+## CITY BACKING SHIFT — Chicago (2027-01-02 15:4x EST)
+Citation verification (not delist-purge): every DB row cites kc9i-wq85 (city Vacant & Abandoned Buildings violations). All 147/147 confirmed via docket+address match (dataset has batch dockets spanning multiple addresses -> match ANY). Stamped verification dates. Zero removals. DB 3565.
